@@ -1,0 +1,197 @@
+/* Estilos corporativos LogiTrack Express */
+.logitrack-header {
+  --background: #111827;
+  --color: #f9fafb;
+  border-bottom: 2px solid #3b82f6;
+}
+
+.logitrack-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.logitrack-brand ion-icon {
+  font-size: 1.4rem;
+  color: #3b82f6;
+}
+
+.filter-toolbar {
+  --background: #1f2937;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  padding: 4px 0;
+}
+
+.priority-select {
+  --placeholder-color: #9ca3af;
+  --placeholder-opacity: 1;
+  font-size: 0.9rem;
+  max-width: 170px;
+}
+
+.connection-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0 8px;
+  height: 24px;
+}
+
+.search-container {
+  padding: 4px 12px 8px 12px;
+  background-color: #1f2937;
+}
+
+.custom-searchbar {
+  --background: #374151;
+  --color: #f9fafb;
+  --placeholder-color: #9ca3af;
+  --icon-color: #9ca3af;
+  --clear-button-color: #9ca3af;
+  --border-radius: 8px;
+  padding: 0;
+}
+
+.package-list {
+  background: transparent;
+  padding: 8px 12px;
+}
+
+/* Items deslizantes de paquetes */
+.package-item-sliding {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.package-item {
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --inner-padding-end: 0;
+  --background: var(--ion-card-background, #ffffff);
+  border-left: 6px solid #9ca3af;
+  transition: border-color 0.25s ease, transform 0.15s ease;
+}
+
+/* Bordes dinámicos según el estado del paquete */
+.package-item.status-in-transit {
+  border-left-color: #f59e0b; /* Amber / Orange */
+}
+
+.package-item.status-inspected {
+  border-left-color: #10b981; /* Green / Success */
+}
+
+.package-item.status-rejected {
+  border-left-color: #ef4444; /* Red / Danger */
+}
+
+.package-main-info {
+  width: 100%;
+  padding: 10px 0;
+}
+
+.package-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.package-code {
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--ion-text-color, #111827);
+  letter-spacing: 0.5px;
+}
+
+.badges-group {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.package-details-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 4px;
+  column-gap: 8px;
+  margin-top: 6px;
+  font-size: 0.85rem;
+  color: #4b5563;
+}
+
+.detail-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.detail-item ion-icon {
+  font-size: 1rem;
+  color: #6b7280;
+}
+
+.destination-text {
+  grid-column: 1 / -1;
+  font-weight: 500;
+  color: var(--ion-text-color, #1f2937);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Estado vacío declarativo */
+.empty-state-card {
+  margin: 32px 16px;
+  text-align: center;
+  border-radius: 12px;
+}
+
+.empty-state-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px 16px;
+  gap: 12px;
+}
+
+.empty-state-icon {
+  font-size: 3.5rem;
+  color: #9ca3af;
+}
+
+.empty-state-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--ion-text-color, #111827);
+}
+
+.empty-state-subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin: 0;
+  max-width: 320px;
+}
+
+.stats-bar {
+  display: flex;
+  justify-content: space-around;
+  padding: 8px 12px;
+  background: var(--ion-color-step-50, #f3f4f6);
+  border-radius: 8px;
+  margin: 8px 12px 4px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.stat-entry {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
