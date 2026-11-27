@@ -29,27 +29,21 @@ import {
 
 import { PackagePriority, WarehousePackage } from '../models/package.model';
 import { usePackages } from '../hooks/usePackages';
+import { useReactiveFilter } from '../hooks/useReactiveFilter';
 import { PackageCard, StatusChangeEvent } from '../components/PackageCard';
 import './Home.css';
 
 const Home: React.FC = () => {
   const { packages, loading, isUsingSupabase, updateStatus, refresh } = usePackages();
 
-  const [searchQuery, setSearchQuery] = useState<string>('');
   const [priorityFilter, setPriorityFilter] = useState<PackagePriority | 'ALL'>('ALL');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Control reactivo y memoizado de filtrado
-  const filteredPackages = useMemo(() => {
-    return packages.filter((pkg: WarehousePackage) => {
-      const matchesSearch = pkg.trackingCode
-        .toLowerCase()
-        .includes(searchQuery.trim().toLowerCase());
-      const matchesPriority =
-        priorityFilter === 'ALL' || pkg.priority === priorityFilter;
-      return matchesSearch && matchesPriority;
-    });
-  }, [packages, searchQuery, priorityFilter]);
+  // Filtrado reactivo optimizado con operadores RxJS y gestión de memoria (Tarea 5)
+  const { searchTerm, filteredPackages, onSearchChange } = useReactiveFilter(packages, {
+    priorityFilter,
+    debounceMs: 250
+  });
 
   // Contadores estadísticos de la cinta transportadora
   const stats = useMemo(() => {
@@ -121,11 +115,10 @@ const Home: React.FC = () => {
         {/* Searchbar para búsqueda en tiempo real por trackingCode */}
         <div className="search-container" role="search">
           <IonSearchbar
-            value={searchQuery}
+            value={searchTerm}
             placeholder="Buscar tracking (ej. LTK-4821-ES)..."
             aria-label="Buscar paquetes por código de seguimiento"
-            debounce={200}
-            onIonInput={(e) => setSearchQuery(e.detail.value ?? '')}
+            onIonInput={(e) => onSearchChange(e.detail.value ?? '')}
             showClearButton="focus"
             className="custom-searchbar"
           />
@@ -192,15 +185,15 @@ const Home: React.FC = () => {
               <h2 className="empty-state-title">No se encontraron paquetes</h2>
               <p className="empty-state-subtitle">
                 No hay paquetes en cinta que coincidan con el código de seguimiento &quot;
-                {searchQuery}&quot; o la prioridad seleccionada.
+                {searchTerm}&quot; o la prioridad seleccionada.
               </p>
-              {(searchQuery !== '' || priorityFilter !== 'ALL') && (
+              {(searchTerm !== '' || priorityFilter !== 'ALL') && (
                 <IonButton
                   fill="outline"
                   className="clear-filters-btn"
                   aria-label="Restablecer filtros de búsqueda y prioridad"
                   onClick={() => {
-                    setSearchQuery('');
+                    onSearchChange('');
                     setPriorityFilter('ALL');
                   }}
                 >

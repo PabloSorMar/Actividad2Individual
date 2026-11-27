@@ -1,8 +1,8 @@
 # LogiTrack Express - Actividad 2 Individual (Desarrollo de Interfaces)
 
-Aplicación móvil/tablet híbrida desarrollada con **Ionic React**, **TypeScript** y conexión a base de datos en tiempo real mediante **Supabase API** (con modo de contingencia en memoria / mock data).
+Aplicación móvil/tablet híbrida desarrollada con **Ionic React**, **TypeScript** y conexión a base de datos en tiempo real mediante **Supabase API** (con modo de contingencia reactivo en memoria / mock data).
 
-Diseñada para operarios de almacén logístico en cinta transportadora para la recepción, inspección técnica y clasificación de paquetes.
+Diseñada para operarios de almacén logístico en cinta transportadora para la recepción, inspección técnica y clasificación de paquetes en entornos industriales de baja luminosidad.
 
 ---
 
@@ -10,9 +10,10 @@ Diseñada para operarios de almacén logístico en cinta transportadora para la 
 
 - **Framework**: Ionic React v9 + React 19
 - **Bundler & Tooling**: Vite 8 + TypeScript (con `strict: true` en `tsconfig.json`)
-- **Estilos**: Ionic Components + CSS Custom Properties adaptados a WCAG 2.1 AA
+- **Estilos & Ergonomía**: Ionic Components + CSS Custom Properties adaptados a WCAG 2.1 AA
+- **Librería Reactiva**: RxJS (`Subject`, `debounceTime`, `distinctUntilChanged`, `switchMap`, `takeUntil`)
 - **Base de Datos & Backend**: Supabase PostgreSQL REST API (`@supabase/supabase-js`)
-- **Testing**: Vitest + React Testing Library
+- **Testing**: Vitest + React Testing Library (13 pruebas unitarias completas)
 
 ---
 
@@ -47,6 +48,68 @@ Diseñada para operarios de almacén logístico en cinta transportadora para la 
 - Desacoplamiento total: el componente hijo no accede directamente al servicio ni muta el estado global, sino que delega la actualización al componente contenedor (`Home.tsx`).
 - Feedback visual instantáneo al operario mediante `IonToast`.
 
+### Tarea 4: Auditoría y Adaptación de Accesibilidad (WCAG 2.1 AA) y Ergonomía
+- **Diagnóstico y Corrección de Incumplimientos Normativos**:
+  1. **WCAG 3.1.1 (Idioma de la página)**: Corrección en `index.html` de `<html lang="en">` a `<html lang="es">`.
+  2. **WCAG 1.4.4 (Cambio de tamaño de texto / Zoom)**: Eliminación de `user-scalable=no, maximum-scale=1.0` en el viewport para permitir a usuarios con dificultades visuales ampliar la interfaz hasta un 200%.
+  3. **WCAG 1.4.3 (Contraste Mínimo)**: Ajuste de colores en `--ion-color-warning-contrast: #000000`, textos de detalle en `#374151` y fondos de estado con ratios superiores a 4.5:1 para texto normal y 3:1 para gráficos/bordes en condiciones de baja luminosidad.
+  4. **WCAG 4.1.2 (Nombre, función, valor)**: Atributos `aria-label`, `role="region"`, `role="article"` y `role="status"` en tarjetas, botones de acción rápida, barra de búsqueda y selector.
+  5. **WCAG 2.5.5 / 2.5.8 (Tamaño del objetivo táctil - Touch Target)**: Botones con tamaño táctil mínimo de `44px` de alto por `130px` de ancho y espaciado de 12px para evitar pulsaciones erróneas en operarios que utilizan guantes de almacén.
+  6. **WCAG 2.4.7 (Foco Visible)**: Estilos globales `:focus-visible` con borde de alto contraste (`outline: 3px solid #3b82f6`) para navegación mediante teclado o terminales PDA/pistolas láser.
+
+| Criterio WCAG Infringido | Deficiencia Inicial Detectada | Solución Técnica Implementada |
+| :--- | :--- | :--- |
+| **1.4.3 Contraste mínimo (AA)** | Insignias de advertencia y textos secundarios de detalle con contraste < 3.5:1 sobre fondo claro/oscuro. | Definición de tokens en `variables.css` con contraste > 7:1 y `--ion-color-warning-contrast: #000000`. |
+| **4.1.2 Nombre, función, valor (A)** | Botones interactivos y selector de prioridad sin etiquetado descriptivo para lectores de pantalla. | Adición de `aria-label`, `aria-pressed`, `aria-live="polite"` y roles semánticos (`article`, `region`, `status`). |
+| **2.5.5 / 2.5.8 Tamaño del objetivo táctil (AAA/AA)** | Botones de inspección y rechazo con altura < 36px, propensos a toques accidentales con guantes de almacén. | Establecimiento de `min-height: 44px` en `.quick-action-btn` y separación ergonómica `gap: 12px`. |
+| **3.1.1 Idioma de la página (A)** | Atributo `lang="en"` por defecto en plantilla Ionic en lugar de español. | Modificación de `<html lang="es">` y adición de `<meta name="description">` en `index.html`. |
+| **2.4.7 Foco visible (AA)** | Ausencia de indicador de foco claro al navegar con teclado o lectores industriales de códigos de barra. | Implementación global de selector `:focus-visible` con `outline: 3px solid #2563eb; outline-offset: 2px`. |
+
+### Tarea 5: Interacción con IA - Auditoría Crítica y Refactorización Reactiva
+- **Prompt Utilizado**:
+  > *"Necesito implementar un filtrado reactivo para la barra de búsqueda de paquetes en mi aplicación logística de almacén utilizando operadores de RxJS (debounceTime, distinctUntilChanged, switchMap). Genera el código para integrarlo."*
+
+- **Código Típico Defectuoso Proporcionado por la IA**:
+  ```typescript
+  // CÓDIGO INGENUO GENERADO POR IA (DEFECTUOSO):
+  import { Component, OnInit } from '@angular/core';
+  import { Subject } from 'rxjs';
+  import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+
+  export class PackageListComponent implements OnInit {
+    searchTerm$ = new Subject<any>(); // ❌ VIOLACIÓN 1: Tipado 'any'
+    filteredPackages: any[] = [];     // ❌ VIOLACIÓN 2: Rompe strict: true
+
+    ngOnInit() {
+      // ❌ VIOLACIÓN 3 (CRÍTICA): Fuga de memoria (Memory Leak).
+      // Se suscribe directamente sin takeUntilDestroyed / takeUntil / unsubscribe.
+      this.searchTerm$.pipe(
+        debounceTime(300),
+        distinctUntilChanged(),
+        switchMap(term => this.packageService.search(term))
+      ).subscribe(data => {
+        this.filteredPackages = data;
+      });
+    }
+
+    onSearch(event: any) {
+      this.searchTerm$.next(event.target.value);
+    }
+  }
+  ```
+
+- **Análisis Crítico Técnico del Código de la IA**:
+  1. **Fugas de Memoria Gravísimas (*Memory Leaks*)**: La suscripción creada en el ciclo de vida del componente no se cancela nunca al destruirse o desmontarse el componente. Los closures del `.subscribe()` retienen referencias vivas en memoria del componente y del DOM, acumulando suscripciones zombi cada vez que la vista se navega o se re-renderiza. En React o Angular, esto consume la RAM del dispositivo industrial hasta colgarlo.
+  2. **Violación del Tipado Estricto de TypeScript**: La IA recurrió a `any` en `Subject<any>`, `event: any` y `filteredPackages: any[]`, violando la regla `"strict": true` estipulada en la Tarea 1 y anulando el autocompletado y la verificación estática de errores.
+  3. **Control de Concurrencia y Reactividad**: Aunque `switchMap` cancela la proyección asíncrona anterior, si no se emite un valor inicial o no se limpia el `Subject`, pueden ocurrir condiciones de carrera. Además, para filtrado sincrónico local, las primitivas de reactividad modernas (`useMemo` con debounced state en React o Signals `computed()` en Angular) son más idiomáticas, limpias y libres de fugas por diseño.
+
+- **Solución Refactorizada e Integrada**:
+  - Implementación del hook `useReactiveFilter` (`src/hooks/useReactiveFilter.ts`):
+    - Utiliza `Subject<string>` estrictamente tipado.
+    - Operador `takeUntil(destroy$)` enlazado a la función de limpieza (`cleanup`) de `useEffect` para garantizar el cierre y recolección de basura (*Garbage Collection*) de la suscripción.
+    - Tipado 100% estricto con `WarehousePackage` y `PackagePriority`.
+    - 4 pruebas unitarias dedicadas en `src/hooks/useReactiveFilter.test.ts` que demuestran la prevención de fugas y el filtrado por debounce.
+
 ---
 
 ## 🗄️ Guía Paso a Paso para Conectar Supabase
@@ -54,11 +117,11 @@ Diseñada para operarios de almacén logístico en cinta transportadora para la 
 Para conectar tu propia base de datos en la nube de Supabase, sigue estos sencillos pasos:
 
 ### 1. Crear una Cuenta y un Proyecto en Supabase
-1. Accede a [https://supabase.com/](https://supabase.com/) e inicia sesión (puedes usar tu cuenta de GitHub).
+1. Accede a [https://supabase.com/](https://supabase.com/) e inicia sesión.
 2. Haz clic en **"New Project"**.
 3. Selecciona tu organización, introduce un nombre para el proyecto (por ejemplo `logitrack-db`) y una contraseña segura para la base de datos.
-4. Elige una región cercana (por ejemplo `Central EU (Frankfurt)` o `West EU (London)`).
-5. Haz clic en **"Create new project"** y espera unos momentos a que se complete el aprovisionamiento.
+4. Elige una región cercana (por ejemplo `Central EU (Frankfurt)`).
+5. Haz clic en **"Create new project"** y espera a que se complete el aprovisionamiento.
 
 ### 2. Crear la Tabla y las Políticas de Seguridad (SQL)
 1. En el menú lateral izquierdo de tu panel de Supabase, pulsa sobre el icono **SQL Editor**.
@@ -71,16 +134,16 @@ Para conectar tu propia base de datos en la nube de Supabase, sigue estos sencil
 1. En el mismo **SQL Editor**, crea una nueva consulta (**"New query"**).
 2. Abre el archivo [`supabase/seed.sql`](supabase/seed.sql) de este repositorio, copia su contenido y pégalo.
 3. Pulsa el botón **Run**.
-4. Puedes ir a la pestaña **Table Editor** -> `packages` para verificar que los registros iniciales se han insertado correctamente.
+4. Ve a la pestaña **Table Editor** -> `packages` para verificar que los registros iniciales se han insertado correctamente.
 
 ### 4. Obtener las Claves de la API
-1. En el menú lateral izquierdo, ve a **Project Settings** (icono de engranaje) -> **API** (o en la barra superior en **Project Settings** -> **Data API**).
+1. En el menú lateral izquierdo, ve a **Project Settings** (icono de engranaje) -> **API** (o **Data API**).
 2. Localiza los siguientes dos valores:
    - **Project URL**: (ej. `https://xyzcompany.supabase.co`)
-   - **Project API keys** -> clave **`anon` / `public`**: (un token JWT largo que empieza por `eyJ...`)
+   - **Project API keys** -> clave **`anon` / `public`**: (un token que empieza por `eyJ...` o `sb_publishable_...`)
 
 ### 5. Configurar el archivo `.env` en el Proyecto
-1. En la raíz de este proyecto, crea o edita el archivo `.env` (puedes guiarte por `.env.example`):
+1. En la raíz de este proyecto, edita el archivo `.env`:
    ```env
    VITE_SUPABASE_URL=https://tu-proyecto-id.supabase.co
    VITE_SUPABASE_ANON_KEY=tu-anon-key-aqui
@@ -96,13 +159,13 @@ Para conectar tu propia base de datos en la nube de Supabase, sigue estos sencil
    ```
 2. Al abrir la aplicación en el navegador, verás que el chip superior cambia automáticamente de color a verde y muestra **"Supabase API"**, indicando que las consultas y las actualizaciones de estado ahora se sincronizan directamente con tu base de datos en la nube.
 
-> **Nota de Resiliencia**: Si dejas las variables de entorno sin configurar o se interrumpe la conexión a internet, la aplicación continuará funcionando en modo **"Local Mock"** sin fallar, permitiendo probar toda la reactividad de las Tareas 1, 2 y 3.
+> **Nota de Resiliencia**: Si dejas las variables de entorno sin configurar o se interrumpe la conexión a internet, la aplicación continuará funcionando en modo **"Local Mock"** sin fallar, permitiendo probar toda la reactividad de las 5 Tareas.
 
 ---
 
-## 🧪 Pruebas Unitarias
+## 🧪 Pruebas Unitarias y Verificación
 
-Para ejecutar la suite de pruebas unitarias (9 tests pasando que verifican el modelo, servicio, página principal y componente reutilizable):
+Para ejecutar la suite de pruebas unitarias (13 tests pasando que verifican el modelo, servicio, componentes, reactividad con RxJS y desuscripción segura):
 
 ```bash
 npm run test:unit
