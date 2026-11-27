@@ -1,104 +1,117 @@
-/* Estilos del componente reutilizable PackageCard */
+/* Estilos del componente reutilizable PackageCard adaptados a WCAG 2.1 AA y Ergonomía Industrial */
 .package-card {
-  margin: 10px 0;
+  margin: 12px 0;
   border-radius: 12px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-  border-left: 6px solid #9ca3af;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-left: 8px solid #6b7280;
   background: var(--ion-card-background, #ffffff);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.25s ease;
 }
 
 .package-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.14);
 }
 
-/* Bordes dinámicos según el estado */
+/* Bordes dinámicos de alto contraste según el estado (WCAG 1.4.1 / 1.4.11) */
 .package-card.status-in-transit {
-  border-left-color: #f59e0b; /* Amber */
+  border-left-color: #d97706; /* Amber accesible */
 }
 
 .package-card.status-inspected {
-  border-left-color: #10b981; /* Success Green */
+  border-left-color: #059669; /* Verde esmeralda accesible */
 }
 
 .package-card.status-rejected {
-  border-left-color: #ef4444; /* Danger Red */
+  border-left-color: #dc2626; /* Rojo accesible */
 }
 
 .package-card-content {
-  padding: 14px 16px 12px 16px;
+  padding: 16px;
 }
 
 .card-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .card-tracking-code {
   font-family: 'Courier New', Courier, monospace;
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 0.6px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  letter-spacing: 0.8px;
   color: var(--ion-text-color, #111827);
 }
 
 .card-badges {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.card-badge {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  padding: 5px 8px;
+  border-radius: 6px;
 }
 
 .card-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  row-gap: 6px;
-  column-gap: 10px;
-  margin: 8px 0 12px 0;
-  font-size: 0.88rem;
-  color: #4b5563;
+  row-gap: 8px;
+  column-gap: 12px;
+  margin: 10px 0 16px 0;
+  font-size: 0.92rem;
+  color: #374151; /* Ratio > 7:1 sobre fondo blanco */
 }
 
 .card-detail-item {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .card-detail-item ion-icon {
-  font-size: 1.05rem;
-  color: #6b7280;
+  font-size: 1.2rem;
+  color: #4b5563;
   flex-shrink: 0;
 }
 
 .card-destination {
   grid-column: 1 / -1;
   font-weight: 600;
-  color: var(--ion-text-color, #1f2937);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 1rem;
+  color: var(--ion-text-color, #111827);
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* Fila de botones de acción rápida con componentes Ionic */
+/* Fila de botones de acción rápida ergonómicos (WCAG 2.5.5 Tamaño del objetivo táctil >= 44px) */
 .card-actions-row {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
-  padding-top: 8px;
+  gap: 12px;
+  padding-top: 12px;
   border-top: 1px solid var(--ion-color-step-100, #e5e7eb);
 }
 
 .quick-action-btn {
   --border-radius: 8px;
-  font-weight: 600;
-  font-size: 0.82rem;
+  font-weight: 700;
+  font-size: 0.9rem;
   margin: 0;
-  min-height: 36px;
+  min-height: 44px; /* Tamaño táctil accesible para almacén con guantes */
+  min-width: 130px;
 }
 
 .quick-action-btn ion-icon {
-  font-size: 1.15rem;
+  font-size: 1.3rem;
+  margin-right: 6px;
 }

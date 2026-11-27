@@ -1,2 +1,45 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+/**
+ * Variables de tema accesibles y optimizadas para WCAG 2.1 AA
+ * Diseñado especialmente para entornos industriales de baja luminosidad (LogiTrack Express)
+ */
+:root {
+  /* Contraste mejorado para colores de estado */
+  --ion-color-primary: #2563eb;
+  --ion-color-primary-contrast: #ffffff;
+
+  --ion-color-success: #059669;
+  --ion-color-success-contrast: #ffffff;
+
+  --ion-color-warning: #d97706;
+  --ion-color-warning-contrast: #000000;
+
+  --ion-color-danger: #dc2626;
+  --ion-color-danger-contrast: #ffffff;
+
+  --ion-color-medium: #4b5563;
+  --ion-color-medium-contrast: #ffffff;
+
+  /* Área táctil mínima accesible para entornos industriales con guantes */
+  --min-touch-target: 44px;
+}
+
+/* Indicador de foco visible global (WCAG 2.4.7 Foco Visible) */
+:focus-visible {
+  outline: 3px solid #3b82f6 !important;
+  outline-offset: 2px !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+ion-button:focus-visible {
+  outline: 3px solid #2563eb !important;
+  outline-offset: 3px !important;
+}
+
+/* Modos de contraste industrial de alta visibilidad */
+@media (prefers-contrast: more) {
+  .package-card {
+    border-width: 4px !important;
+  }
+}

@@ -82,46 +82,47 @@ const Home: React.FC = () => {
 
   return (
     <IonPage>
-      {/* Cabecera Corporativa LogiTrack Express */}
-      <IonHeader>
+      {/* Cabecera Corporativa LogiTrack Express accesible */}
+      <IonHeader role="banner">
         <IonToolbar className="logitrack-header">
           <div className="logitrack-brand" slot="start">
             <IonIcon icon={cubeOutline} aria-hidden="true" />
-            <IonTitle>LogiTrack Express</IonTitle>
+            <h1 className="logitrack-title">LogiTrack Express</h1>
           </div>
           <IonChip
             slot="end"
             color={isUsingSupabase ? 'success' : 'medium'}
             className="connection-chip"
-            aria-label={`Modo de base de datos: ${isUsingSupabase ? 'Supabase API' : 'Local Mock'}`}
+            role="status"
+            aria-label={`Modo de base de datos actual: ${isUsingSupabase ? 'Conectado a Supabase API en la nube' : 'Modo local mock de contingencia'}`}
           >
-            <IonIcon icon={isUsingSupabase ? cloudDoneOutline : cloudOfflineOutline} />
+            <IonIcon icon={isUsingSupabase ? cloudDoneOutline : cloudOfflineOutline} aria-hidden="true" />
             <IonLabel>{isUsingSupabase ? 'Supabase API' : 'Local Mock'}</IonLabel>
           </IonChip>
         </IonToolbar>
 
-        {/* Barra de Filtro de Prioridad */}
+        {/* Barra de Filtro de Prioridad accesible */}
         <IonToolbar className="filter-toolbar">
           <IonSelect
             value={priorityFilter}
             placeholder="Filtrar Prioridad"
-            aria-label="Filtrar por nivel de prioridad"
+            aria-label="Filtrar paquetes por nivel de prioridad"
             interface="popover"
             className="priority-select"
             onIonChange={(e) => setPriorityFilter(e.detail.value as PackagePriority | 'ALL')}
           >
             <IonSelectOption value="ALL">Todas las Prioridades</IonSelectOption>
-            <IonSelectOption value="CRITICAL">Crítica</IonSelectOption>
-            <IonSelectOption value="STANDARD">Estándar</IonSelectOption>
-            <IonSelectOption value="LOW">Baja</IonSelectOption>
+            <IonSelectOption value="CRITICAL">Prioridad Crítica</IonSelectOption>
+            <IonSelectOption value="STANDARD">Prioridad Estándar</IonSelectOption>
+            <IonSelectOption value="LOW">Prioridad Baja</IonSelectOption>
           </IonSelect>
         </IonToolbar>
 
         {/* Searchbar para búsqueda en tiempo real por trackingCode */}
-        <div className="search-container">
+        <div className="search-container" role="search">
           <IonSearchbar
             value={searchQuery}
-            placeholder="Buscar por tracking (ej. LTK-4821-ES)..."
+            placeholder="Buscar tracking (ej. LTK-4821-ES)..."
             aria-label="Buscar paquetes por código de seguimiento"
             debounce={200}
             onIonInput={(e) => setSearchQuery(e.detail.value ?? '')}
@@ -131,37 +132,49 @@ const Home: React.FC = () => {
         </div>
       </IonHeader>
 
-      <IonContent fullscreen>
+      <IonContent fullscreen role="main">
         {/* Pull to refresh */}
         <IonRefresher slot="fixed" onIonRefresh={handleRefresh}>
           <IonRefresherContent pullingText="Desliza para actualizar" refreshingSpinner="circles" />
         </IonRefresher>
 
-        {/* Barra de métricas de cinta de paquetes */}
-        <div className="stats-bar" aria-label="Métricas de cinta de paquetes">
+        {/* Barra de métricas de cinta de paquetes con actualización en vivo para lectores de pantalla */}
+        <section
+          className="stats-bar"
+          aria-label="Métricas de cinta de paquetes"
+          aria-live="polite"
+        >
           <div className="stat-entry">
-            <span>Total:</span> <strong>{stats.total}</strong>
+            <span>Total:</span> <strong className="stat-value">{stats.total}</strong>
           </div>
           <div className="stat-entry">
-            <span style={{ color: '#d97706' }}>Tránsito:</span> <strong>{stats.inTransit}</strong>
+            <span style={{ color: '#b45309' }}>Tránsito:</span> <strong className="stat-value">{stats.inTransit}</strong>
           </div>
           <div className="stat-entry">
-            <span style={{ color: '#059669' }}>Inspeccionados:</span> <strong>{stats.inspected}</strong>
+            <span style={{ color: '#047857' }}>Inspeccionados:</span> <strong className="stat-value">{stats.inspected}</strong>
           </div>
           <div className="stat-entry">
-            <span style={{ color: '#dc2626' }}>Rechazados:</span> <strong>{stats.rejected}</strong>
+            <span style={{ color: '#b91c1c' }}>Rechazados:</span> <strong className="stat-value">{stats.rejected}</strong>
           </div>
-        </div>
+        </section>
 
         {/* Spinner de carga inicial */}
         {loading && packages.length === 0 && (
-          <div style={{ display: 'flex', justifyContent: 'center', padding: '32px' }}>
+          <div
+            style={{ display: 'flex', justifyContent: 'center', padding: '32px' }}
+            role="status"
+            aria-label="Cargando paquetes desde el servidor"
+          >
             <IonSpinner name="crescent" />
           </div>
         )}
 
-        {/* Renderizado declarativo con el componente autónomo reutilizable (Tarea 3) */}
-        <div style={{ padding: '4px 12px' }}>
+        {/* Renderizado de lista de paquetes accesible */}
+        <section
+          className="package-list-container"
+          aria-label="Lista de paquetes en cinta transportadora"
+          role="region"
+        >
           {filteredPackages.map((pkg: WarehousePackage) => (
             <PackageCard
               key={pkg.id}
@@ -169,14 +182,14 @@ const Home: React.FC = () => {
               onStatusChange={handleStatusChange}
             />
           ))}
-        </div>
+        </section>
 
         {/* Estado vacío declarativo */}
         {!loading && filteredPackages.length === 0 && (
-          <IonCard className="empty-state-card">
+          <IonCard className="empty-state-card" role="alert">
             <IonCardContent className="empty-state-content">
               <IonIcon icon={cubeOutline} className="empty-state-icon" aria-hidden="true" />
-              <h3 className="empty-state-title">No se encontraron paquetes</h3>
+              <h2 className="empty-state-title">No se encontraron paquetes</h2>
               <p className="empty-state-subtitle">
                 No hay paquetes en cinta que coincidan con el código de seguimiento &quot;
                 {searchQuery}&quot; o la prioridad seleccionada.
@@ -184,13 +197,14 @@ const Home: React.FC = () => {
               {(searchQuery !== '' || priorityFilter !== 'ALL') && (
                 <IonButton
                   fill="outline"
-                  size="small"
+                  className="clear-filters-btn"
+                  aria-label="Restablecer filtros de búsqueda y prioridad"
                   onClick={() => {
                     setSearchQuery('');
                     setPriorityFilter('ALL');
                   }}
                 >
-                  <IonIcon slot="start" icon={refreshOutline} />
+                  <IonIcon slot="start" icon={refreshOutline} aria-hidden="true" />
                   Limpiar filtros
                 </IonButton>
               )}
@@ -198,13 +212,14 @@ const Home: React.FC = () => {
           </IonCard>
         )}
 
-        {/* Feedback visual inmediato tipo Toast */}
+        {/* Notificaciones Toast accesibles */}
         <IonToast
           isOpen={toastMessage !== null}
           message={toastMessage ?? ''}
           duration={2500}
           onDidDismiss={() => setToastMessage(null)}
           position="bottom"
+          role="status"
         />
       </IonContent>
     </IonPage>
