@@ -1,0 +1,149 @@
+name: CI/CD Pipeline - LogiTrack Express
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  # ----------------------------------------------------------------------------
+  # Job 1: Verificación de Código, Tipado Estricto y Pruebas Unitarias
+  # ----------------------------------------------------------------------------
+  quality-check:
+    name: Lint, TypeCheck & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js (v22 LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Instalación limpia de dependencias
+        run: npm ci
+
+      - name: Verificación estricta de tipos TypeScript (strict: true)
+        run: npx tsc --noEmit
+
+      - name: Ejecución de la suite de pruebas unitarias (Vitest)
+        run: npm run test:unit
+
+  # ----------------------------------------------------------------------------
+  # Job 2: Compilación y Empaquetado de Producción (Vite)
+  # ----------------------------------------------------------------------------
+  build-production:
+    name: Build Production SPA
+    needs: quality-check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+
+      - name: Instalación de dependencias
+        run: npm ci
+
+      - name: Compilación de producción con Vite
+        run: npm run build
+
+      - name: Archivar artefactos de producción (dist/)
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-dist
+          path: dist/
+          retention-days: 7
+
+  # ----------------------------------------------------------------------------
+  # Job 3: Construcción de Contenedor Docker y Healthcheck
+  # ----------------------------------------------------------------------------
+  docker-build:
+    name: Docker Build & Verification
+    needs: build-production
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Configurar Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Construir imagen Docker Multi-Stage
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: logitrack-express:latest
+          load: true
+
+      - name: Ejecutar contenedor de prueba y verificar endpoint de salud
+        run: |
+          docker run -d --name test-app -p 8080:80 logitrack-express:latest
+          sleep 5
+          curl -f http://localhost:8080/healthz || exit 1
+          curl -sI http://localhost:8080/ | grep -q "200 OK" || exit 1
+          echo "Contenedor verificado con exito!"
+          docker stop test-app
+
+  # ----------------------------------------------------------------------------
+  # Job 4: Simulación de Despliegue en AWS (Emulador LocalStack S3)
+  # ----------------------------------------------------------------------------
+  aws-emulator-deploy:
+    name: AWS Emulator S3 Deployment
+    needs: build-production
+    runs-on: ubuntu-latest
+
+    services:
+      localstack:
+        image: localstack/localstack:latest
+        ports:
+          - 4566:4566
+        env:
+          SERVICES: s3
+          AWS_DEFAULT_REGION: eu-west-1
+
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+
+      - name: Descargar artefactos de producción
+        uses: actions/download-artifact@v4
+        with:
+          name: production-dist
+          path: dist/
+
+      - name: Instalar AWS CLI
+        run: |
+          sudo apt-get update && sudo apt-get install -y awscli
+
+      - name: Simular despliegue a bucket S3 en emulador AWS LocalStack
+        run: |
+          export AWS_ACCESS_KEY_ID=ci_test_key
+          export AWS_SECRET_ACCESS_KEY=ci_test_secret
+          export AWS_DEFAULT_REGION=eu-west-1
+          export ENDPOINT=http://localhost:4566
+
+          echo "Creando bucket S3 en el emulador AWS..."
+          aws --endpoint-url=$ENDPOINT s3 mb s3://logitrack-ci-bucket
+
+          echo "Configurando alojamiento estatico en el bucket..."
+          aws --endpoint-url=$ENDPOINT s3 website s3://logitrack-ci-bucket --index-document index.html --error-document index.html
+
+          echo "Sincronizando archivos estaticos al bucket..."
+          aws --endpoint-url=$ENDPOINT s3 sync dist/ s3://logitrack-ci-bucket
+
+          echo "Verificando contenido del bucket S3 en LocalStack..."
+          aws --endpoint-url=$ENDPOINT s3 ls s3://logitrack-ci-bucket/
+          echo "Despliegue simulado en AWS S3 completado con exito!"

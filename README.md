@@ -182,3 +182,56 @@ Para compilar para producción:
 ```bash
 npm run build
 ```
+
+---
+
+## 🐳 Despliegue Local con Docker y Emulador AWS (LocalStack)
+
+El proyecto incluye soporte completo para contenedorización y emulación de servicios en la nube de AWS (S3 Static Website Hosting) sin incurrir en costes:
+
+### 1. Despliegue Automatizado con un solo comando
+
+- **En Windows (PowerShell)**:
+  ```powershell
+  .\scripts\deploy-aws-emulator.ps1
+  ```
+- **En Linux / macOS (Bash)**:
+  ```bash
+  chmod +x scripts/deploy-aws-emulator.sh
+  ./scripts/deploy-aws-emulator.sh
+  ```
+
+### 2. Despliegue Manual con Docker Compose
+
+```powershell
+# 1. Compilar los artefactos de producción
+npm run build
+
+# 2. Construir la imagen y levantar los contenedores
+docker compose up -d --build
+
+# 3. Comprobar el estado de los servicios
+docker compose ps
+```
+
+### 3. Puntos de Acceso para Pruebas
+
+- **Aplicación Web en Docker (Nginx Alpine)**: [http://localhost:8080](http://localhost:8080)
+- **Endpoint de Salud (Health Check)**: [http://localhost:8080/healthz](http://localhost:8080/healthz)
+- **Aplicación alojada en Emulador AWS S3 (LocalStack)**: [http://localhost:4566/logitrack-express-bucket/index.html](http://localhost:4566/logitrack-express-bucket/index.html)
+
+Para detener los contenedores:
+```powershell
+docker compose down
+```
+
+---
+
+## 🚀 Pipeline de CI/CD (GitHub Actions)
+
+El archivo [`.github/workflows/ci-cd.yml`](.github/workflows/ci-cd.yml) automatiza en cada push o pull request:
+1. **Quality Check**: Chequeo estricto de tipos con TypeScript (`tsc --noEmit`) y ejecución de pruebas unitarias (`vitest`).
+2. **Build Production**: Empaquetado de producción con Vite y archivado del directorio `dist/`.
+3. **Docker Build**: Construcción de la imagen Docker multi-etapa y verificación del endpoint `/healthz`.
+4. **AWS Emulator S3 Deploy**: Despliegue y sincronización simulada en un contenedor LocalStack en el entorno CI.
+

@@ -191,7 +191,103 @@ export const useReactiveFilter = (
 
 ---
 
-## 7. Registro de Commits en GitHub
+## 7. Despliegue Local con Docker, Emulador AWS Cloud (LocalStack) y CI/CD
+
+### 7.1. Justificación de la Arquitectura de Contenedores (Docker Multi-Stage & Nginx)
+Para el despliegue local de la aplicación corporativa **LogiTrack Express**, se ha diseñado una estrategia de contenedorización basada en **construcción multi-etapa (*Multi-Stage Build*)** en el archivo `Dockerfile`:
+
+1. **Fase 1: Compilación (*Builder Stage*)**:
+   - Parte de una imagen ligera `node:22-alpine`.
+   - Se instalan las dependencias de forma determinista con `npm ci` a partir de `package-lock.json`.
+   - Se ejecuta la verificación estricta de tipos de TypeScript y la transpilación/empaquetado optimizado con **Vite** (`npm run build`), generando los activos en la carpeta `dist/`.
+2. **Fase 2: Servidor Web de Producción (*Runtime Stage*)**:
+   - Utiliza la imagen `nginx:1.27-alpine` (tamaño inferior a 25MB).
+   - Se copian exclusivamente los artefactos compilados desde la etapa anterior hacia `/usr/share/nginx/html`, descartando el entorno Node.js, código fuente y dependencias de desarrollo (`node_modules`).
+   - Se incorpora un archivo de configuración de Nginx optimizado (`nginx.conf`):
+     - **Enrutamiento SPA**: Directiva `try_files $uri $uri/ /index.html;` para permitir la navegación interna sin generar errores 404 al refrescar la página.
+     - **Compresión Gzip**: Habilitada para tipos MIME web (`text/css`, `application/javascript`, `application/json`, etc.), minimizando la latencia en redes móviles de almacén.
+     - **Cabeceras de Seguridad**: Inclusión de `X-Frame-Options`, `X-Content-Type-Options`, `X-XSS-Protection` y `Referrer-Policy`.
+     - **Caché Inmutable**: Política `max-age=31536000, immutable` para los recursos versionados con hash en `/assets/`.
+     - **Sonda de Salud (*Health Check*)**: Endpoint `/healthz` que responde con código HTTP 200 para la monitorización automática del contenedor.
+
+### 7.2. Emulador de Servicios AWS Cloud (LocalStack S3 Static Hosting)
+En arquitecturas modernas en la nube, las aplicaciones frontend estáticas (Single Page Applications) se alojan habitualmente en depósitos de objetos **AWS S3** configurados como sitios web estáticos (*Static Website Hosting*).
+
+Para emular este entorno de nube de forma local y sin costes:
+- Se integra **LocalStack** mediante `docker-compose.yml`, simulando la API de AWS S3 en el puerto `4566`.
+- Se incorpora un servicio orquestado `aws-s3-deployer` basado en `amazon/aws-cli` que:
+  1. Espera a que el emulador LocalStack esté saludable (`healthcheck`).
+  2. Crea el depósito en el emulador: `aws s3 mb s3://logitrack-express-bucket`.
+  3. Configura el alojamiento web estático: `aws s3 website s3://logitrack-express-bucket --index-document index.html --error-document index.html`.
+  4. Sincroniza los ficheros estáticos de la aplicación (`dist/`) hacia el bucket en LocalStack mediante `aws s3 sync`.
+
+### 7.3. Pipeline de Integración y Entrega Continua (CI/CD con GitHub Actions)
+Se ha implementado el flujo de trabajo automatizado en `.github/workflows/ci-cd.yml`, estructurado en 4 etapas (*jobs*) secuenciales:
+
+```
+[ Push a main / PR ]
+         │
+         ▼
+┌──────────────────────────────────────────────┐
+│  Job 1: Lint, TypeCheck & Unit Tests         │
+│  - npx tsc --noEmit                          │
+│  - npm run test:unit (13 tests passing)      │
+└──────────────────────┬───────────────────────┘
+                       │
+                       ▼
+┌──────────────────────────────────────────────┐
+│  Job 2: Build Production SPA                 │
+│  - npm run build (Vite + TS)                 │
+│  - upload-artifact (dist/)                   │
+└──────────────────────┬───────────────────────┘
+                       │
+         ┌─────────────┴─────────────┐
+         ▼                           ▼
+┌─────────────────────────┐ ┌───────────────────────────────────┐
+│ Job 3: Docker Build     │ │ Job 4: AWS Emulator S3 Deploy     │
+│ - Docker Multi-Stage    │ │ - LocalStack Service Container    │
+│ - Healthcheck /healthz  │ │ - S3 Bucket Creation & Web Sync   │
+└─────────────────────────┘ └───────────────────────────────────┘
+```
+
+### 7.4. Comandos de Terminal para Despliegue y Verificación
+
+#### Opción A: Despliegue con el Script Automatizado (Recomendado)
+- **En Windows (PowerShell)**:
+  ```powershell
+  .\scripts\deploy-aws-emulator.ps1
+  ```
+- **En Linux / macOS (Bash)**:
+  ```bash
+  chmod +x scripts/deploy-aws-emulator.sh
+  ./scripts/deploy-aws-emulator.sh
+  ```
+
+#### Opción B: Despliegue Manual con Docker Compose
+1. Compilar el proyecto para generar los estáticos:
+   ```powershell
+   npm run build
+   ```
+2. Levantar los contenedores de la aplicación y el emulador AWS:
+   ```powershell
+   docker compose up -d --build
+   ```
+3. Comprobar el estado de los contenedores:
+   ```powershell
+   docker compose ps
+   ```
+4. Puntos de acceso para verificación:
+   - **Aplicación en Docker (Nginx)**: [http://localhost:8080](http://localhost:8080)
+   - **Comprobación de salud (Health Check)**: [http://localhost:8080/healthz](http://localhost:8080/healthz)
+   - **Aplicación alojada en Emulador AWS S3 (LocalStack)**: [http://localhost:4566/logitrack-express-bucket/index.html](http://localhost:4566/logitrack-express-bucket/index.html)
+5. Detener los contenedores cuando se finalice la prueba:
+   ```powershell
+   docker compose down
+   ```
+
+---
+
+## 8. Registro de Commits en GitHub
 
 Todos los cambios han sido versionados en el repositorio [Actividad2Individual](https://github.com/PabloSorMar/Actividad2Individual.git) con mensajes descriptivos por tarea:
 
@@ -200,3 +296,6 @@ Todos los cambios han sido versionados en el repositorio [Actividad2Individual](
 3. `489b939`: `feat(tarea-3): implementar componente autónomo PackageCard, integración en Home y scripts SQL de Supabase`
 4. `c518698`: `feat(tarea-4): auditoria y adaptacion de accesibilidad WCAG 2.1 AA, contraste, roles ARIA y ergonomia industrial`
 5. `6e7b5e8`: `feat(tarea-5): refactorizacion reactiva con RxJS useReactiveFilter, prevencion de fugas de memoria y documentacion tecnica`
+6. `74c4550`: `docs: anadir memoria tecnica y evidencias para el PDF de entrega`
+7. Próximo commit: `feat(devops): implementar despliegue local docker, emulador aws localstack y pipeline ci-cd con github actions`
+

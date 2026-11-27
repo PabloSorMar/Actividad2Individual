@@ -1,0 +1,78 @@
+services:
+  # ----------------------------------------------------------------------------
+  # 1. Contenedor Web Dockerizado de LogiTrack Express (Nginx Alpine)
+  # ----------------------------------------------------------------------------
+  logitrack-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logitrack-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    networks:
+      - logitrack-network
+
+  # ----------------------------------------------------------------------------
+  # 2. Emulador de Servicios AWS Cloud (LocalStack - S3 Static Website Hosting)
+  # ----------------------------------------------------------------------------
+  aws-emulator:
+    image: localstack/localstack:latest
+    container_name: logitrack-aws-emulator
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=eu-west-1
+      - DOCKER_HOST=unix:///var/run/docker.sock
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - logitrack-network
+
+  # ----------------------------------------------------------------------------
+  # 3. Desplegador Automático hacia el Emulador AWS S3 (AWS CLI)
+  # ----------------------------------------------------------------------------
+  aws-s3-deployer:
+    image: amazon/aws-cli:latest
+    container_name: logitrack-aws-deployer
+    depends_on:
+      aws-emulator:
+        condition: service_healthy
+    volumes:
+      - ./dist:/dist:ro
+    environment:
+      - AWS_ACCESS_KEY_ID=mock_key
+      - AWS_SECRET_ACCESS_KEY=mock_secret
+      - AWS_DEFAULT_REGION=eu-west-1
+    entrypoint: >
+      /bin/sh -c "
+        echo '=== [AWS S3 Deployer] Conectando con el Emulador AWS LocalStack ===';
+        aws --endpoint-url=http://aws-emulator:4566 s3 mb s3://logitrack-express-bucket || true;
+        aws --endpoint-url=http://aws-emulator:4566 s3 website s3://logitrack-express-bucket --index-document index.html --error-document index.html;
+        if [ -d /dist ] && [ \"$$(ls -A /dist)\" ]; then
+          echo '=== [AWS S3 Deployer] Sincronizando build hacia el bucket S3 emulado ===';
+          aws --endpoint-url=http://aws-emulator:4566 s3 sync /dist s3://logitrack-express-bucket;
+          echo '=== [AWS S3 Deployer] Despliegue en AWS Emulator completado con éxito! ===';
+          echo 'URL de acceso estático en emulador: http://localhost:4566/logitrack-express-bucket/index.html';
+        else
+          echo 'AVISO: Directorio /dist no montado o vacio. Se recomienda ejecutar npm run build previamente para sincronizacion directa.';
+        fi;
+      "
+    networks:
+      - logitrack-network
+
+networks:
+  logitrack-network:
+    driver: bridge
