@@ -13,25 +13,24 @@ services:
     environment:
       - NODE_ENV=production
     healthcheck:
-      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/healthz"]
-      interval: 15s
-      timeout: 5s
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 3s
       retries: 3
     networks:
       - logitrack-network
 
   # ----------------------------------------------------------------------------
-  # 2. Emulador de Servicios AWS Cloud (LocalStack - S3 Static Website Hosting)
+  # 2. Emulador de Servicios AWS Cloud (LocalStack 3.8.0 - S3 Static Website)
   # ----------------------------------------------------------------------------
   aws-emulator:
-    image: localstack/localstack:latest
+    image: localstack/localstack:3.8.0
     container_name: logitrack-aws-emulator
     ports:
       - "4566:4566"
     environment:
       - SERVICES=s3
       - AWS_DEFAULT_REGION=eu-west-1
-      - DOCKER_HOST=unix:///var/run/docker.sock
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
       interval: 10s
