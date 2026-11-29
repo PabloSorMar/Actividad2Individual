@@ -15,8 +15,8 @@ La solución para **LogiTrack Express** se ha implementado adoptando una arquite
 1. **Capa de Modelo (`src/models/package.model.ts`)**: Tipado fuerte sin tipos `any`. Define `WarehousePackage`, `PackagePriority` y `PackageStatus`.
 2. **Capa de Servicio Reactivo (`src/services/package.service.ts`)**: Patrón Observer (suscripción reactiva) con almacenamiento inmutable (`Object.freeze`) y cliente de Supabase (`@supabase/supabase-js`) con contingencia automática a datos mockeados locales en caso de desconexión.
 3. **Capa de Componentes Autónomos (`src/components/PackageCard.tsx`)**: Componente encapsulado y reutilizable con paso de datos vía props (`packageItem`, equivalente a `@Input()`) y emisión tipada de eventos (`onStatusChange`, equivalente a `@Output()`).
-4. **Capa de Filtrado Reactivo (`src/hooks/useReactiveFilter.ts`)**: Pipeline reactivo mediante operadores de RxJS (`Subject`, `debounceTime`, `distinctUntilChanged`, `switchMap`, `takeUntil`) con gestión de ciclo de vida libre de fugas de memoria.
-5. **Capa de Presentación Declarativa (`src/pages/Home.tsx`)**: Integración con componentes nativos de Ionic (`IonHeader`, `IonToolbar`, `IonSearchbar`, `IonSelect`, `IonList`, `IonToast`, `IonRefresher`).
+4. **Capa de Filtrado Reactivo (`src/hooks/useReactiveFilter.ts`)**: Pipeline reactivo mediante operadores de RxJS (`Subject`, `debounceTime`, `distinctUntilChanged`, `switchMap`, `takeUntil`) con soporte de filtros por prioridad y estado, libre de fugas de memoria.
+5. **Capa de Presentación Declarativa y Ergonomía (`src/pages/Home.tsx`)**: Integración con componentes nativos de Ionic (`IonHeader`, `IonToolbar`, `IonSearchbar`, `IonToast`, `IonRefresher`), selector de formato de visualización (Lista vs Cuadrícula multi-columna), botones de filtrado con contadores, métricas clicables y alternador de Modo Oscuro / Claro.
 
 ---
 

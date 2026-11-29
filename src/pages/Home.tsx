@@ -1,13 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import {
   IonContent,
   IonHeader,
   IonPage,
-  IonTitle,
   IonToolbar,
   IonSearchbar,
-  IonSegment,
-  IonSegmentButton,
   IonChip,
   IonCard,
   IonCardContent,
@@ -25,15 +22,16 @@ import {
   cloudDoneOutline,
   cloudOfflineOutline,
   refreshOutline,
-  hourglassOutline,
-  checkmarkCircleOutline,
-  closeCircleOutline,
-  flashOutline,
+  gridOutline,
+  listOutline,
+  moonOutline,
+  sunnyOutline,
+  alertCircleOutline,
   shieldCheckmarkOutline,
-  appsOutline
+  informationCircleOutline
 } from 'ionicons/icons';
 
-import { PackagePriority, WarehousePackage } from '../models/package.model';
+import { PackagePriority, PackageStatus, WarehousePackage } from '../models/package.model';
 import { usePackages } from '../hooks/usePackages';
 import { useReactiveFilter } from '../hooks/useReactiveFilter';
 import { PackageCard, StatusChangeEvent } from '../components/PackageCard';
@@ -42,30 +40,53 @@ import './Home.css';
 const Home: React.FC = () => {
   const { packages, loading, isUsingSupabase, updateStatus, refresh } = usePackages();
 
+  // Estados de interfaz y preferencias
   const [priorityFilter, setPriorityFilter] = useState<PackagePriority | 'ALL'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<PackageStatus | 'ALL'>('ALL');
+  const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Modo Oscuro / Claro
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    const saved = localStorage.getItem('logitrack_theme');
+    if (saved !== null) return saved === 'dark';
+    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+  });
+
+  useEffect(() => {
+    if (darkMode) {
+      document.documentElement.classList.add('ion-palette-dark');
+      localStorage.setItem('logitrack_theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('ion-palette-dark');
+      localStorage.setItem('logitrack_theme', 'light');
+    }
+  }, [darkMode]);
 
   // Filtrado reactivo optimizado con operadores RxJS y gestión de memoria (Tarea 5)
   const { searchTerm, filteredPackages, onSearchChange } = useReactiveFilter(packages, {
     priorityFilter,
+    statusFilter,
     debounceMs: 250
   });
 
   // Contadores estadísticos de la cinta transportadora
   const stats = useMemo(() => {
-    const total = packages.length;
-    const inTransit = packages.filter((p) => p.status === 'IN_TRANSIT').length;
-    const inspected = packages.filter((p) => p.status === 'INSPECTED').length;
-    const rejected = packages.filter((p) => p.status === 'REJECTED').length;
-    const completed = inspected + rejected;
-    const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
-
     return {
-      total,
-      inTransit,
-      inspected,
-      rejected,
-      progressPercent
+      total: packages.length,
+      inTransit: packages.filter((p) => p.status === 'IN_TRANSIT').length,
+      inspected: packages.filter((p) => p.status === 'INSPECTED').length,
+      rejected: packages.filter((p) => p.status === 'REJECTED').length
+    };
+  }, [packages]);
+
+  // Contadores por prioridad para los botones de filtrado
+  const priorityCounts = useMemo(() => {
+    return {
+      ALL: packages.length,
+      CRITICAL: packages.filter((p) => p.priority === 'CRITICAL').length,
+      STANDARD: packages.filter((p) => p.priority === 'STANDARD').length,
+      LOW: packages.filter((p) => p.priority === 'LOW').length
     };
   }, [packages]);
 
@@ -88,59 +109,113 @@ const Home: React.FC = () => {
     }
   };
 
+  // Alternar filtro de estado al hacer clic en las tarjetas de estadísticas
+  const toggleStatusFilter = (status: PackageStatus | 'ALL') => {
+    if (statusFilter === status) {
+      setStatusFilter('ALL');
+    } else {
+      setStatusFilter(status);
+    }
+  };
+
   return (
     <IonPage>
       {/* Cabecera Corporativa LogiTrack Express accesible */}
       <IonHeader role="banner">
         <IonToolbar className="logitrack-header">
           <div className="logitrack-brand" slot="start">
-            <div className="brand-icon-box" aria-hidden="true">
-              <IonIcon icon={cubeOutline} className="brand-icon" />
-            </div>
-            <div>
-              <h1 className="logitrack-title">LogiTrack Express</h1>
-              <span style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>
-                Control de Cinta &bull; Almacén Central
-              </span>
-            </div>
+            <IonIcon icon={cubeOutline} aria-hidden="true" />
+            <h1 className="logitrack-title">LogiTrack Express</h1>
           </div>
-          <IonChip
-            slot="end"
-            color={isUsingSupabase ? 'success' : 'medium'}
-            className="connection-chip"
-            role="status"
-            aria-label={`Modo de base de datos actual: ${isUsingSupabase ? 'Conectado a Supabase API en la nube' : 'Modo local mock de contingencia'}`}
-          >
-            <IonIcon icon={isUsingSupabase ? cloudDoneOutline : cloudOfflineOutline} aria-hidden="true" />
-            <IonLabel>{isUsingSupabase ? 'Supabase API' : 'Local Mock'}</IonLabel>
-          </IonChip>
+
+          <div slot="end" className="header-actions">
+            {/* Botón de alternar formato de vista: Lista vs Cuadrícula */}
+            <IonButton
+              fill="clear"
+              className="header-icon-btn"
+              aria-label={viewMode === 'list' ? 'Cambiar a vista en cuadrícula de múltiples columnas' : 'Cambiar a vista en lista'}
+              title={viewMode === 'list' ? 'Vista Cuadrícula' : 'Vista Lista'}
+              onClick={() => setViewMode(viewMode === 'list' ? 'grid' : 'list')}
+            >
+              <IonIcon slot="icon-only" icon={viewMode === 'list' ? gridOutline : listOutline} aria-hidden="true" />
+            </IonButton>
+
+            {/* Botón de alternar Modo Oscuro / Modo Claro */}
+            <IonButton
+              fill="clear"
+              className="header-icon-btn"
+              aria-label={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
+              title={darkMode ? 'Modo Claro' : 'Modo Oscuro'}
+              onClick={() => setDarkMode(!darkMode)}
+            >
+              <IonIcon slot="icon-only" icon={darkMode ? sunnyOutline : moonOutline} aria-hidden="true" />
+            </IonButton>
+
+            {/* Chip indicador de conexión a Supabase */}
+            <IonChip
+              color={isUsingSupabase ? 'success' : 'medium'}
+              className="connection-chip"
+              role="status"
+              aria-label={`Modo de base de datos actual: ${isUsingSupabase ? 'Conectado a Supabase API en la nube' : 'Modo local mock de contingencia'}`}
+            >
+              <IonIcon icon={isUsingSupabase ? cloudDoneOutline : cloudOfflineOutline} aria-hidden="true" />
+              <IonLabel>{isUsingSupabase ? 'Supabase API' : 'Local Mock'}</IonLabel>
+            </IonChip>
+          </div>
         </IonToolbar>
 
-        {/* Barra de Filtro con Selector de Segmentos Ergonómico */}
-        <IonToolbar className="filter-toolbar">
-          <IonSegment
-            value={priorityFilter}
-            aria-label="Filtrar paquetes por nivel de prioridad"
-            className="priority-segment"
-            onIonChange={(e) => setPriorityFilter(e.detail.value as PackagePriority | 'ALL')}
-          >
-            <IonSegmentButton value="ALL" className="priority-segment-btn">
-              <IonIcon icon={appsOutline} aria-hidden="true" />
-              <IonLabel>Todos</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="CRITICAL" className="priority-segment-btn">
-              <IonIcon icon={flashOutline} aria-hidden="true" style={{ color: '#ef4444' }} />
-              <IonLabel>Crítica</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="STANDARD" className="priority-segment-btn">
+        {/* Barra de Filtros Mejorada: Botones de Prioridad con contadores e iconos */}
+        <div className="filter-toolbar" role="toolbar" aria-label="Filtros de prioridad de paquetes">
+          <div className="filter-pills-scroll">
+            <button
+              type="button"
+              className={`filter-pill-btn ${priorityFilter === 'ALL' ? 'active' : ''}`}
+              onClick={() => setPriorityFilter('ALL')}
+              aria-pressed={priorityFilter === 'ALL'}
+              aria-label={`Todas las prioridades, ${priorityCounts.ALL} paquetes`}
+            >
+              <IonIcon icon={cubeOutline} aria-hidden="true" />
+              <span>Todas</span>
+              <span className="pill-count">{priorityCounts.ALL}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill-btn ${priorityFilter === 'CRITICAL' ? 'active' : ''}`}
+              onClick={() => setPriorityFilter('CRITICAL')}
+              aria-pressed={priorityFilter === 'CRITICAL'}
+              aria-label={`Prioridad Crítica, ${priorityCounts.CRITICAL} paquetes`}
+            >
+              <IonIcon icon={alertCircleOutline} aria-hidden="true" style={{ color: '#ef4444' }} />
+              <span>Crítica</span>
+              <span className="pill-count">{priorityCounts.CRITICAL}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill-btn ${priorityFilter === 'STANDARD' ? 'active' : ''}`}
+              onClick={() => setPriorityFilter('STANDARD')}
+              aria-pressed={priorityFilter === 'STANDARD'}
+              aria-label={`Prioridad Estándar, ${priorityCounts.STANDARD} paquetes`}
+            >
               <IonIcon icon={shieldCheckmarkOutline} aria-hidden="true" style={{ color: '#3b82f6' }} />
-              <IonLabel>Estándar</IonLabel>
-            </IonSegmentButton>
-            <IonSegmentButton value="LOW" className="priority-segment-btn">
-              <IonLabel>Baja</IonLabel>
-            </IonSegmentButton>
-          </IonSegment>
-        </IonToolbar>
+              <span>Estándar</span>
+              <span className="pill-count">{priorityCounts.STANDARD}</span>
+            </button>
+
+            <button
+              type="button"
+              className={`filter-pill-btn ${priorityFilter === 'LOW' ? 'active' : ''}`}
+              onClick={() => setPriorityFilter('LOW')}
+              aria-pressed={priorityFilter === 'LOW'}
+              aria-label={`Prioridad Baja, ${priorityCounts.LOW} paquetes`}
+            >
+              <IonIcon icon={informationCircleOutline} aria-hidden="true" style={{ color: '#94a3b8' }} />
+              <span>Baja</span>
+              <span className="pill-count">{priorityCounts.LOW}</span>
+            </button>
+          </div>
+        </div>
 
         {/* Searchbar para búsqueda en tiempo real por trackingCode */}
         <div className="search-container" role="search">
@@ -161,65 +236,55 @@ const Home: React.FC = () => {
           <IonRefresherContent pullingText="Desliza para actualizar" refreshingSpinner="circles" />
         </IonRefresher>
 
-        {/* Dashboard de KPIs y métricas en cinta transportadora */}
+        {/* Barra de métricas de cinta de paquetes con alto contraste y clicables para filtrar */}
         <section
-          className="dashboard-wrapper"
+          className="stats-bar"
           aria-label="Métricas de cinta de paquetes"
           aria-live="polite"
         >
-          {/* Tarjeta de Progreso General de la Cinta */}
-          <div className="progress-card">
-            <div className="progress-header">
-              <span>Progreso de Clasificación</span>
-              <span style={{ color: '#2563eb' }}>{stats.progressPercent}% completado</span>
-            </div>
-            <div className="progress-bar-bg" role="progressbar" aria-valuenow={stats.progressPercent} aria-valuemin={0} aria-valuemax={100}>
-              <div className="progress-bar-fill" style={{ width: `${stats.progressPercent}%` }}></div>
-            </div>
-          </div>
+          <button
+            type="button"
+            className={`stat-entry stat-total ${statusFilter === 'ALL' ? 'active-filter' : ''}`}
+            onClick={() => setStatusFilter('ALL')}
+            aria-label={`Filtrar por total de paquetes: ${stats.total}`}
+            aria-pressed={statusFilter === 'ALL'}
+          >
+            <span className="stat-label">Total:</span>
+            <strong className="stat-value">{stats.total}</strong>
+          </button>
 
-          {/* Cuadrícula de KPIs Visuales */}
-          <div className="kpi-grid">
-            <div className="kpi-card kpi-total">
-              <div className="kpi-icon-box" aria-hidden="true">
-                <IonIcon icon={cubeOutline} />
-              </div>
-              <div className="kpi-info">
-                <span className="kpi-label">Total:</span>
-                <span className="kpi-value">{stats.total}</span>
-              </div>
-            </div>
+          <button
+            type="button"
+            className={`stat-entry stat-transit ${statusFilter === 'IN_TRANSIT' ? 'active-filter' : ''}`}
+            onClick={() => toggleStatusFilter('IN_TRANSIT')}
+            aria-label={`Filtrar paquetes en tránsito: ${stats.inTransit}`}
+            aria-pressed={statusFilter === 'IN_TRANSIT'}
+          >
+            <span className="stat-label">Tránsito:</span>
+            <strong className="stat-value">{stats.inTransit}</strong>
+          </button>
 
-            <div className="kpi-card kpi-transit">
-              <div className="kpi-icon-box" aria-hidden="true">
-                <IonIcon icon={hourglassOutline} />
-              </div>
-              <div className="kpi-info">
-                <span className="kpi-label">Tránsito:</span>
-                <span className="kpi-value" style={{ color: '#d97706' }}>{stats.inTransit}</span>
-              </div>
-            </div>
+          <button
+            type="button"
+            className={`stat-entry stat-inspected ${statusFilter === 'INSPECTED' ? 'active-filter' : ''}`}
+            onClick={() => toggleStatusFilter('INSPECTED')}
+            aria-label={`Filtrar paquetes inspeccionados: ${stats.inspected}`}
+            aria-pressed={statusFilter === 'INSPECTED'}
+          >
+            <span className="stat-label">Inspeccionados:</span>
+            <strong className="stat-value">{stats.inspected}</strong>
+          </button>
 
-            <div className="kpi-card kpi-inspected">
-              <div className="kpi-icon-box" aria-hidden="true">
-                <IonIcon icon={checkmarkCircleOutline} />
-              </div>
-              <div className="kpi-info">
-                <span className="kpi-label">Inspeccionados:</span>
-                <span className="kpi-value" style={{ color: '#059669' }}>{stats.inspected}</span>
-              </div>
-            </div>
-
-            <div className="kpi-card kpi-rejected">
-              <div className="kpi-icon-box" aria-hidden="true">
-                <IonIcon icon={closeCircleOutline} />
-              </div>
-              <div className="kpi-info">
-                <span className="kpi-label">Rechazados:</span>
-                <span className="kpi-value" style={{ color: '#dc2626' }}>{stats.rejected}</span>
-              </div>
-            </div>
-          </div>
+          <button
+            type="button"
+            className={`stat-entry stat-rejected ${statusFilter === 'REJECTED' ? 'active-filter' : ''}`}
+            onClick={() => toggleStatusFilter('REJECTED')}
+            aria-label={`Filtrar paquetes rechazados: ${stats.rejected}`}
+            aria-pressed={statusFilter === 'REJECTED'}
+          >
+            <span className="stat-label">Rechazados:</span>
+            <strong className="stat-value">{stats.rejected}</strong>
+          </button>
         </section>
 
         {/* Spinner de carga inicial */}
@@ -233,10 +298,10 @@ const Home: React.FC = () => {
           </div>
         )}
 
-        {/* Renderizado de lista de paquetes con el componente visual reutilizable */}
+        {/* Renderizado de lista o cuadrícula de paquetes según formato seleccionado */}
         <section
-          className="package-list-container"
-          aria-label="Lista de paquetes en cinta transportadora"
+          className={`package-container ${viewMode === 'grid' ? 'view-grid' : 'view-list'}`}
+          aria-label={`Lista de paquetes en cinta transportadora (vista en ${viewMode === 'grid' ? 'cuadrícula' : 'lista'})`}
           role="region"
         >
           {filteredPackages.map((pkg: WarehousePackage) => (
@@ -255,21 +320,22 @@ const Home: React.FC = () => {
               <IonIcon icon={cubeOutline} className="empty-state-icon" aria-hidden="true" />
               <h2 className="empty-state-title">No se encontraron paquetes</h2>
               <p className="empty-state-subtitle">
-                No hay paquetes en cinta que coincidan con el código de seguimiento &quot;
-                {searchTerm}&quot; o la prioridad seleccionada.
+                No hay paquetes en cinta que coincidan con el código &quot;
+                {searchTerm}&quot;, prioridad o estado seleccionado.
               </p>
-              {(searchTerm !== '' || priorityFilter !== 'ALL') && (
+              {(searchTerm !== '' || priorityFilter !== 'ALL' || statusFilter !== 'ALL') && (
                 <IonButton
                   fill="outline"
                   className="clear-filters-btn"
-                  aria-label="Restablecer filtros de búsqueda y prioridad"
+                  aria-label="Restablecer filtros de búsqueda, estado y prioridad"
                   onClick={() => {
                     onSearchChange('');
                     setPriorityFilter('ALL');
+                    setStatusFilter('ALL');
                   }}
                 >
                   <IonIcon slot="start" icon={refreshOutline} aria-hidden="true" />
-                  Limpiar filtros
+                  Limpiar todos los filtros
                 </IonButton>
               )}
             </IonCardContent>

@@ -1,45 +1,43 @@
-/* ==============================================================================
-   Estilos Corporativos LogiTrack Express - Vista Principal (Home)
-   Diseño de Alta Tecnología Logística adaptado a WCAG 2.1 AA
-   ============================================================================== */
-
-/* Cabecera Corporativa */
+/* Estilos corporativos LogiTrack Express adaptados a WCAG 2.1 AA */
 .logitrack-header {
   --background: #0f172a;
   --color: #ffffff;
-  border-bottom: 2px solid #2563eb;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  border-bottom: 3px solid #2563eb;
 }
 
 .logitrack-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding-left: 8px;
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
-.brand-icon-box {
-  width: 38px;
-  height: 38px;
-  background: linear-gradient(135deg, #2563eb, #1d4ed8);
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
-}
-
-.brand-icon {
-  font-size: 1.4rem;
-  color: #ffffff;
+.logitrack-brand ion-icon {
+  font-size: 1.6rem;
+  color: #60a5fa;
 }
 
 .logitrack-title {
-  font-size: 1.22rem;
+  font-size: 1.2rem;
   font-weight: 800;
-  letter-spacing: 0.5px;
   margin: 0;
   color: #ffffff;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.header-icon-btn {
+  --color: #ffffff;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 1.25rem;
 }
 
 .connection-chip {
@@ -47,213 +45,217 @@
   font-weight: 700;
   padding: 0 10px;
   height: 28px;
-  border-radius: 14px;
 }
 
-/* Barra de Filtro con Segmentos Ergonómicos */
+/* ==============================================================================
+   Barra de Filtros Mejorada
+   ============================================================================== */
 .filter-toolbar {
-  --background: #1e293b;
+  --background: var(--stat-bg, #ffffff);
   --padding-start: 12px;
   --padding-end: 12px;
-  padding: 6px 0;
-  border-bottom: 1px solid #334155;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--stat-border, #e2e8f0);
 }
 
-.priority-segment {
-  --background: #0f172a;
+.filter-pills-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 12px;
+  scrollbar-width: none;
 }
 
-.priority-segment-btn {
-  --color: #94a3b8;
-  --color-checked: #ffffff;
-  --indicator-color: #2563eb;
+.filter-pills-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--filter-btn-bg, #f1f5f9);
+  color: var(--filter-btn-text, #334155);
+  border: 1px solid var(--stat-border, #cbd5e1);
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 0.88rem;
   font-weight: 700;
-  font-size: 0.85rem;
-  min-height: 40px;
+  cursor: pointer;
+  min-height: 44px; /* Ergonomía táctil industrial */
+  white-space: nowrap;
+  transition: all 0.2s ease;
 }
 
-/* Barra de Búsqueda */
+.filter-pill-btn:hover {
+  filter: brightness(0.95);
+}
+
+.filter-pill-btn.active {
+  background: var(--filter-btn-active-bg, #1d4ed8);
+  color: var(--filter-btn-active-text, #ffffff);
+  border-color: var(--filter-btn-active-bg, #1d4ed8);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.pill-count {
+  background: rgba(0, 0, 0, 0.15);
+  color: inherit;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+}
+
+.filter-pill-btn.active .pill-count {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* Searchbar */
 .search-container {
   padding: 8px 16px 12px 16px;
-  background-color: #1e293b;
+  background-color: var(--filter-bar-bg, #f1f5f9);
 }
 
 .custom-searchbar {
-  --background: #0f172a;
-  --color: #ffffff;
-  --placeholder-color: #94a3b8;
-  --icon-color: #38bdf8;
-  --clear-button-color: #94a3b8;
-  --border-radius: 12px;
+  --background: var(--card-bg, #ffffff);
+  --color: var(--ion-text-color, #0f172a);
+  --placeholder-color: #64748b;
+  --icon-color: #64748b;
+  --clear-button-color: #64748b;
+  --border-radius: 8px;
   padding: 0;
   min-height: 44px;
-  border: 1px solid #334155;
+  border: 1px solid var(--stat-border, #cbd5e1);
+  border-radius: 8px;
 }
 
-/* Dashboard de KPIs y Barra de Progreso */
-.dashboard-wrapper {
-  padding: 14px 16px 4px 16px;
-}
-
-.progress-card {
-  background: var(--ion-card-background, #ffffff);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 12px;
-  border: 1px solid var(--ion-color-step-150, #e2e8f0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-}
-
-.progress-header {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.86rem;
-  font-weight: 700;
-  color: var(--ion-text-color, #0f172a);
-  margin-bottom: 6px;
-}
-
-.progress-bar-bg {
-  width: 100%;
-  height: 8px;
-  background: var(--ion-color-step-100, #e2e8f0);
-  border-radius: 6px;
-  overflow: hidden;
-}
-
-.progress-bar-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #2563eb, #10b981);
-  border-radius: 6px;
-  transition: width 0.4s ease;
-}
-
-/* Cuadrícula de 4 Tarjetas KPI */
-.kpi-grid {
+/* ==============================================================================
+   Métricas de Cinta (Con alto contraste y clicables para filtrar)
+   ============================================================================== */
+.stats-bar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 6px;
-}
-
-@media (max-width: 600px) {
-  .kpi-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-.kpi-card {
-  background: var(--ion-card-background, #ffffff);
+  gap: 8px;
+  padding: 8px 16px;
+  margin: 12px 16px 8px 16px;
+  background: var(--stat-bg, #ffffff);
   border-radius: 12px;
-  padding: 12px 10px;
-  border: 1px solid var(--ion-color-step-150, #e2e8f0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  position: relative;
-  overflow: hidden;
+  border: 1px solid var(--stat-border, #cbd5e1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 }
 
-.kpi-icon-box {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.kpi-icon-box ion-icon {
-  font-size: 1.3rem;
-}
-
-.kpi-total .kpi-icon-box {
-  background: rgba(37, 99, 235, 0.12);
-  color: #2563eb;
-}
-
-.kpi-transit .kpi-icon-box {
-  background: rgba(217, 119, 6, 0.12);
-  color: #d97706;
-}
-
-.kpi-inspected .kpi-icon-box {
-  background: rgba(5, 150, 105, 0.12);
-  color: #059669;
-}
-
-.kpi-rejected .kpi-icon-box {
-  background: rgba(220, 38, 38, 0.12);
-  color: #dc2626;
-}
-
-.kpi-info {
+.stat-entry {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 44px;
 }
 
-.kpi-label {
-  font-size: 0.76rem;
+.stat-entry:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.stat-entry.active-filter {
+  border-color: var(--ion-color-primary, #1d4ed8);
+  background: rgba(29, 78, 216, 0.08);
+}
+
+.stat-label {
+  font-size: 0.78rem;
   font-weight: 700;
-  color: var(--ion-color-medium, #64748b);
+  color: var(--card-detail-label, #475569);
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.5px;
 }
 
-.kpi-value {
+.stat-value {
   font-size: 1.3rem;
   font-weight: 900;
-  line-height: 1.1;
-  color: var(--ion-text-color, #0f172a);
+  margin-top: 2px;
 }
 
-/* Lista de paquetes */
-.package-list-container {
-  padding: 4px 16px 20px 16px;
+/* Colores específicos de alto contraste para métricas */
+.stat-total .stat-value {
+  color: var(--stat-total-color, #0f172a);
 }
 
-/* Estado vacío */
+.stat-transit .stat-value {
+  color: var(--stat-transit-color, #b45309);
+}
+
+.stat-inspected .stat-value {
+  color: var(--stat-inspected-color, #047857);
+}
+
+.stat-rejected .stat-value {
+  color: var(--stat-rejected-color, #b91c1c);
+}
+
+/* ==============================================================================
+   Formato de Vista: Lista (1 columna) vs Cuadrícula (Multi-columna)
+   ============================================================================== */
+.package-container {
+  padding: 8px 16px 24px 16px;
+}
+
+.package-container.view-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.package-container.view-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+
+/* Estado vacío declarativo */
 .empty-state-card {
   margin: 32px 16px;
   text-align: center;
-  border-radius: 16px;
-  border: 2px dashed var(--ion-color-step-200, #94a3b8);
-  background: transparent;
-  box-shadow: none;
+  border-radius: 14px;
+  border: 2px dashed var(--stat-border, #cbd5e1);
+  background: var(--card-bg, #ffffff);
 }
 
 .empty-state-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 36px 20px;
+  padding: 32px 20px;
   gap: 14px;
 }
 
 .empty-state-icon {
-  font-size: 4.2rem;
-  color: var(--ion-color-medium, #64748b);
+  font-size: 4rem;
+  color: var(--card-detail-label, #64748b);
 }
 
 .empty-state-title {
-  font-size: 1.3rem;
-  font-weight: 800;
+  font-size: 1.25rem;
+  font-weight: 700;
   margin: 0;
-  color: var(--ion-text-color, #0f172a);
+  color: var(--card-title-color, #0f172a);
 }
 
 .empty-state-subtitle {
   font-size: 0.95rem;
-  color: var(--ion-color-step-600, #475569);
+  color: var(--card-detail-label, #475569);
   margin: 0;
   max-width: 360px;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .clear-filters-btn {
   min-height: 44px;
-  font-weight: 700;
-  --border-radius: 10px;
+  font-weight: 600;
 }

@@ -1,11 +1,12 @@
 import { useState, useEffect, useRef } from 'react';
 import { Subject, of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
-import { WarehousePackage, PackagePriority } from '../models/package.model';
+import { WarehousePackage, PackagePriority, PackageStatus } from '../models/package.model';
 
 export interface ReactiveFilterOptions {
   debounceMs?: number;
   priorityFilter: PackagePriority | 'ALL';
+  statusFilter?: PackageStatus | 'ALL';
 }
 
 /**
@@ -13,7 +14,7 @@ export interface ReactiveFilterOptions {
  * Resuelve las debilidades del código típico generado por IA:
  * 1. PREVENCIÓN DE FUGAS DE MEMORIA: Utiliza el operador takeUntil vinculado a un destroy$ Subject
  *    en el cleanup de useEffect, garantizando la desuscripción de todos los observables al desmontar.
- * 2. TIPADO ESTRICTO: Tipado explícito con WarehousePackage y PackagePriority, eliminando cualquier tipo 'any'.
+ * 2. TIPADO ESTRICTO: Tipado explícito con WarehousePackage, PackagePriority y PackageStatus.
  * 3. CONTROL DE CONCURRENCIA: switchMap cancela automáticamente búsquedas intermedias en vuelo.
  */
 export const useReactiveFilter = (
@@ -37,6 +38,9 @@ export const useReactiveFilter = (
   const priorityRef = useRef(options.priorityFilter);
   priorityRef.current = options.priorityFilter;
 
+  const statusRef = useRef(options.statusFilter ?? 'ALL');
+  statusRef.current = options.statusFilter ?? 'ALL';
+
   const debounceMs = options.debounceMs ?? 250;
 
   useEffect(() => {
@@ -56,13 +60,16 @@ export const useReactiveFilter = (
         switchMap((query: string) => {
           const cleanQuery = query.trim().toLowerCase();
           const currentPriority = priorityRef.current;
+          const currentStatus = statusRef.current;
 
           const results = packagesRef.current.filter((pkg: WarehousePackage) => {
             const matchesSearch =
               cleanQuery === '' || pkg.trackingCode.toLowerCase().includes(cleanQuery);
             const matchesPriority =
               currentPriority === 'ALL' || pkg.priority === currentPriority;
-            return matchesSearch && matchesPriority;
+            const matchesStatus =
+              currentStatus === 'ALL' || pkg.status === currentStatus;
+            return matchesSearch && matchesPriority && matchesStatus;
           });
 
           return of(results);
@@ -86,21 +93,24 @@ export const useReactiveFilter = (
     };
   }, [debounceMs]);
 
-  // Sincronizar inmediatamente cuando cambia la lista de paquetes o el filtro de prioridad
+  // Sincronizar inmediatamente cuando cambia la lista de paquetes o los filtros
   useEffect(() => {
     const cleanQuery = searchTerm.trim().toLowerCase();
     const currentPriority = options.priorityFilter;
+    const currentStatus = options.statusFilter ?? 'ALL';
 
     const results = packages.filter((pkg: WarehousePackage) => {
       const matchesSearch =
         cleanQuery === '' || pkg.trackingCode.toLowerCase().includes(cleanQuery);
       const matchesPriority =
         currentPriority === 'ALL' || pkg.priority === currentPriority;
-      return matchesSearch && matchesPriority;
+      const matchesStatus =
+        currentStatus === 'ALL' || pkg.status === currentStatus;
+      return matchesSearch && matchesPriority && matchesStatus;
     });
 
     setFilteredPackages(results);
-  }, [packages, options.priorityFilter, searchTerm]);
+  }, [packages, options.priorityFilter, options.statusFilter, searchTerm]);
 
   const onSearchChange = (term: string) => {
     setSearchTerm(term);

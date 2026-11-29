@@ -1,71 +1,59 @@
-/* ==============================================================================
-   Estilos Avanzados del Componente PackageCard - LogiTrack Express
-   Diseño de Etiqueta Logística Inteligente adaptado a WCAG 2.1 AA
-   ============================================================================== */
-
+/* Estilos del componente reutilizable PackageCard adaptados a WCAG 2.1 AA y Ergonomía Industrial */
 .package-card {
-  margin: 12px 0;
-  border-radius: 14px;
-  background: var(--ion-card-background, #ffffff);
-  border: 1px solid var(--ion-color-step-150, #e2e8f0);
+  margin: 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   border-left: 8px solid #6b7280;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease, border-left-color 0.25s ease;
+  background: var(--card-bg, var(--ion-card-background, #ffffff));
+  border-top: 1px solid var(--card-border, #e2e8f0);
+  border-right: 1px solid var(--card-border, #e2e8f0);
+  border-bottom: 1px solid var(--card-border, #e2e8f0);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-left-color 0.25s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
 }
 
 .package-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.14);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
 }
 
-/* Bordes y acentos dinámicos luminosos según el estado (WCAG 1.4.1 / 1.4.11) */
+/* Bordes dinámicos de alto contraste según el estado (WCAG 1.4.1 / 1.4.11) */
 .package-card.status-in-transit {
-  border-left-color: #d97706; /* Ámbar de alto contraste */
+  border-left-color: var(--stat-transit-color, #d97706);
 }
 
 .package-card.status-inspected {
-  border-left-color: #059669; /* Verde esmeralda de alto contraste */
+  border-left-color: var(--stat-inspected-color, #059669);
 }
 
 .package-card.status-rejected {
-  border-left-color: #dc2626; /* Rojo de alto contraste */
+  border-left-color: var(--stat-rejected-color, #dc2626);
 }
 
 .package-card-content {
-  padding: 16px 18px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
-/* Fila superior: Código de Tracking y Badges */
 .card-top-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 10px;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px dashed var(--ion-color-step-150, #e2e8f0);
-}
-
-.tracking-wrapper {
-  display: flex;
-  align-items: center;
   gap: 8px;
 }
 
-.barcode-icon {
-  font-size: 1.35rem;
-  color: var(--ion-color-primary, #2563eb);
-}
-
 .card-tracking-code {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: 'Courier New', Courier, monospace;
   font-weight: 800;
   font-size: 1.25rem;
   letter-spacing: 0.8px;
-  color: var(--ion-text-color, #0f172a);
+  color: var(--card-title-color, var(--ion-text-color, #0f172a));
 }
 
 .card-badges {
@@ -78,76 +66,68 @@
 .card-badge {
   font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.4px;
-  padding: 5px 10px;
-  border-radius: 20px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  letter-spacing: 0.3px;
+  padding: 5px 8px;
+  border-radius: 6px;
 }
 
-.badge-icon {
-  font-size: 0.95rem;
-}
-
-/* Rejilla de detalles técnicos del paquete */
 .card-details-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   row-gap: 8px;
-  column-gap: 14px;
-  margin: 10px 0 14px 0;
+  column-gap: 12px;
+  margin: 10px 0 16px 0;
   font-size: 0.92rem;
-  color: #334155;
+  color: var(--card-detail-label, #475569);
+  flex-grow: 1;
 }
 
 .card-detail-item {
   display: flex;
   align-items: center;
   gap: 8px;
-  background: var(--ion-color-step-50, #f8fafc);
-  padding: 8px 10px;
-  border-radius: 8px;
-  border: 1px solid var(--ion-color-step-100, #f1f5f9);
 }
 
 .card-detail-item ion-icon {
   font-size: 1.2rem;
-  color: var(--ion-color-medium, #64748b);
+  color: var(--card-detail-label, #64748b);
   flex-shrink: 0;
+}
+
+.card-detail-value {
+  color: var(--card-detail-value, var(--ion-text-color, #0f172a));
+  font-weight: 700;
 }
 
 .card-destination {
   grid-column: 1 / -1;
   font-weight: 600;
-  font-size: 0.96rem;
-  color: var(--ion-text-color, #0f172a);
+  font-size: 1rem;
+  color: var(--card-title-color, var(--ion-text-color, #0f172a));
+  white-space: normal;
+  word-break: break-word;
 }
 
-/* Fila de botones de acción rápida ergonómicos (WCAG 2.5.5) */
+/* Fila de botones de acción rápida ergonómicos (WCAG 2.5.5 Tamaño del objetivo táctil >= 44px) */
 .card-actions-row {
   display: flex;
   justify-content: flex-end;
   gap: 12px;
-  padding-top: 10px;
+  padding-top: 12px;
+  margin-top: auto;
+  border-top: 1px solid var(--card-border, #e2e8f0);
 }
 
 .quick-action-btn {
-  --border-radius: 10px;
+  --border-radius: 8px;
   font-weight: 700;
   font-size: 0.9rem;
   margin: 0;
-  min-height: 44px; /* Tamaño táctil accesible para operarios con guantes */
-  min-width: 135px;
-  transition: transform 0.15s ease, filter 0.15s ease;
-}
-
-.quick-action-btn:active {
-  transform: scale(0.97);
+  min-height: 44px; /* Tamaño táctil accesible para almacén con guantes */
+  min-width: 120px;
 }
 
 .quick-action-btn ion-icon {
-  font-size: 1.25rem;
+  font-size: 1.3rem;
   margin-right: 6px;
 }

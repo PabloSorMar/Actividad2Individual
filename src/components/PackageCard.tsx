@@ -11,12 +11,7 @@ import {
   closeCircleOutline,
   locationOutline,
   scaleOutline,
-  timeOutline,
-  barcodeOutline,
-  flashOutline,
-  shieldCheckmarkOutline,
-  arrowDownOutline,
-  hourglassOutline
+  timeOutline
 } from 'ionicons/icons';
 
 import { PackagePriority, PackageStatus, WarehousePackage } from '../models/package.model';
@@ -33,8 +28,8 @@ export interface PackageCardProps {
 }
 
 /**
- * Componente visual reutilizable para la representación y clasificación de un paquete en cinta.
- * Diseño moderno de "Etiqueta Logística Inteligente" optimizado para ergonomía y accesibilidad WCAG 2.1 AA.
+ * Componente visual reutilizable para la representación y gestión de un paquete en cinta.
+ * Optimizado para accesibilidad WCAG 2.1 AA y ergonomía industrial (botones táctiles >= 44px).
  */
 export const PackageCard: React.FC<PackageCardProps> = ({
   packageItem,
@@ -68,52 +63,22 @@ export const PackageCard: React.FC<PackageCardProps> = ({
   const getStatusBadge = (currentStatus: PackageStatus) => {
     switch (currentStatus) {
       case 'IN_TRANSIT':
-        return (
-          <IonBadge color="warning" className="card-badge" aria-label="Estado: En Tránsito">
-            <IonIcon icon={hourglassOutline} className="badge-icon" aria-hidden="true" />
-            En Tránsito
-          </IonBadge>
-        );
+        return <IonBadge color="warning" className="card-badge" aria-label="Estado: En Tránsito">En Tránsito</IonBadge>;
       case 'INSPECTED':
-        return (
-          <IonBadge color="success" className="card-badge" aria-label="Estado: Inspeccionado">
-            <IonIcon icon={checkmarkCircleOutline} className="badge-icon" aria-hidden="true" />
-            Inspeccionado
-          </IonBadge>
-        );
+        return <IonBadge color="success" className="card-badge" aria-label="Estado: Inspeccionado">Inspeccionado</IonBadge>;
       case 'REJECTED':
-        return (
-          <IonBadge color="danger" className="card-badge" aria-label="Estado: Rechazado">
-            <IonIcon icon={closeCircleOutline} className="badge-icon" aria-hidden="true" />
-            Rechazado
-          </IonBadge>
-        );
+        return <IonBadge color="danger" className="card-badge" aria-label="Estado: Rechazado">Rechazado</IonBadge>;
     }
   };
 
   const getPriorityBadge = (currentPriority: PackagePriority) => {
     switch (currentPriority) {
       case 'CRITICAL':
-        return (
-          <IonBadge color="danger" className="card-badge" aria-label="Prioridad: Crítica">
-            <IonIcon icon={flashOutline} className="badge-icon" aria-hidden="true" />
-            CRÍTICO
-          </IonBadge>
-        );
+        return <IonBadge color="danger" className="card-badge" aria-label="Prioridad: Crítica">CRÍTICO</IonBadge>;
       case 'STANDARD':
-        return (
-          <IonBadge color="primary" className="card-badge" aria-label="Prioridad: Estándar">
-            <IonIcon icon={shieldCheckmarkOutline} className="badge-icon" aria-hidden="true" />
-            ESTÁNDAR
-          </IonBadge>
-        );
+        return <IonBadge color="primary" className="card-badge" aria-label="Prioridad: Estándar">ESTÁNDAR</IonBadge>;
       case 'LOW':
-        return (
-          <IonBadge color="medium" className="card-badge" aria-label="Prioridad: Baja">
-            <IonIcon icon={arrowDownOutline} className="badge-icon" aria-hidden="true" />
-            BAJA
-          </IonBadge>
-        );
+        return <IonBadge color="medium" className="card-badge" aria-label="Prioridad: Baja">BAJA</IonBadge>;
     }
   };
 
@@ -124,33 +89,30 @@ export const PackageCard: React.FC<PackageCardProps> = ({
       aria-label={`Paquete ${trackingCode}, destino ${destinationHub}, peso ${weightKg.toFixed(2)} kilos, prioridad ${priority}, estado ${status}`}
     >
       <IonCardContent className="package-card-content">
-        {/* Cabecera con Código de Seguimiento, Icono de Escáner e Insignias */}
+        {/* Cabecera con Código de Seguimiento e Insignias */}
         <div className="card-top-row">
-          <div className="tracking-wrapper">
-            <IonIcon icon={barcodeOutline} className="barcode-icon" aria-hidden="true" />
-            <span className="card-tracking-code font-mono-code">{trackingCode}</span>
-          </div>
+          <span className="card-tracking-code">{trackingCode}</span>
           <div className="card-badges" role="group" aria-label="Etiquetas del paquete">
             {getPriorityBadge(priority)}
             {getStatusBadge(status)}
           </div>
         </div>
 
-        {/* Rejilla de información técnica y logística estructurada */}
+        {/* Rejilla de información técnica y logística */}
         <div className="card-details-grid">
           <div className="card-detail-item card-destination">
             <IonIcon icon={locationOutline} aria-hidden="true" />
-            <span>Destino: <strong>{destinationHub}</strong></span>
+            <span>Destino: <strong className="card-detail-value">{destinationHub}</strong></span>
           </div>
 
           <div className="card-detail-item">
             <IonIcon icon={scaleOutline} aria-hidden="true" />
-            <span>Peso: <strong>{weightKg.toFixed(2)} kg</strong></span>
+            <span>Peso: <strong className="card-detail-value">{weightKg.toFixed(2)} kg</strong></span>
           </div>
 
           <div className="card-detail-item">
             <IonIcon icon={timeOutline} aria-hidden="true" />
-            <span>Hora: <strong>{timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong></span>
+            <span>Hora: <strong className="card-detail-value">{timestamp.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</strong></span>
           </div>
         </div>
 
