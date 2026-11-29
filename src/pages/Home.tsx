@@ -25,13 +25,10 @@ import {
   gridOutline,
   listOutline,
   moonOutline,
-  sunnyOutline,
-  alertCircleOutline,
-  shieldCheckmarkOutline,
-  informationCircleOutline
+  sunnyOutline
 } from 'ionicons/icons';
 
-import { PackagePriority, PackageStatus, WarehousePackage } from '../models/package.model';
+import { PackageStatus, WarehousePackage } from '../models/package.model';
 import { usePackages } from '../hooks/usePackages';
 import { useReactiveFilter } from '../hooks/useReactiveFilter';
 import { PackageCard, StatusChangeEvent } from '../components/PackageCard';
@@ -41,7 +38,6 @@ const Home: React.FC = () => {
   const { packages, loading, isUsingSupabase, updateStatus, refresh } = usePackages();
 
   // Estados de interfaz y preferencias
-  const [priorityFilter, setPriorityFilter] = useState<PackagePriority | 'ALL'>('ALL');
   const [statusFilter, setStatusFilter] = useState<PackageStatus | 'ALL'>('ALL');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -65,7 +61,7 @@ const Home: React.FC = () => {
 
   // Filtrado reactivo optimizado con operadores RxJS y gestión de memoria (Tarea 5)
   const { searchTerm, filteredPackages, onSearchChange } = useReactiveFilter(packages, {
-    priorityFilter,
+    priorityFilter: 'ALL',
     statusFilter,
     debounceMs: 250
   });
@@ -77,16 +73,6 @@ const Home: React.FC = () => {
       inTransit: packages.filter((p) => p.status === 'IN_TRANSIT').length,
       inspected: packages.filter((p) => p.status === 'INSPECTED').length,
       rejected: packages.filter((p) => p.status === 'REJECTED').length
-    };
-  }, [packages]);
-
-  // Contadores por prioridad para los botones de filtrado
-  const priorityCounts = useMemo(() => {
-    return {
-      ALL: packages.length,
-      CRITICAL: packages.filter((p) => p.priority === 'CRITICAL').length,
-      STANDARD: packages.filter((p) => p.priority === 'STANDARD').length,
-      LOW: packages.filter((p) => p.priority === 'LOW').length
     };
   }, [packages]);
 
@@ -163,59 +149,6 @@ const Home: React.FC = () => {
             </IonChip>
           </div>
         </IonToolbar>
-
-        {/* Barra de Filtros Mejorada: Botones de Prioridad con contadores e iconos */}
-        <div className="filter-toolbar" role="toolbar" aria-label="Filtros de prioridad de paquetes">
-          <div className="filter-pills-scroll">
-            <button
-              type="button"
-              className={`filter-pill-btn ${priorityFilter === 'ALL' ? 'active' : ''}`}
-              onClick={() => setPriorityFilter('ALL')}
-              aria-pressed={priorityFilter === 'ALL'}
-              aria-label={`Todas las prioridades, ${priorityCounts.ALL} paquetes`}
-            >
-              <IonIcon icon={cubeOutline} aria-hidden="true" />
-              <span>Todas</span>
-              <span className="pill-count">{priorityCounts.ALL}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`filter-pill-btn ${priorityFilter === 'CRITICAL' ? 'active' : ''}`}
-              onClick={() => setPriorityFilter('CRITICAL')}
-              aria-pressed={priorityFilter === 'CRITICAL'}
-              aria-label={`Prioridad Crítica, ${priorityCounts.CRITICAL} paquetes`}
-            >
-              <IonIcon icon={alertCircleOutline} aria-hidden="true" style={{ color: '#ef4444' }} />
-              <span>Crítica</span>
-              <span className="pill-count">{priorityCounts.CRITICAL}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`filter-pill-btn ${priorityFilter === 'STANDARD' ? 'active' : ''}`}
-              onClick={() => setPriorityFilter('STANDARD')}
-              aria-pressed={priorityFilter === 'STANDARD'}
-              aria-label={`Prioridad Estándar, ${priorityCounts.STANDARD} paquetes`}
-            >
-              <IonIcon icon={shieldCheckmarkOutline} aria-hidden="true" style={{ color: '#3b82f6' }} />
-              <span>Estándar</span>
-              <span className="pill-count">{priorityCounts.STANDARD}</span>
-            </button>
-
-            <button
-              type="button"
-              className={`filter-pill-btn ${priorityFilter === 'LOW' ? 'active' : ''}`}
-              onClick={() => setPriorityFilter('LOW')}
-              aria-pressed={priorityFilter === 'LOW'}
-              aria-label={`Prioridad Baja, ${priorityCounts.LOW} paquetes`}
-            >
-              <IonIcon icon={informationCircleOutline} aria-hidden="true" style={{ color: '#94a3b8' }} />
-              <span>Baja</span>
-              <span className="pill-count">{priorityCounts.LOW}</span>
-            </button>
-          </div>
-        </div>
 
         {/* Searchbar para búsqueda en tiempo real por trackingCode */}
         <div className="search-container" role="search">
@@ -323,19 +256,18 @@ const Home: React.FC = () => {
                 No hay paquetes en cinta que coincidan con el código &quot;
                 {searchTerm}&quot;, prioridad o estado seleccionado.
               </p>
-              {(searchTerm !== '' || priorityFilter !== 'ALL' || statusFilter !== 'ALL') && (
+              {(searchTerm !== '' || statusFilter !== 'ALL') && (
                 <IonButton
                   fill="outline"
                   className="clear-filters-btn"
-                  aria-label="Restablecer filtros de búsqueda, estado y prioridad"
+                  aria-label="Restablecer filtros de búsqueda y estado"
                   onClick={() => {
                     onSearchChange('');
-                    setPriorityFilter('ALL');
                     setStatusFilter('ALL');
                   }}
                 >
                   <IonIcon slot="start" icon={refreshOutline} aria-hidden="true" />
-                  Limpiar todos los filtros
+                  Limpiar filtros
                 </IonButton>
               )}
             </IonCardContent>

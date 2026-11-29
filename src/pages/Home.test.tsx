@@ -48,11 +48,12 @@ describe('Home Page (Task 2 & User Enhancements)', () => {
     expect(themeBtn).toBeDefined();
   });
 
-  it('renderiza los nuevos botones de filtrado por prioridad con contadores', () => {
+  it('permite filtrar interactivamente mediante los botones de métricas de estado', () => {
     render(<Home />);
-    expect(screen.getByRole('button', { name: /Todas las prioridades/i })).toBeDefined();
-    expect(screen.getByRole('button', { name: /Prioridad Crítica/i })).toBeDefined();
-    expect(screen.getByRole('button', { name: /Prioridad Estándar/i })).toBeDefined();
-    expect(screen.getByRole('button', { name: /Prioridad Baja/i })).toBeDefined();
+    const transitBtn = screen.getByRole('button', { name: /Filtrar paquetes en tránsito/i });
+    expect(transitBtn).toBeDefined();
+
+    fireEvent.click(transitBtn);
+    expect(transitBtn.classList.contains('active-filter')).toBe(true);
   });
 });
