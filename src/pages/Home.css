@@ -1,45 +1,45 @@
-/* Estilos corporativos LogiTrack Express adaptados a WCAG 2.1 AA */
+/* ==============================================================================
+   Estilos Corporativos LogiTrack Express - Vista Principal (Home)
+   Diseño de Alta Tecnología Logística adaptado a WCAG 2.1 AA
+   ============================================================================== */
+
+/* Cabecera Corporativa */
 .logitrack-header {
-  --background: #111827;
+  --background: #0f172a;
   --color: #ffffff;
-  border-bottom: 3px solid #2563eb;
+  border-bottom: 2px solid #2563eb;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
 
 .logitrack-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-weight: 700;
-  letter-spacing: 0.5px;
+  gap: 12px;
+  padding-left: 8px;
 }
 
-.logitrack-brand ion-icon {
-  font-size: 1.6rem;
-  color: #60a5fa;
+.brand-icon-box {
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.brand-icon {
+  font-size: 1.4rem;
+  color: #ffffff;
 }
 
 .logitrack-title {
-  font-size: 1.2rem;
+  font-size: 1.22rem;
   font-weight: 800;
+  letter-spacing: 0.5px;
   margin: 0;
   color: #ffffff;
-}
-
-.filter-toolbar {
-  --background: #1f2937;
-  --padding-start: 16px;
-  --padding-end: 16px;
-  padding: 6px 0;
-}
-
-.priority-select {
-  --placeholder-color: #d1d5db;
-  --placeholder-opacity: 1;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: #ffffff;
-  max-width: 200px;
-  min-height: 44px; /* Accesible */
 }
 
 .connection-chip {
@@ -47,90 +47,213 @@
   font-weight: 700;
   padding: 0 10px;
   height: 28px;
+  border-radius: 14px;
 }
 
+/* Barra de Filtro con Segmentos Ergonómicos */
+.filter-toolbar {
+  --background: #1e293b;
+  --padding-start: 12px;
+  --padding-end: 12px;
+  padding: 6px 0;
+  border-bottom: 1px solid #334155;
+}
+
+.priority-segment {
+  --background: #0f172a;
+}
+
+.priority-segment-btn {
+  --color: #94a3b8;
+  --color-checked: #ffffff;
+  --indicator-color: #2563eb;
+  font-weight: 700;
+  font-size: 0.85rem;
+  min-height: 40px;
+}
+
+/* Barra de Búsqueda */
 .search-container {
-  padding: 6px 16px 10px 16px;
-  background-color: #1f2937;
+  padding: 8px 16px 12px 16px;
+  background-color: #1e293b;
 }
 
 .custom-searchbar {
-  --background: #374151;
+  --background: #0f172a;
   --color: #ffffff;
-  --placeholder-color: #9ca3af;
-  --icon-color: #d1d5db;
-  --clear-button-color: #d1d5db;
-  --border-radius: 8px;
+  --placeholder-color: #94a3b8;
+  --icon-color: #38bdf8;
+  --clear-button-color: #94a3b8;
+  --border-radius: 12px;
   padding: 0;
   min-height: 44px;
+  border: 1px solid #334155;
 }
 
-.package-list-container {
-  background: transparent;
-  padding: 8px 16px;
+/* Dashboard de KPIs y Barra de Progreso */
+.dashboard-wrapper {
+  padding: 14px 16px 4px 16px;
 }
 
-/* Barra resumen de métricas en cinta transportadora */
-.stats-bar {
+.progress-card {
+  background: var(--ion-card-background, #ffffff);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--ion-color-step-150, #e2e8f0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.progress-header {
   display: flex;
-  justify-content: space-around;
-  padding: 10px 16px;
-  background: var(--ion-color-step-50, #f3f4f6);
-  border-radius: 10px;
-  margin: 12px 16px 6px 16px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  border: 1px solid var(--ion-color-step-150, #e5e7eb);
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ion-text-color, #0f172a);
+  margin-bottom: 6px;
 }
 
-.stat-entry {
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: var(--ion-color-step-100, #e2e8f0);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2563eb, #10b981);
+  border-radius: 6px;
+  transition: width 0.4s ease;
+}
+
+/* Cuadrícula de 4 Tarjetas KPI */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+@media (max-width: 600px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.kpi-card {
+  background: var(--ion-card-background, #ffffff);
+  border-radius: 12px;
+  padding: 12px 10px;
+  border: 1px solid var(--ion-color-step-150, #e2e8f0);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
+  position: relative;
+  overflow: hidden;
 }
 
-.stat-value {
-  font-size: 1rem;
-  font-weight: 800;
+.kpi-icon-box {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-/* Estado vacío declarativo */
+.kpi-icon-box ion-icon {
+  font-size: 1.3rem;
+}
+
+.kpi-total .kpi-icon-box {
+  background: rgba(37, 99, 235, 0.12);
+  color: #2563eb;
+}
+
+.kpi-transit .kpi-icon-box {
+  background: rgba(217, 119, 6, 0.12);
+  color: #d97706;
+}
+
+.kpi-inspected .kpi-icon-box {
+  background: rgba(5, 150, 105, 0.12);
+  color: #059669;
+}
+
+.kpi-rejected .kpi-icon-box {
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+.kpi-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ion-color-medium, #64748b);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.kpi-value {
+  font-size: 1.3rem;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--ion-text-color, #0f172a);
+}
+
+/* Lista de paquetes */
+.package-list-container {
+  padding: 4px 16px 20px 16px;
+}
+
+/* Estado vacío */
 .empty-state-card {
   margin: 32px 16px;
   text-align: center;
-  border-radius: 14px;
-  border: 2px dashed #9ca3af;
+  border-radius: 16px;
+  border: 2px dashed var(--ion-color-step-200, #94a3b8);
+  background: transparent;
+  box-shadow: none;
 }
 
 .empty-state-content {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 32px 20px;
+  padding: 36px 20px;
   gap: 14px;
 }
 
 .empty-state-icon {
-  font-size: 4rem;
-  color: #6b7280;
+  font-size: 4.2rem;
+  color: var(--ion-color-medium, #64748b);
 }
 
 .empty-state-title {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   margin: 0;
-  color: var(--ion-text-color, #111827);
+  color: var(--ion-text-color, #0f172a);
 }
 
 .empty-state-subtitle {
   font-size: 0.95rem;
-  color: #4b5563; /* Ratio accesible > 4.5:1 */
+  color: var(--ion-color-step-600, #475569);
   margin: 0;
   max-width: 360px;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .clear-filters-btn {
   min-height: 44px;
-  font-weight: 600;
+  font-weight: 700;
+  --border-radius: 10px;
 }

@@ -6,8 +6,8 @@ import {
   IonTitle,
   IonToolbar,
   IonSearchbar,
-  IonSelect,
-  IonSelectOption,
+  IonSegment,
+  IonSegmentButton,
   IonChip,
   IonCard,
   IonCardContent,
@@ -24,7 +24,13 @@ import {
   cubeOutline,
   cloudDoneOutline,
   cloudOfflineOutline,
-  refreshOutline
+  refreshOutline,
+  hourglassOutline,
+  checkmarkCircleOutline,
+  closeCircleOutline,
+  flashOutline,
+  shieldCheckmarkOutline,
+  appsOutline
 } from 'ionicons/icons';
 
 import { PackagePriority, WarehousePackage } from '../models/package.model';
@@ -47,11 +53,19 @@ const Home: React.FC = () => {
 
   // Contadores estadísticos de la cinta transportadora
   const stats = useMemo(() => {
+    const total = packages.length;
+    const inTransit = packages.filter((p) => p.status === 'IN_TRANSIT').length;
+    const inspected = packages.filter((p) => p.status === 'INSPECTED').length;
+    const rejected = packages.filter((p) => p.status === 'REJECTED').length;
+    const completed = inspected + rejected;
+    const progressPercent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
     return {
-      total: packages.length,
-      inTransit: packages.filter((p) => p.status === 'IN_TRANSIT').length,
-      inspected: packages.filter((p) => p.status === 'INSPECTED').length,
-      rejected: packages.filter((p) => p.status === 'REJECTED').length
+      total,
+      inTransit,
+      inspected,
+      rejected,
+      progressPercent
     };
   }, [packages]);
 
@@ -80,8 +94,15 @@ const Home: React.FC = () => {
       <IonHeader role="banner">
         <IonToolbar className="logitrack-header">
           <div className="logitrack-brand" slot="start">
-            <IonIcon icon={cubeOutline} aria-hidden="true" />
-            <h1 className="logitrack-title">LogiTrack Express</h1>
+            <div className="brand-icon-box" aria-hidden="true">
+              <IonIcon icon={cubeOutline} className="brand-icon" />
+            </div>
+            <div>
+              <h1 className="logitrack-title">LogiTrack Express</h1>
+              <span style={{ fontSize: '0.72rem', color: '#94a3b8', display: 'block', fontWeight: 600 }}>
+                Control de Cinta &bull; Almacén Central
+              </span>
+            </div>
           </div>
           <IonChip
             slot="end"
@@ -95,21 +116,30 @@ const Home: React.FC = () => {
           </IonChip>
         </IonToolbar>
 
-        {/* Barra de Filtro de Prioridad accesible */}
+        {/* Barra de Filtro con Selector de Segmentos Ergonómico */}
         <IonToolbar className="filter-toolbar">
-          <IonSelect
+          <IonSegment
             value={priorityFilter}
-            placeholder="Filtrar Prioridad"
             aria-label="Filtrar paquetes por nivel de prioridad"
-            interface="popover"
-            className="priority-select"
+            className="priority-segment"
             onIonChange={(e) => setPriorityFilter(e.detail.value as PackagePriority | 'ALL')}
           >
-            <IonSelectOption value="ALL">Todas las Prioridades</IonSelectOption>
-            <IonSelectOption value="CRITICAL">Prioridad Crítica</IonSelectOption>
-            <IonSelectOption value="STANDARD">Prioridad Estándar</IonSelectOption>
-            <IonSelectOption value="LOW">Prioridad Baja</IonSelectOption>
-          </IonSelect>
+            <IonSegmentButton value="ALL" className="priority-segment-btn">
+              <IonIcon icon={appsOutline} aria-hidden="true" />
+              <IonLabel>Todos</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="CRITICAL" className="priority-segment-btn">
+              <IonIcon icon={flashOutline} aria-hidden="true" style={{ color: '#ef4444' }} />
+              <IonLabel>Crítica</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="STANDARD" className="priority-segment-btn">
+              <IonIcon icon={shieldCheckmarkOutline} aria-hidden="true" style={{ color: '#3b82f6' }} />
+              <IonLabel>Estándar</IonLabel>
+            </IonSegmentButton>
+            <IonSegmentButton value="LOW" className="priority-segment-btn">
+              <IonLabel>Baja</IonLabel>
+            </IonSegmentButton>
+          </IonSegment>
         </IonToolbar>
 
         {/* Searchbar para búsqueda en tiempo real por trackingCode */}
@@ -131,23 +161,64 @@ const Home: React.FC = () => {
           <IonRefresherContent pullingText="Desliza para actualizar" refreshingSpinner="circles" />
         </IonRefresher>
 
-        {/* Barra de métricas de cinta de paquetes con actualización en vivo para lectores de pantalla */}
+        {/* Dashboard de KPIs y métricas en cinta transportadora */}
         <section
-          className="stats-bar"
+          className="dashboard-wrapper"
           aria-label="Métricas de cinta de paquetes"
           aria-live="polite"
         >
-          <div className="stat-entry">
-            <span>Total:</span> <strong className="stat-value">{stats.total}</strong>
+          {/* Tarjeta de Progreso General de la Cinta */}
+          <div className="progress-card">
+            <div className="progress-header">
+              <span>Progreso de Clasificación</span>
+              <span style={{ color: '#2563eb' }}>{stats.progressPercent}% completado</span>
+            </div>
+            <div className="progress-bar-bg" role="progressbar" aria-valuenow={stats.progressPercent} aria-valuemin={0} aria-valuemax={100}>
+              <div className="progress-bar-fill" style={{ width: `${stats.progressPercent}%` }}></div>
+            </div>
           </div>
-          <div className="stat-entry">
-            <span style={{ color: '#b45309' }}>Tránsito:</span> <strong className="stat-value">{stats.inTransit}</strong>
-          </div>
-          <div className="stat-entry">
-            <span style={{ color: '#047857' }}>Inspeccionados:</span> <strong className="stat-value">{stats.inspected}</strong>
-          </div>
-          <div className="stat-entry">
-            <span style={{ color: '#b91c1c' }}>Rechazados:</span> <strong className="stat-value">{stats.rejected}</strong>
+
+          {/* Cuadrícula de KPIs Visuales */}
+          <div className="kpi-grid">
+            <div className="kpi-card kpi-total">
+              <div className="kpi-icon-box" aria-hidden="true">
+                <IonIcon icon={cubeOutline} />
+              </div>
+              <div className="kpi-info">
+                <span className="kpi-label">Total:</span>
+                <span className="kpi-value">{stats.total}</span>
+              </div>
+            </div>
+
+            <div className="kpi-card kpi-transit">
+              <div className="kpi-icon-box" aria-hidden="true">
+                <IonIcon icon={hourglassOutline} />
+              </div>
+              <div className="kpi-info">
+                <span className="kpi-label">Tránsito:</span>
+                <span className="kpi-value" style={{ color: '#d97706' }}>{stats.inTransit}</span>
+              </div>
+            </div>
+
+            <div className="kpi-card kpi-inspected">
+              <div className="kpi-icon-box" aria-hidden="true">
+                <IonIcon icon={checkmarkCircleOutline} />
+              </div>
+              <div className="kpi-info">
+                <span className="kpi-label">Inspeccionados:</span>
+                <span className="kpi-value" style={{ color: '#059669' }}>{stats.inspected}</span>
+              </div>
+            </div>
+
+            <div className="kpi-card kpi-rejected">
+              <div className="kpi-icon-box" aria-hidden="true">
+                <IonIcon icon={closeCircleOutline} />
+              </div>
+              <div className="kpi-info">
+                <span className="kpi-label">Rechazados:</span>
+                <span className="kpi-value" style={{ color: '#dc2626' }}>{stats.rejected}</span>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -162,7 +233,7 @@ const Home: React.FC = () => {
           </div>
         )}
 
-        {/* Renderizado de lista de paquetes accesible */}
+        {/* Renderizado de lista de paquetes con el componente visual reutilizable */}
         <section
           className="package-list-container"
           aria-label="Lista de paquetes en cinta transportadora"

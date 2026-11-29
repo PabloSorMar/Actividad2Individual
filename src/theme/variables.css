@@ -1,26 +1,58 @@
 /**
  * Variables de tema accesibles y optimizadas para WCAG 2.1 AA
- * Diseñado especialmente para entornos industriales de baja luminosidad (LogiTrack Express)
+ * Diseñado especialmente para entornos industriales de logística avanzada (LogiTrack Express)
  */
 :root {
-  /* Contraste mejorado para colores de estado */
+  /* Paleta corporativa de alta visibilidad para almacén */
   --ion-color-primary: #2563eb;
+  --ion-color-primary-rgb: 37, 99, 235;
   --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-shade: #1d4ed8;
+  --ion-color-primary-tint: #3b82f6;
 
   --ion-color-success: #059669;
+  --ion-color-success-rgb: 5, 150, 105;
   --ion-color-success-contrast: #ffffff;
+  --ion-color-success-shade: #047857;
+  --ion-color-success-tint: #10b981;
 
   --ion-color-warning: #d97706;
+  --ion-color-warning-rgb: 217, 119, 6;
   --ion-color-warning-contrast: #000000;
+  --ion-color-warning-shade: #b45309;
+  --ion-color-warning-tint: #f59e0b;
 
   --ion-color-danger: #dc2626;
+  --ion-color-danger-rgb: 220, 38, 38;
   --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-shade: #b91c1c;
+  --ion-color-danger-tint: #ef4444;
 
   --ion-color-medium: #4b5563;
+  --ion-color-medium-rgb: 75, 85, 99;
   --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-shade: #374151;
+  --ion-color-medium-tint: #6b7280;
+
+  /* Fondos y superficies de estilo industrial de alta tecnología */
+  --logitrack-bg: #0b0f19;
+  --logitrack-surface: #111827;
+  --logitrack-card-bg: #1f2937;
+  --logitrack-card-border: #374151;
+  --logitrack-text-main: #f9fafb;
+  --logitrack-text-muted: #9ca3af;
 
   /* Área táctil mínima accesible para entornos industriales con guantes */
   --min-touch-target: 44px;
+}
+
+/* Modo oscuro industrial nativo */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #0b0f19;
+    --ion-text-color: #f9fafb;
+    --ion-card-background: #1e293b;
+  }
 }
 
 /* Indicador de foco visible global (WCAG 2.4.7 Foco Visible) */
@@ -32,14 +64,14 @@
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
-ion-button:focus-visible {
-  outline: 3px solid #2563eb !important;
+ion-button:focus-visible,
+ion-segment-button:focus-visible {
+  outline: 3px solid #3b82f6 !important;
   outline-offset: 3px !important;
 }
 
-/* Modos de contraste industrial de alta visibilidad */
-@media (prefers-contrast: more) {
-  .package-card {
-    border-width: 4px !important;
-  }
+/* Tipografía de alta precisión para números y códigos de tracking */
+.font-mono-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-feature-settings: "tnum" 1;
 }
