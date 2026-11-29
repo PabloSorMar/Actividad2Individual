@@ -15,6 +15,14 @@ import {
   IonRefresher,
   IonRefresherContent,
   IonToast,
+  IonModal,
+  IonAlert,
+  IonItem,
+  IonInput,
+  IonSelect,
+  IonSelectOption,
+  IonButtons,
+  IonTitle,
   RefresherEventDetail
 } from '@ionic/react';
 import {
@@ -25,22 +33,55 @@ import {
   gridOutline,
   listOutline,
   moonOutline,
-  sunnyOutline
+  sunnyOutline,
+  addOutline,
+  shuffleOutline
 } from 'ionicons/icons';
 
-import { PackageStatus, WarehousePackage } from '../models/package.model';
+import { PackagePriority, PackageStatus, WarehousePackage } from '../models/package.model';
 import { usePackages } from '../hooks/usePackages';
 import { useReactiveFilter } from '../hooks/useReactiveFilter';
 import { PackageCard, StatusChangeEvent } from '../components/PackageCard';
 import './Home.css';
 
+interface NewPackageFormState {
+  trackingCode: string;
+  destinationHub: string;
+  weightKg: string;
+  priority: PackagePriority;
+  status: PackageStatus;
+}
+
+const INITIAL_FORM: NewPackageFormState = {
+  trackingCode: '',
+  destinationHub: '',
+  weightKg: '',
+  priority: 'STANDARD',
+  status: 'IN_TRANSIT'
+};
+
 const Home: React.FC = () => {
-  const { packages, loading, isUsingSupabase, updateStatus, refresh } = usePackages();
+  const {
+    packages,
+    loading,
+    isUsingSupabase,
+    updateStatus,
+    createPackage,
+    deletePackage,
+    refresh
+  } = usePackages();
 
   // Estados de interfaz y preferencias
   const [statusFilter, setStatusFilter] = useState<PackageStatus | 'ALL'>('ALL');
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Estados para alta y borrado de paquetes (Sincronización con Base de Datos)
+  const [isAddModalOpen, setIsAddModalOpen] = useState<boolean>(false);
+  const [formState, setFormState] = useState<NewPackageFormState>(INITIAL_FORM);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
+  const [packageToDelete, setPackageToDelete] = useState<{ id: string; trackingCode: string } | null>(null);
 
   // Modo Oscuro / Claro
   const [darkMode, setDarkMode] = useState<boolean>(() => {
@@ -95,6 +136,87 @@ const Home: React.FC = () => {
     }
   };
 
+  // Manejo de eliminación con confirmación
+  const handleDeleteClick = (id: string) => {
+    const pkg = packages.find((p) => p.id === id);
+    if (pkg) {
+      setPackageToDelete({ id: pkg.id, trackingCode: pkg.trackingCode });
+    }
+  };
+
+  const handleConfirmDelete = async () => {
+    if (!packageToDelete) return;
+    const { id, trackingCode } = packageToDelete;
+    try {
+      await deletePackage(id);
+      setToastMessage(`Paquete ${trackingCode} eliminado de la base de datos con éxito.`);
+    } catch (err: unknown) {
+      setToastMessage(err instanceof Error ? err.message : 'Error al eliminar el paquete de la base de datos');
+    } finally {
+      setPackageToDelete(null);
+    }
+  };
+
+  // Generador de código aleatorio en formato LTK-XXXX-ES
+  const generateRandomTrackingCode = () => {
+    const num = Math.floor(1000 + Math.random() * 9000);
+    setFormState((prev) => ({ ...prev, trackingCode: `LTK-${num}-ES` }));
+  };
+
+  // Abrir modal de nuevo paquete
+  const handleOpenAddModal = () => {
+    setFormError(null);
+    const num = Math.floor(1000 + Math.random() * 9000);
+    setFormState({
+      ...INITIAL_FORM,
+      trackingCode: `LTK-${num}-ES`
+    });
+    setIsAddModalOpen(true);
+  };
+
+  // Envío del formulario para crear nuevo paquete
+  const handleCreatePackage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError(null);
+
+    const trackingTrimmed = formState.trackingCode.trim().toUpperCase();
+    if (!/^LTK-\d{4}-ES$/.test(trackingTrimmed)) {
+      setFormError('El código de seguimiento debe seguir el formato oficial LTK-XXXX-ES (ej. LTK-4821-ES).');
+      return;
+    }
+
+    const hubTrimmed = formState.destinationHub.trim();
+    if (!hubTrimmed) {
+      setFormError('Debe ingresar un centro o Hub de destino válido.');
+      return;
+    }
+
+    const parsedWeight = parseFloat(formState.weightKg);
+    if (isNaN(parsedWeight) || parsedWeight <= 0) {
+      setFormError('El peso debe ser un número positivo mayor que 0 kg.');
+      return;
+    }
+
+    setIsSubmitting(true);
+    try {
+      await createPackage({
+        trackingCode: trackingTrimmed,
+        destinationHub: hubTrimmed,
+        weightKg: parsedWeight,
+        priority: formState.priority,
+        status: formState.status
+      });
+
+      setToastMessage(`Paquete ${trackingTrimmed} registrado con éxito en la base de datos.`);
+      setIsAddModalOpen(false);
+      setFormState(INITIAL_FORM);
+    } catch (err: unknown) {
+      setFormError(err instanceof Error ? err.message : 'Error al registrar el paquete en la base de datos');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
   // Alternar filtro de estado al hacer clic en las tarjetas de estadísticas
   const toggleStatusFilter = (status: PackageStatus | 'ALL') => {
     if (statusFilter === status) {
@@ -115,6 +237,18 @@ const Home: React.FC = () => {
           </div>
 
           <div slot="end" className="header-actions">
+            {/* Botón para añadir nuevo paquete (Sincronizado con BD) */}
+            <IonButton
+              fill="solid"
+              color="primary"
+              className="add-package-btn"
+              aria-label="Añadir nuevo paquete a la base de datos"
+              onClick={handleOpenAddModal}
+            >
+              <IonIcon slot="start" icon={addOutline} aria-hidden="true" />
+              <span className="add-btn-label">Añadir Paquete</span>
+            </IonButton>
+
             {/* Botón de alternar formato de vista: Lista vs Cuadrícula */}
             <IonButton
               fill="clear"
@@ -242,6 +376,7 @@ const Home: React.FC = () => {
               key={pkg.id}
               packageItem={pkg}
               onStatusChange={handleStatusChange}
+              onDelete={handleDeleteClick}
             />
           ))}
         </section>
@@ -274,11 +409,224 @@ const Home: React.FC = () => {
           </IonCard>
         )}
 
+        {/* Modal para Registro de Nuevo Paquete en la Base de Datos */}
+        <IonModal
+          isOpen={isAddModalOpen}
+          onDidDismiss={() => setIsAddModalOpen(false)}
+          className="add-package-modal"
+        >
+          <IonHeader>
+            <IonToolbar className="logitrack-header">
+              <IonTitle>Registrar Nuevo Paquete</IonTitle>
+              <IonButtons slot="end">
+                <IonButton onClick={() => setIsAddModalOpen(false)} fill="clear" color="light">
+                  Cerrar
+                </IonButton>
+              </IonButtons>
+            </IonToolbar>
+          </IonHeader>
+
+          <IonContent className="modal-content ion-padding">
+            <form onSubmit={handleCreatePackage} className="add-package-form" noValidate>
+              <p className="form-description">
+                Complete los datos del paquete para darlo de alta en la cinta transportadora y sincronizarlo con{' '}
+                {isUsingSupabase ? 'la base de datos Supabase' : 'el almacenamiento local'}.
+              </p>
+
+              {formError && (
+                <div className="form-error-banner" role="alert">
+                  {formError}
+                </div>
+              )}
+
+              {/* Código de Seguimiento */}
+              <div className="form-field-group">
+                <label className="form-label" htmlFor="form-tracking">
+                  Código de Seguimiento (LTK-XXXX-ES) *
+                </label>
+                <div className="tracking-input-wrapper">
+                  <IonInput
+                    id="form-tracking"
+                    value={formState.trackingCode}
+                    placeholder="LTK-4821-ES"
+                    aria-label="Código de seguimiento"
+                    onIonInput={(e) =>
+                      setFormState((prev) => ({
+                        ...prev,
+                        trackingCode: (e.detail.value ?? '').toUpperCase()
+                      }))
+                    }
+                    className="form-text-input"
+                    maxlength={11}
+                    required
+                  />
+                  <IonButton
+                    fill="outline"
+                    color="primary"
+                    type="button"
+                    onClick={generateRandomTrackingCode}
+                    title="Generar código aleatorio válido"
+                    aria-label="Generar código aleatorio válido"
+                    className="generate-code-btn"
+                  >
+                    <IonIcon icon={shuffleOutline} slot="icon-only" aria-hidden="true" />
+                  </IonButton>
+                </div>
+              </div>
+
+              {/* Hub de Destino */}
+              <div className="form-field-group">
+                <label className="form-label" htmlFor="form-hub">
+                  Centro Logístico / Hub de Destino *
+                </label>
+                <IonInput
+                  id="form-hub"
+                  value={formState.destinationHub}
+                  placeholder="Ej. Hub Madrid-Norte (MAD-01)"
+                  aria-label="Centro logístico o hub de destino"
+                  onIonInput={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      destinationHub: e.detail.value ?? ''
+                    }))
+                  }
+                  className="form-text-input"
+                  required
+                />
+              </div>
+
+              {/* Peso en Kilogramos */}
+              <div className="form-field-group">
+                <label className="form-label" htmlFor="form-weight">
+                  Peso del Paquete (kg) *
+                </label>
+                <IonInput
+                  id="form-weight"
+                  type="number"
+                  step="0.01"
+                  min="0.01"
+                  value={formState.weightKg}
+                  placeholder="Ej. 3.45"
+                  aria-label="Peso en kilogramos"
+                  onIonInput={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      weightKg: e.detail.value ?? ''
+                    }))
+                  }
+                  className="form-text-input"
+                  required
+                />
+              </div>
+
+              {/* Nivel de Prioridad */}
+              <div className="form-field-group">
+                <label className="form-label" htmlFor="form-priority">
+                  Nivel de Prioridad Logística *
+                </label>
+                <IonSelect
+                  id="form-priority"
+                  value={formState.priority}
+                  interface="popover"
+                  aria-label="Seleccionar prioridad"
+                  onIonChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      priority: e.detail.value as PackagePriority
+                    }))
+                  }
+                  className="form-select-input"
+                >
+                  <IonSelectOption value="CRITICAL">🔴 CRÍTICO (Alta urgencia)</IonSelectOption>
+                  <IonSelectOption value="STANDARD">🔵 ESTÁNDAR (Ordinaria)</IonSelectOption>
+                  <IonSelectOption value="LOW">⚪ BAJA (Sin prioridad)</IonSelectOption>
+                </IonSelect>
+              </div>
+
+              {/* Estado Inicial */}
+              <div className="form-field-group">
+                <label className="form-label" htmlFor="form-status">
+                  Estado Inicial en Cinta *
+                </label>
+                <IonSelect
+                  id="form-status"
+                  value={formState.status}
+                  interface="popover"
+                  aria-label="Seleccionar estado inicial"
+                  onIonChange={(e) =>
+                    setFormState((prev) => ({
+                      ...prev,
+                      status: e.detail.value as PackageStatus
+                    }))
+                  }
+                  className="form-select-input"
+                >
+                  <IonSelectOption value="IN_TRANSIT">🟡 En Tránsito (Cinta)</IonSelectOption>
+                  <IonSelectOption value="INSPECTED">🟢 Inspeccionado (Aprobado)</IonSelectOption>
+                  <IonSelectOption value="REJECTED">🔴 Rechazado (Desviado)</IonSelectOption>
+                </IonSelect>
+              </div>
+
+              {/* Botones de acción del Modal */}
+              <div className="modal-actions">
+                <IonButton
+                  type="button"
+                  fill="outline"
+                  color="medium"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="modal-btn"
+                  disabled={isSubmitting}
+                >
+                  Cancelar
+                </IonButton>
+
+                <IonButton
+                  type="submit"
+                  fill="solid"
+                  color="primary"
+                  className="modal-btn submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <IonSpinner name="dots" slot="start" />
+                      Guardando...
+                    </>
+                  ) : (
+                    'Guardar en Base de Datos'
+                  )}
+                </IonButton>
+              </div>
+            </form>
+          </IonContent>
+        </IonModal>
+
+        {/* Alerta de confirmación de eliminación */}
+        <IonAlert
+          isOpen={packageToDelete !== null}
+          header="Confirmar Eliminación"
+          subHeader={packageToDelete?.trackingCode}
+          message={`¿Está seguro de que desea eliminar permanentemente el paquete ${packageToDelete?.trackingCode} de la base de datos? Esta acción es irreversible.`}
+          buttons={[
+            {
+              text: 'Cancelar',
+              role: 'cancel',
+              handler: () => setPackageToDelete(null)
+            },
+            {
+              text: 'Eliminar Registro',
+              role: 'destructive',
+              handler: handleConfirmDelete
+            }
+          ]}
+          onDidDismiss={() => setPackageToDelete(null)}
+        />
+
         {/* Notificaciones Toast accesibles */}
         <IonToast
           isOpen={toastMessage !== null}
           message={toastMessage ?? ''}
-          duration={2500}
+          duration={3000}
           onDidDismiss={() => setToastMessage(null)}
           position="bottom"
           role="status"

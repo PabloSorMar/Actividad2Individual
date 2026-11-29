@@ -111,11 +111,32 @@
 /* Fila de botones de acción rápida ergonómicos (WCAG 2.5.5 Tamaño del objetivo táctil >= 44px) */
 .card-actions-row {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   padding-top: 12px;
   margin-top: auto;
   border-top: 1px solid var(--card-border, #e2e8f0);
+}
+
+.status-actions-group {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.delete-action-btn {
+  --color: #ef4444;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.delete-action-btn:hover {
+  --color: #dc2626;
+  background: rgba(239, 68, 68, 0.1);
+  border-radius: 8px;
 }
 
 .quick-action-btn {

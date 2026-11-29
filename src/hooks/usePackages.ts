@@ -8,6 +8,8 @@ export interface UsePackagesResult {
   error: string | null;
   isUsingSupabase: boolean;
   updateStatus: (id: string, newStatus: PackageStatus) => Promise<void>;
+  createPackage: (newPkg: Omit<WarehousePackage, 'id' | 'timestamp'>) => Promise<WarehousePackage>;
+  deletePackage: (id: string) => Promise<void>;
   refresh: () => Promise<void>;
 }
 
@@ -60,6 +62,27 @@ export const usePackages = (): UsePackagesResult => {
     }
   }, []);
 
+  const createPackage = useCallback(
+    async (newPkg: Omit<WarehousePackage, 'id' | 'timestamp'>) => {
+      try {
+        return await packageService.createPackage(newPkg);
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'Error al crear paquete');
+        throw err;
+      }
+    },
+    []
+  );
+
+  const deletePackage = useCallback(async (id: string) => {
+    try {
+      await packageService.deletePackage(id);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Error al eliminar paquete');
+      throw err;
+    }
+  }, []);
+
   const refresh = useCallback(async () => {
     setLoading(true);
     setError(null);
@@ -78,6 +101,8 @@ export const usePackages = (): UsePackagesResult => {
     error,
     isUsingSupabase: packageService.isUsingSupabase(),
     updateStatus,
+    createPackage,
+    deletePackage,
     refresh
   };
 };

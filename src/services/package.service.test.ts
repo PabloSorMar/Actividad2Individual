@@ -38,4 +38,38 @@ describe('PackageService (Task 1)', () => {
     // Verificar inmutabilidad: el array devuelto no debe ser la misma referencia
     expect(packagesBefore).not.toBe(packagesAfter);
   });
+
+  it('debe registrar y añadir un nuevo paquete de forma reactiva', async () => {
+    const packagesBefore = packageService.getSnapshot();
+    const initialCount = packagesBefore.length;
+
+    const newPkg = await packageService.createPackage({
+      trackingCode: 'LTK-9999-ES',
+      destinationHub: 'Hub Pruebas Unitarias (TST-01)',
+      weightKg: 5.75,
+      priority: 'CRITICAL',
+      status: 'IN_TRANSIT'
+    });
+
+    expect(newPkg.id).toBeDefined();
+    expect(newPkg.trackingCode).toBe('LTK-9999-ES');
+    expect(newPkg.destinationHub).toBe('Hub Pruebas Unitarias (TST-01)');
+    expect(newPkg.weightKg).toBe(5.75);
+
+    const packagesAfter = packageService.getSnapshot();
+    expect(packagesAfter.length).toBe(initialCount + 1);
+    expect(packagesAfter.some((p) => p.trackingCode === 'LTK-9999-ES')).toBe(true);
+  });
+
+  it('debe eliminar un paquete existente de forma reactiva', async () => {
+    const packagesBefore = packageService.getSnapshot();
+    const target = packagesBefore[0];
+    const initialCount = packagesBefore.length;
+
+    await packageService.deletePackage(target.id);
+
+    const packagesAfter = packageService.getSnapshot();
+    expect(packagesAfter.length).toBe(initialCount - 1);
+    expect(packagesAfter.some((p) => p.id === target.id)).toBe(false);
+  });
 });

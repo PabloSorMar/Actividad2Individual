@@ -56,4 +56,10 @@ describe('Home Page (Task 2 & User Enhancements)', () => {
     fireEvent.click(transitBtn);
     expect(transitBtn.classList.contains('active-filter')).toBe(true);
   });
+
+  it('renderiza el botón de añadir paquete en la cabecera', () => {
+    render(<Home />);
+    const addBtn = screen.getByText('Añadir Paquete');
+    expect(addBtn).toBeDefined();
+  });
 });

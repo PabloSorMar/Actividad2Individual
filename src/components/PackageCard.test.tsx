@@ -57,4 +57,16 @@ describe('PackageCard Component (Task 3)', () => {
       newStatus: 'REJECTED'
     });
   });
+
+  it('emite el evento onDelete al pulsar el botón de eliminar', () => {
+    const handleDelete = vi.fn();
+    render(<PackageCard packageItem={samplePackage} onDelete={handleDelete} />);
+
+    const deleteButton = screen.getByLabelText(/Eliminar paquete LTK-5555-ES de la base de datos/i);
+    expect(deleteButton).toBeDefined();
+
+    fireEvent.click(deleteButton);
+    expect(handleDelete).toHaveBeenCalledTimes(1);
+    expect(handleDelete).toHaveBeenCalledWith('test-uuid-1234');
+  });
 });

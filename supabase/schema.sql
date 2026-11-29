@@ -54,3 +54,15 @@ CREATE POLICY "Permitir insercion a anon"
     FOR INSERT
     TO anon, authenticated
     WITH CHECK (true);
+
+-- Permitir eliminación a anon
+CREATE POLICY "Permitir eliminacion a anon"
+    ON public.packages
+    FOR DELETE
+    TO anon, authenticated
+    USING (true);
+
+-- 7. Conceder permisos de acceso a la tabla y secuencias para anon y authenticated
+GRANT USAGE ON SCHEMA public TO anon, authenticated;
+GRANT ALL ON TABLE public.packages TO anon, authenticated, service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO anon, authenticated, service_role;

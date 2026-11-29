@@ -141,6 +141,91 @@ export class PackageService {
   }
 
   /**
+   * Crea e inserta un nuevo paquete tanto en Supabase (si está configurado) como en el estado local
+   */
+  public async createPackage(
+    newPkg: Omit<WarehousePackage, 'id' | 'timestamp'>
+  ): Promise<WarehousePackage> {
+    // Si Supabase está disponible, realiza la inserción en la base de datos remota
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { data, error } = await supabase
+          .from('packages')
+          .insert([
+            {
+              tracking_code: newPkg.trackingCode,
+              destination_hub: newPkg.destinationHub,
+              weight_kg: newPkg.weightKg,
+              priority: newPkg.priority,
+              status: newPkg.status
+            }
+          ])
+          .select()
+          .single();
+
+        if (error) {
+          console.warn('[PackageService] No se pudo insertar en Supabase (' + error.message + '). Guardando en contingencia local.');
+        } else if (data) {
+          const created: WarehousePackage = {
+            id: data.id,
+            trackingCode: data.tracking_code,
+            destinationHub: data.destination_hub,
+            weightKg: Number(data.weight_kg),
+            priority: data.priority,
+            status: data.status,
+            timestamp: new Date(data.created_at)
+          };
+          this.packages = [created, ...this.packages];
+          this.notify();
+          return created;
+        }
+      } catch (err) {
+        console.warn('[PackageService] Excepción al insertar en Supabase, guardando en contingencia local:', err);
+      }
+    }
+
+    // Fallback reactivo en memoria si Supabase no está configurado o falla
+    const localCreated: WarehousePackage = {
+      id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `local-${Date.now()}`,
+      trackingCode: newPkg.trackingCode,
+      destinationHub: newPkg.destinationHub,
+      weightKg: newPkg.weightKg,
+      priority: newPkg.priority,
+      status: newPkg.status,
+      timestamp: new Date()
+    };
+
+    this.packages = [localCreated, ...this.packages];
+    this.notify();
+    return localCreated;
+  }
+
+  /**
+   * Elimina un paquete de la base de datos Supabase y del estado en memoria
+   */
+  public async deletePackage(id: string): Promise<void> {
+    // Si Supabase está disponible, elimina el registro remoto
+    if (isSupabaseConfigured() && supabase) {
+      try {
+        const { error } = await supabase
+          .from('packages')
+          .delete()
+          .eq('id', id);
+
+        if (error) {
+          console.warn('[PackageService] No se pudo eliminar en Supabase (' + error.message + '). Eliminando de contingencia local.');
+        }
+      } catch (err) {
+        console.warn('[PackageService] Excepción al eliminar en Supabase, eliminando de contingencia local:', err);
+      }
+    }
+
+    // Actualización inmutable del estado local
+    this.packages = this.packages.filter((pkg) => pkg.id !== id);
+    this.notify();
+  }
+
+  /**
    * Restaura los datos mockeados iniciales (útil para pruebas y demostraciones)
    */
   public resetToMockData(): void {

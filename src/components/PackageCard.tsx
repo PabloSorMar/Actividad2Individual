@@ -11,7 +11,8 @@ import {
   closeCircleOutline,
   locationOutline,
   scaleOutline,
-  timeOutline
+  timeOutline,
+  trashOutline
 } from 'ionicons/icons';
 
 import { PackagePriority, PackageStatus, WarehousePackage } from '../models/package.model';
@@ -25,6 +26,7 @@ export interface StatusChangeEvent {
 export interface PackageCardProps {
   packageItem: WarehousePackage;
   onStatusChange?: (event: StatusChangeEvent) => void;
+  onDelete?: (id: string) => void;
 }
 
 /**
@@ -33,7 +35,8 @@ export interface PackageCardProps {
  */
 export const PackageCard: React.FC<PackageCardProps> = ({
   packageItem,
-  onStatusChange
+  onStatusChange,
+  onDelete
 }) => {
   const { id, trackingCode, destinationHub, weightKg, priority, status, timestamp } = packageItem;
 
@@ -46,6 +49,12 @@ export const PackageCard: React.FC<PackageCardProps> = ({
   const handleReject = () => {
     if (onStatusChange) {
       onStatusChange({ id, newStatus: 'REJECTED' });
+    }
+  };
+
+  const handleDelete = () => {
+    if (onDelete) {
+      onDelete(id);
     }
   };
 
@@ -117,30 +126,45 @@ export const PackageCard: React.FC<PackageCardProps> = ({
         </div>
 
         {/* Botones de acción rápida con objetivo táctil industrial >= 44px (WCAG 2.5.5) */}
-        <div className="card-actions-row" role="group" aria-label="Acciones de clasificación del paquete">
-          <IonButton
-            fill={status === 'INSPECTED' ? 'solid' : 'outline'}
-            color="success"
-            className="quick-action-btn"
-            aria-label={`Marcar paquete ${trackingCode} como INSPECCIONADO`}
-            aria-pressed={status === 'INSPECTED'}
-            onClick={handleInspect}
-          >
-            <IonIcon slot="start" icon={checkmarkCircleOutline} aria-hidden="true" />
-            Inspeccionar
-          </IonButton>
+        <div className="card-actions-row" role="group" aria-label="Acciones de clasificación y gestión del paquete">
+          {onDelete && (
+            <IonButton
+              fill="clear"
+              color="danger"
+              className="delete-action-btn"
+              aria-label={`Eliminar paquete ${trackingCode} de la base de datos`}
+              title="Eliminar registro"
+              onClick={handleDelete}
+            >
+              <IonIcon slot="icon-only" icon={trashOutline} aria-hidden="true" />
+            </IonButton>
+          )}
 
-          <IonButton
-            fill={status === 'REJECTED' ? 'solid' : 'outline'}
-            color="danger"
-            className="quick-action-btn"
-            aria-label={`Marcar paquete ${trackingCode} como RECHAZADO`}
-            aria-pressed={status === 'REJECTED'}
-            onClick={handleReject}
-          >
-            <IonIcon slot="start" icon={closeCircleOutline} aria-hidden="true" />
-            Rechazar
-          </IonButton>
+          <div className="status-actions-group">
+            <IonButton
+              fill={status === 'INSPECTED' ? 'solid' : 'outline'}
+              color="success"
+              className="quick-action-btn"
+              aria-label={`Marcar paquete ${trackingCode} como INSPECCIONADO`}
+              aria-pressed={status === 'INSPECTED'}
+              onClick={handleInspect}
+            >
+              <IonIcon slot="start" icon={checkmarkCircleOutline} aria-hidden="true" />
+              Inspeccionar
+            </IonButton>
+
+            <IonButton
+              fill={status === 'REJECTED' ? 'solid' : 'outline'}
+              color="danger"
+              className="quick-action-btn"
+              aria-label={`Marcar paquete ${trackingCode} como RECHAZADO`}
+              aria-pressed={status === 'REJECTED'}
+              onClick={handleReject}
+            >
+              <IonIcon slot="start" icon={closeCircleOutline} aria-hidden="true" />
+              Rechazar
+            </IonButton>
+          </div>
         </div>
       </IonCardContent>
     </IonCard>
