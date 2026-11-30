@@ -1,5 +1,10 @@
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { packageService } from './package.service';
+
+vi.mock('./supabase', () => ({
+  isSupabaseConfigured: () => false,
+  supabase: null
+}));
 
 describe('PackageService (Task 1)', () => {
   beforeEach(() => {

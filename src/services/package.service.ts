@@ -164,7 +164,8 @@ export class PackageService {
           .single();
 
         if (error) {
-          console.warn('[PackageService] No se pudo insertar en Supabase (' + error.message + '). Guardando en contingencia local.');
+          console.error('[PackageService] Error insertando en Supabase:', error.message);
+          throw new Error(`Error en Supabase: ${error.message}. Por favor, ejecuta el script de permisos SQL en Supabase.`);
         } else if (data) {
           const created: WarehousePackage = {
             id: data.id,
@@ -180,7 +181,8 @@ export class PackageService {
           return created;
         }
       } catch (err) {
-        console.warn('[PackageService] Excepción al insertar en Supabase, guardando en contingencia local:', err);
+        console.error('[PackageService] Excepción al insertar en Supabase:', err);
+        throw err;
       }
     }
 
@@ -213,10 +215,12 @@ export class PackageService {
           .eq('id', id);
 
         if (error) {
-          console.warn('[PackageService] No se pudo eliminar en Supabase (' + error.message + '). Eliminando de contingencia local.');
+          console.error('[PackageService] Error eliminando en Supabase:', error.message);
+          throw new Error(`Error en Supabase: ${error.message}. Por favor, ejecuta el script de permisos SQL en Supabase.`);
         }
       } catch (err) {
-        console.warn('[PackageService] Excepción al eliminar en Supabase, eliminando de contingencia local:', err);
+        console.error('[PackageService] Excepción al eliminar en Supabase:', err);
+        throw err;
       }
     }
 
