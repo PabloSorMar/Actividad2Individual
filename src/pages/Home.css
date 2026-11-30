@@ -150,8 +150,19 @@
 
 .package-container.view-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+  gap: 16px;
+}
+
+.package-container.view-grid .status-actions-group {
+  display: flex;
+  gap: 6px;
+}
+
+.package-container.view-grid .quick-action-btn {
+  font-size: 0.82rem;
+  --padding-start: 6px;
+  --padding-end: 6px;
 }
 
 /* Estado vacío declarativo */

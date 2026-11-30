@@ -113,7 +113,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   padding-top: 12px;
   margin-top: auto;
   border-top: 1px solid var(--card-border, #e2e8f0);
@@ -123,14 +123,20 @@
   display: flex;
   gap: 8px;
   margin-left: auto;
+  flex: 1 1 auto;
+  justify-content: flex-end;
+  min-width: 0;
 }
 
 .delete-action-btn {
   --color: #ef4444;
-  min-width: 44px;
+  min-width: 40px;
   min-height: 44px;
+  --padding-start: 6px;
+  --padding-end: 6px;
   font-size: 1.25rem;
   margin: 0;
+  flex-shrink: 0;
 }
 
 .delete-action-btn:hover {
@@ -142,13 +148,28 @@
 .quick-action-btn {
   --border-radius: 8px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   margin: 0;
   min-height: 44px; /* Tamaño táctil accesible para almacén con guantes */
-  min-width: 120px;
+  --padding-start: 8px;
+  --padding-end: 8px;
+  min-width: 0;
+  flex: 1 1 0;
+  letter-spacing: 0.2px;
 }
 
 .quick-action-btn ion-icon {
-  font-size: 1.3rem;
-  margin-right: 6px;
+  font-size: 1.15rem;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 380px) {
+  .card-actions-row {
+    flex-wrap: wrap;
+  }
+  .status-actions-group {
+    width: 100%;
+    margin-left: 0;
+  }
 }
