@@ -98,22 +98,27 @@ export const PackageCard: React.FC<PackageCardProps> = ({
       aria-label={`Paquete ${trackingCode}, destino ${destinationHub}, peso ${weightKg.toFixed(2)} kilos, prioridad ${priority}, estado ${status}`}
     >
       <IonCardContent className="package-card-content">
-        {/* Cabecera con Código de Seguimiento e Insignias */}
-        <div className="card-top-row">
+        {/* 1. Nombre / Código de seguimiento en lo más alto */}
+        <div className="card-header-name">
           <span className="card-tracking-code">{trackingCode}</span>
-          <div className="card-badges" role="group" aria-label="Etiquetas del paquete">
-            {getPriorityBadge(priority)}
-            {getStatusBadge(status)}
-          </div>
         </div>
 
-        {/* Rejilla de información técnica y logística */}
-        <div className="card-details-grid">
+        {/* 2. Estados e insignias debajo del nombre */}
+        <div className="card-badges" role="group" aria-label="Etiquetas del paquete">
+          {getPriorityBadge(priority)}
+          {getStatusBadge(status)}
+        </div>
+
+        {/* 3. Hub de destino debajo de los estados */}
+        <div className="card-destination-row">
           <div className="card-detail-item card-destination">
             <IonIcon icon={locationOutline} aria-hidden="true" />
             <span>Destino: <strong className="card-detail-value">{destinationHub}</strong></span>
           </div>
+        </div>
 
+        {/* 4. Datos del paquete (Peso y Hora) */}
+        <div className="card-meta-row">
           <div className="card-detail-item">
             <IonIcon icon={scaleOutline} aria-hidden="true" />
             <span>Peso: <strong className="card-detail-value">{weightKg.toFixed(2)} kg</strong></span>
@@ -125,7 +130,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
           </div>
         </div>
 
-        {/* Botones de acción rápida con objetivo táctil industrial >= 44px (WCAG 2.5.5) */}
+        {/* 5. Botones de acción rápida debajo del todo */}
         <div className="card-actions-row" role="group" aria-label="Acciones de clasificación y gestión del paquete">
           {onDelete && (
             <IonButton

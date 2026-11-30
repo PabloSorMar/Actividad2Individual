@@ -152,6 +152,11 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
   gap: 16px;
+  align-items: stretch;
+}
+
+.package-container.view-grid .package-card {
+  height: 100%;
 }
 
 .package-container.view-grid .status-actions-group {
