@@ -40,13 +40,6 @@
   font-size: 1.25rem;
 }
 
-.connection-chip {
-  font-size: 0.8rem;
-  font-weight: 700;
-  padding: 0 10px;
-  height: 28px;
-}
-
 /* Searchbar */
 .search-container {
   padding: 8px 16px 12px 16px;

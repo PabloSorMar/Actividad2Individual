@@ -5,12 +5,10 @@ import {
   IonPage,
   IonToolbar,
   IonSearchbar,
-  IonChip,
   IonCard,
   IonCardContent,
   IonButton,
   IonIcon,
-  IonLabel,
   IonSpinner,
   IonRefresher,
   IonRefresherContent,
@@ -27,8 +25,6 @@ import {
 } from '@ionic/react';
 import {
   cubeOutline,
-  cloudDoneOutline,
-  cloudOfflineOutline,
   refreshOutline,
   gridOutline,
   listOutline,
@@ -270,17 +266,6 @@ const Home: React.FC = () => {
             >
               <IonIcon slot="icon-only" icon={darkMode ? sunnyOutline : moonOutline} aria-hidden="true" />
             </IonButton>
-
-            {/* Chip indicador de conexión a Supabase */}
-            <IonChip
-              color={isUsingSupabase ? 'success' : 'medium'}
-              className="connection-chip"
-              role="status"
-              aria-label={`Modo de base de datos actual: ${isUsingSupabase ? 'Conectado a Supabase API en la nube' : 'Modo local mock de contingencia'}`}
-            >
-              <IonIcon icon={isUsingSupabase ? cloudDoneOutline : cloudOfflineOutline} aria-hidden="true" />
-              <IonLabel>{isUsingSupabase ? 'Supabase API' : 'Local Mock'}</IonLabel>
-            </IonChip>
           </div>
         </IonToolbar>
 
