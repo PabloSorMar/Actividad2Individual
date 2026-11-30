@@ -83,22 +83,22 @@ const Home: React.FC = () => {
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [packageToDelete, setPackageToDelete] = useState<{ id: string; trackingCode: string } | null>(null);
 
-  // Modo Oscuro / Claro
+  // Modo Oscuro / Claro inicializado sin provocar Forced Reflow en la carga
   const [darkMode, setDarkMode] = useState<boolean>(() => {
-    const saved = localStorage.getItem('logitrack_theme');
-    if (saved !== null) return saved === 'dark';
-    return window.matchMedia?.('(prefers-color-scheme: dark)').matches ?? false;
+    return document.documentElement.classList.contains('ion-palette-dark');
   });
 
-  useEffect(() => {
-    if (darkMode) {
+  const handleToggleDarkMode = () => {
+    const next = !darkMode;
+    setDarkMode(next);
+    if (next) {
       document.documentElement.classList.add('ion-palette-dark');
       localStorage.setItem('logitrack_theme', 'dark');
     } else {
       document.documentElement.classList.remove('ion-palette-dark');
       localStorage.setItem('logitrack_theme', 'light');
     }
-  }, [darkMode]);
+  };
 
   // Filtrado reactivo optimizado con operadores RxJS y gestión de memoria (Tarea 5)
   const { searchTerm, filteredPackages, onSearchChange } = useReactiveFilter(packages, {
@@ -266,7 +266,7 @@ const Home: React.FC = () => {
               className="header-icon-btn"
               aria-label={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'}
               title={darkMode ? 'Modo Claro' : 'Modo Oscuro'}
-              onClick={() => setDarkMode(!darkMode)}
+              onClick={handleToggleDarkMode}
             >
               <IonIcon slot="icon-only" icon={darkMode ? sunnyOutline : moonOutline} aria-hidden="true" />
             </IonButton>

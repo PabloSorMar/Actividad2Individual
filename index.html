@@ -30,6 +30,19 @@
     <meta name="apple-mobile-web-app-title" content="LogiTrack Express" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 
+    <!-- Inicialización síncrona del tema antes del primer render para evitar Forced Reflow y FOUC -->
+    <script>
+      (function() {
+        try {
+          var saved = localStorage.getItem('logitrack_theme');
+          var isDark = saved !== null ? saved === 'dark' : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          if (isDark) {
+            document.documentElement.classList.add('ion-palette-dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Estilos críticos iniciales para garantizar Cumulative Layout Shift (CLS) = 0 -->
     <style>
       html, body {
