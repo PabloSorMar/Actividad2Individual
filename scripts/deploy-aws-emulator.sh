@@ -12,9 +12,10 @@ echo "=========================================================="
 echo -e "\n[Paso 1/3] Compilando la aplicacion para produccion (npm run build)..."
 npm run build
 
-echo -e "\n[Paso 2/3] Levantando contenedores (Web Nginx + LocalStack S3 + Deployer)..."
+echo -e "\n[Paso 2/3] Reconstruyendo y levantando contenedores (Web Nginx + LocalStack S3 + Deployer)..."
 docker compose down --remove-orphans
-docker compose up -d --build
+docker compose build --no-cache logitrack-web
+docker compose up -d --force-recreate
 
 echo -e "\n[Paso 3/3] Verificando estado de los contenedores..."
 docker compose ps

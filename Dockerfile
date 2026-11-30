@@ -17,9 +17,9 @@ RUN npm ci
 # Copiar el código fuente completo
 COPY . .
 
-# Variables de entorno opcionales para la compilación (por defecto modo contingencia / supabase configurable)
-ARG VITE_SUPABASE_URL=https://placeholder.supabase.co
-ARG VITE_SUPABASE_ANON_KEY=placeholder-anon-key
+# Variables de entorno para la compilación con Vite
+ARG VITE_SUPABASE_URL=https://xtfztfkjskresrkgcigc.supabase.co
+ARG VITE_SUPABASE_ANON_KEY=sb_publishable_InxiOTwAJr_nrsw2nXkC-g_ADbhP2qJ
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 

@@ -15,10 +15,11 @@ if ($LASTEXITCODE -ne 0) {
     exit 1
 }
 
-# 2. Levantar los contenedores de Docker y el Emulador AWS
-Write-Host "`n[Paso 2/3] Levantando contenedores (Web Nginx + LocalStack S3 + Deployer)..." -ForegroundColor Yellow
+# 2. Levantar los contenedores de Docker y el Emulador AWS (Reconstruccion limpia sin cache)
+Write-Host "`n[Paso 2/3] Reconstruyendo y levantando contenedores (Web Nginx + LocalStack S3 + Deployer)..." -ForegroundColor Yellow
 docker compose down --remove-orphans
-docker compose up -d --build
+docker compose build --no-cache logitrack-web
+docker compose up -d --force-recreate
 
 # 3. Comprobar estado de los servicios
 Write-Host "`n[Paso 3/3] Verificando estado de los contenedores..." -ForegroundColor Yellow
