@@ -100,7 +100,7 @@ export const PackageCard: React.FC<PackageCardProps> = ({
       <IonCardContent className="package-card-content">
         {/* 1. Nombre / Código de seguimiento en lo más alto */}
         <div className="card-header-name">
-          <span className="card-tracking-code">{trackingCode}</span>
+          <h3 className="card-tracking-code">{trackingCode}</h3>
         </div>
 
         {/* 2. Estados e insignias debajo del nombre */}
