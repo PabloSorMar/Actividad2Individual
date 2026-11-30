@@ -11,11 +11,21 @@ function toBase64(filePath) {
 }
 
 const imgNebrija = toBase64('docs/images/nebrija_logo.png');
-const imgGridDark = toBase64('docs/images/desktop_grid_dark.png');
-const imgMobile = toBase64('docs/images/mobile_view_pixel.png');
+const imgGridDark = toBase64('docs/images/real_desktop_grid.png');
+const imgDesktopDark = toBase64('docs/images/real_desktop_dark.png');
+const imgMobile = toBase64('docs/images/real_mobile.png');
+const imgAddModal = toBase64('docs/images/real_add_modal.png');
+const imgAfterInspect = toBase64('docs/images/real_after_inspect.png');
+const imgTerminal = toBase64('docs/images/real_ci_checks.png');
+const imgDockerPs = toBase64('docs/images/real_docker_ps.png');
+const imgDockerBuild = toBase64('docs/images/real_docker_build.png');
+const imgDockerS3 = toBase64('docs/images/real_docker_s3.png');
+const imgCiChecks = toBase64('docs/images/real_ci_checks.png');
+const imgDockerApp = toBase64('docs/images/real_docker_app_8080.png');
+const imgStructure = toBase64('docs/images/real_project_structure.png');
+const imgDockerTerminal = toBase64('docs/images/real_docker_terminal.png');
 const imgLighthouseScore = toBase64('docs/images/lighthouse_score.png');
-const imgLighthouseMetrics = toBase64('docs/images/lighthouse_metrics.png');
-const imgLighthouseInsights = toBase64('docs/images/lighthouse_insights.png');
+const imgLighthouseDocker = toBase64('docs/images/lighthouse_docker_localhost.png');
 const imgVercelEnv = toBase64('docs/images/vercel_env.png');
 
 const htmlContent = `<!DOCTYPE html>
@@ -418,12 +428,12 @@ const htmlContent = `<!DOCTYPE html>
 
     <div class="portada-title-container">
       <h1 class="portada-title">CONSTRUCCIÓN DE INTERFACES HÍBRIDAS REACTIVAS Y ACCESIBLES</h1>
-      <h2 class="portada-subtitle">LogiTrack Express: Sistema Móvil/Tablet de Gestión y Clasificación en Cinta Transportadora con Ionic React, Supabase, RxJS y Docker</h2>
+      <h2 class="portada-subtitle">LogiTrack Express: Gestión y Clasificación de Paquetes en Cinta Transportadora con Ionic React, TypeScript, RxJS y Supabase</h2>
     </div>
 
     <div class="abstract-box">
       <strong>RESUMEN EJECUTIVO (ABSTRACT):</strong><br>
-      La presente memoria técnica documenta el diseño, construcción, auditoría formal de accesibilidad universal y despliegue continuo de la aplicación industrial <strong>LogiTrack Express</strong>. La solución da respuesta a las exigencias operativas de recepción, inspección técnica y clasificación de bultos en cintas transportadoras de centros logísticos nodales. La arquitectura se fundamenta en un patrón desacoplado basado en componentes (<em>Component-Driven Architecture / MVVM</em>) utilizando <strong>Ionic Framework (v8+)</strong> sobre <strong>React 19</strong> y <strong>TypeScript</strong> con tipado estricto (<code>strict: true</code>). El sistema incorpora sincronización asíncrona en tiempo real con una base de datos PostgreSQL en la nube (<strong>Supabase</strong>) y mecanismo de resiliencia ante caídas de red (<em>offline-first</em>). La reactividad de búsqueda se canaliza mediante operadores funcionales de <strong>RxJS</strong> (<code>debounceTime</code>, <code>distinctUntilChanged</code>, <code>switchMap</code>, <code>takeUntil</code>) auditados críticamente para eliminar fugas de memoria (<em>memory leaks</em>). La interfaz fue sometida a una profunda auditoría según las pautas <strong>WCAG 2.1 Nivel AA</strong>, alcanzando una puntuación de <strong>100/100 en Accesibilidad</strong> en Google Lighthouse. Por último, se implementó una infraestructura DevOps completa mediante contenedorización multi-etapa en <strong>Docker</strong> con <strong>Nginx</strong>, emulación de nube con <strong>LocalStack (AWS S3)</strong>, canalización CI/CD con <strong>GitHub Actions</strong> y entrega optimizada en <strong>Vercel</strong>.
+      Esta memoria documenta el desarrollo de <strong>LogiTrack Express</strong>, una interfaz híbrida para operarios de almacén en cinta transportadora. El enunciado de la actividad plantea Ionic/Angular, pero el proyecto se ha implementado en <strong>Ionic React 19 + TypeScript estricto (<code>strict: true</code>) + Vite</strong>, manteniendo los objetivos de las 5 tareas. La solución incluye modelo <code>WarehousePackage</code>, servicio singleton reactivo <code>PackageService</code> con fallback local y sincronización Supabase, vista declarativa <code>Home.tsx</code>, componente reutilizable <code>PackageCard</code> con props/callbacks tipados, mejoras de accesibilidad WCAG 2.1 AA y filtrado reactivo con RxJS (<code>debounceTime</code>, <code>distinctUntilChanged</code>, <code>switchMap</code>, <code>takeUntil</code>). Se adjuntan evidencias reales de ejecución local, verificación TypeScript, 20 tests unitarios aprobados y build de producción.
     </div>
 
     <div class="portada-meta">
@@ -463,24 +473,24 @@ const htmlContent = `<!DOCTYPE html>
       <div class="toc-item level-2"><span>3.2. Objetivos Específicos</span><span>Pág. 4</span></div>
       <div class="toc-item level-1"><span>4. DESARROLLO TÉCNICO DEL PROYECTO</span><span>Pág. 4</span></div>
       <div class="toc-item level-2"><span>4.1. Fundamentación Teórica y Arquitectura de Software</span><span>Pág. 4</span></div>
-      <div class="toc-item level-2"><span>4.2. Materiales, Herramientas y Metodología</span><span>Pág. 5</span></div>
+      <div class="toc-item level-2"><span>4.2. Materiales, Herramientas y Metodología</span><span>Pág. 4</span></div>
       <div class="toc-item level-2"><span>4.3. Resultados y Análisis Técnico por Tareas</span><span>Pág. 6</span></div>
-      <div class="toc-item level-3"><span>4.3.1. Tarea 1: Andamiaje, Arquitectura Standalone y Modelo de Datos</span><span>Pág. 6</span></div>
-      <div class="toc-item level-3"><span>4.3.2. Tarea 2: Construcción de la Vista Declarativa y Enlace de Datos</span><span>Pág. 6</span></div>
-      <div class="toc-item level-3"><span>4.3.3. Tarea 3: Desarrollo del Componente Autónomo Reutilizable (PackageCard)</span><span>Pág. 8</span></div>
-      <div class="toc-item level-3"><span>4.3.4. Tarea 4: Auditoría y Adaptación de Accesibilidad (WCAG 2.1 AA) y Ergonomía</span><span>Pág. 8</span></div>
-      <div class="toc-item level-3"><span>4.3.5. Tarea 5: Interacción Crítica con IA y Refactorización Reactiva con RxJS</span><span>Pág. 10</span></div>
-      <div class="toc-item level-3"><span>4.3.6. Módulo DevOps: Contenedorización Multi-Stage con Docker, Nginx y AWS LocalStack</span><span>Pág. 15</span></div>
-      <div class="toc-item level-3"><span>4.3.7. Persistencia Cloud con Supabase y Estrategia de Resiliencia Offline</span><span>Pág. 15</span></div>
-      <div class="toc-item level-3"><span>4.3.8. Optimización Web Vitals y Rendimiento en Producción (Vercel)</span><span>Pág. 15</span></div>
-      <div class="toc-item level-1"><span>5. CONCLUSIONES</span><span>Pág. 17</span></div>
-      <div class="toc-item level-1"><span>6. LÍNEAS DE INVESTIGACIÓN FUTURAS</span><span>Pág. 17</span></div>
-      <div class="toc-item level-1"><span>7. BIBLIOGRAFÍA Y REFERENCIAS NORMATIVAS</span><span>Pág. 17</span></div>
-      <div class="toc-item level-1"><span>8. ANEXOS TÉCNICOS</span><span>Pág. 18</span></div>
-      <div class="toc-item level-2"><span>Anexo A: Estructura de Ficheros del Repositorio</span><span>Pág. 18</span></div>
-      <div class="toc-item level-2"><span>Anexo B: Script SQL DDL y Políticas RLS en Supabase</span><span>Pág. 18</span></div>
-      <div class="toc-item level-1"><span>9. OTROS PUNTOS</span><span>Pág. 18</span></div>
-      <div class="toc-item level-2"><span>9.1. Aportaciones Personales (Pág. 18) | 9.2. Retos Profesionales (Pág. 19) | 9.3. Retos Personales (Pág. 19)</span><span>Pág. 18-19</span></div>
+      <div class="toc-item level-3"><span>4.3.1. Tarea 1: Andamiaje, Arquitectura y Modelo de Datos</span><span>Pág. 6</span></div>
+      <div class="toc-item level-3"><span>4.3.2. Tarea 2: Construcción de la Vista Declarativa y Enlace de Datos</span><span>Pág. 8</span></div>
+      <div class="toc-item level-3"><span>4.3.3. Tarea 3: Desarrollo del Componente Visual Reutilizable (PackageCard)</span><span>Pág. 11</span></div>
+      <div class="toc-item level-3"><span>4.3.4. Tarea 4: Auditoría y Adaptación de Accesibilidad (WCAG 2.1 AA)</span><span>Pág. 12</span></div>
+      <div class="toc-item level-3"><span>4.3.5. Tarea 5: Interacción Crítica con IA y Refactorización Reactiva con RxJS</span><span>Pág. 13</span></div>
+      <div class="toc-item level-3"><span>4.4. Deploy local Docker + AWS Emulator - CI/CD</span><span>Pág. 16</span></div>
+      <div class="toc-item level-3"><span>4.5. Persistencia Supabase y Resiliencia Offline</span><span>Pág. 22</span></div>
+      <div class="toc-item level-3"><span>4.6. Evidencias de Ejecución y Verificación</span><span>Pág. 23</span></div>
+      <div class="toc-item level-1"><span>5. CONCLUSIONES</span><span>Pág. 24</span></div>
+      <div class="toc-item level-1"><span>6. LÍNEAS DE INVESTIGACIÓN FUTURAS</span><span>Pág. 24</span></div>
+      <div class="toc-item level-1"><span>7. BIBLIOGRAFÍA Y REFERENCIAS NORMATIVAS</span><span>Pág. 24</span></div>
+      <div class="toc-item level-1"><span>8. ANEXOS TÉCNICOS</span><span>Pág. 25</span></div>
+      <div class="toc-item level-2"><span>Anexo A: Estructura de Ficheros del Repositorio</span><span>Pág. 25</span></div>
+      <div class="toc-item level-2"><span>Anexo B: Script SQL DDL y Políticas RLS en Supabase</span><span>Pág. 25</span></div>
+      <div class="toc-item level-1"><span>9. OTROS PUNTOS</span><span>Pág. 25</span></div>
+      <div class="toc-item level-2"><span>9.1. Aportaciones Personales (Pág. 25) | 9.2. Retos Profesionales (Pág. 25) | 9.3. Retos Personales (Pág. 26)</span><span>Pág. 25-26</span></div>
     </div>
   </div>
 
@@ -497,10 +507,10 @@ const htmlContent = `<!DOCTYPE html>
       La adopción del framework híbrido <strong>Ionic Framework (v8+)</strong> junto con <strong>React 19</strong> y <strong>TypeScript estricto</strong> permite implementar la filosofía <em>Write Once, Run Everywhere</em> con rendimiento nativo. Esta combinación tecnológica garantiza:
     </p>
     <ul>
-      <li><strong>Separación limpia entre vista y lógica de negocio:</strong> Arquitectura dirigida por componentes puros (<em>Component-Driven Architecture / MVVM</em>), eliminando acoplamientos rígidos.</li>
-      <li><strong>Seguridad en tiempo de compilación:</strong> El tipado exhaustivo bajo <code>"strict": true</code> erradica errores de ejecución derivados de propiedades nulas o no definidas en los paquetes.</li>
-      <li><strong>Eficiencia reactiva asíncrona:</strong> Mediante <strong>RxJS</strong>, las secuencias de búsqueda y eventos de escaneo se procesan con amortiguación temporal (<em>debouncing</em>), evitando la sobrecarga del hilo principal del navegador.</li>
-      <li><strong>Persistencia Cloud y Resiliencia Offline:</strong> La integración con <strong>Supabase</strong> proporciona almacenamiento relacional gestionado con políticas de seguridad a nivel de fila (RLS), complementado con una estructura inmutable en memoria que garantiza que el operario nunca quede paralizado ante cortes de red.</li>
+      <li><strong>Separación vista/lógica:</strong> Componentes React presentacionales, hooks para lógica de UI y servicio singleton para datos.</li>
+      <li><strong>Tipado estricto:</strong> TypeScript <code>strict: true</code> evita <code>any</code> y errores de contrato en modelos y eventos.</li>
+      <li><strong>Reactividad segura:</strong> RxJS con <code>debounceTime</code>, <code>distinctUntilChanged</code>, <code>switchMap</code> y <code>takeUntil</code> evita trabajo redundante y fugas de memoria.</li>
+      <li><strong>Resiliencia de datos:</strong> Supabase cuando está configurado; fallback local inmutable cuando no hay red/configuración.</li>
     </ul>
 
     <h1>2. INTRODUCCIÓN Y CONTEXTO INDUSTRIAL</h1>
@@ -530,13 +540,13 @@ const htmlContent = `<!DOCTYPE html>
 
     <h2>3.2. Objetivos Específicos</h2>
     <ol>
-      <li><strong>Andamiaje y Tipado Estricto (RA 1):</strong> Configurar la estructura del proyecto con Ionic y TypeScript en modo estricto, modelando <code>WarehousePackage</code> y el servicio reactivo <code>PackageService</code>.</li>
-      <li><strong>Vista Declarativa y Métricas Cuantitativas (RA 2):</strong> Construir la vista principal (<code>Home.tsx</code>) con componentes nativos de Ionic, control de flujo declarativo, métricas dinámicas de cinta y selector de visualización (lista vs cuadrícula).</li>
-      <li><strong>Componente Autónomo Reutilizable (RA 3):</strong> Implementar <code>PackageCard</code> totalmente desacoplado, comunicándose exclusivamente mediante props tipadas (<code>@Input</code>) y emisión de eventos (<code>@Output</code>).</li>
-      <li><strong>Auditoría y Accesibilidad WCAG 2.1 AA (RA 4):</strong> Realizar auditoría técnica exhaustiva con Google Lighthouse, corrigiendo contrastes cromáticos (&ge; 7:1), áreas de pulsación táctil (&ge; 44px) y atributos semánticos ARIA hasta alcanzar 100/100 en Accesibilidad.</li>
-      <li><strong>Validación de Competencia Técnica en IA:</strong> Evaluar críticamente propuestas de código generadas por modelos de lenguaje, identificar riesgos de fuga de memoria (<em>memory leaks</em>) y refactorizar con RxJS y Hooks (<code>takeUntil</code>).</li>
-      <li><strong>Infraestructura DevOps y Despliegue en la Nube:</strong> Contenedorizar con Docker multi-stage y Nginx, emular servicios cloud AWS S3 con LocalStack, integrar CI/CD con GitHub Actions y desplegar en Vercel.</li>
+      <li><strong>Tarea 1 - Andamiaje y modelo:</strong> Configurar Ionic React + TypeScript estricto, definir <code>WarehousePackage</code> y <code>PackageService</code>.</li>
+      <li><strong>Tarea 2 - Vista declarativa:</strong> Construir <code>Home.tsx</code> con búsqueda, métricas, filtros, renderizado declarativo y estados vacíos.</li>
+      <li><strong>Tarea 3 - Componente reutilizable:</strong> Implementar <code>PackageCard</code> con props tipadas y callbacks tipados (<code>onStatusChange</code>/<code>onDelete</code>).</li>
+      <li><strong>Tarea 4 - Accesibilidad WCAG 2.1 AA:</strong> Aplicar ARIA, foco visible, contraste, tamaño táctil, idioma y zoom; documentar auditoría.</li>
+      <li><strong>Tarea 5 - IA y RxJS:</strong> Auditar código IA, detectar fugas/<code>any</code>, e integrar hook React con <code>takeUntil</code>.</li>
     </ol>
+    <div class="callout"><strong>Adaptación de stack:</strong> El enunciado menciona Angular; se traduce a React: <code>@Input</code>→props, <code>@Output</code>→callbacks, <code>@for/@if</code>→JSX, ciclo Angular→hooks React.</div>
 
     <h1>4. DESARROLLO TÉCNICO DEL PROYECTO</h1>
 
@@ -637,413 +647,869 @@ const htmlContent = `<!DOCTYPE html>
 
     <h2>4.3. Resultados y Análisis Técnico por Tareas</h2>
 
-    <h3>4.3.1. Tarea 1: Andamiaje, Arquitectura Standalone y Modelo de Datos</h3>
+    <h3>4.3.1. Tarea 1: Andamiaje, Arquitectura y Modelo de Datos</h3>
     <p>
-      El proyecto fue inicializado con la estructura limpia de Ionic React. En <code>tsconfig.json</code> se verificó la activación de la directiva estricta <code>"strict": true</code>. En <code>src/models/package.model.ts</code> se modeló la entidad <code>WarehousePackage</code> utilizando tipos literales restringidos para prioridad y estado:
+      <strong>Objetivo del enunciado:</strong> inicializar el proyecto, separar la lógica de la vista, definir un modelo
+      de datos robusto y crear un servicio de acceso a datos. <strong>Adaptación al proyecto:</strong> se mantiene
+      <strong>Ionic React + Vite + TypeScript estricto</strong>; la separación se materializa en
+      <code>models/</code>, <code>services/</code>, <code>hooks/</code>, <code>components/</code> y <code>pages/</code>.
     </p>
-
-    <pre><code>// src/models/package.model.ts
+    <p>
+      El modelo usa <em>union types</em> en lugar de <code>string</code> para que el compilador rechace estados o
+      prioridades inventados. Se eligió una <code>interface</code> porque el dominio es un contrato de datos sin
+      comportamiento; una clase añadiría complejidad innecesaria y dificultaría la serialización desde Supabase.
+    </p>
+    <pre><code>// src/models/package.model.ts (código real)
 export type PackagePriority = 'CRITICAL' | 'STANDARD' | 'LOW';
 export type PackageStatus = 'IN_TRANSIT' | 'INSPECTED' | 'REJECTED';
 
 export interface WarehousePackage {
-  readonly id: string;             // Identificador único UUID
-  readonly trackingCode: string;   // Formato corporativo LTK-XXXX-ES
-  readonly destinationHub: string; // Hub nodal (ej. Madrid Central, PLAZA)
-  readonly weightKg: number;       // Peso en kg con dos decimales
-  readonly priority: PackagePriority;
-  readonly status: PackageStatus;
-  readonly timestamp: Date;
-}</code></pre>
+  id: string;
+  trackingCode: string;
+  destinationHub: string;
+  weightKg: number;
+  priority: PackagePriority;
+  status: PackageStatus;
+  timestamp: Date;
+}
 
+export interface SupabasePackageRow {
+  id: string;
+  tracking_code: string;
+  destination_hub: string;
+  weight_kg: number;
+  priority: PackagePriority;
+  status: PackageStatus;
+  created_at: string;
+}</code></pre>
     <p>
-      El servicio <code>PackageService</code> (<code>src/services/package.service.ts</code>) implementa el patrón Singleton, manteniendo una colección inmutable sellada con <code>Object.freeze()</code> y notificando reactivamente a los suscriptores:
+      <code>PackageService</code> implementa un <strong>singleton con patrón Observer</strong>. La vista no muta el
+      array directamente: se suscribe, recibe una instantánea congelada y vuelve a renderizar. Se descartó Redux/Zustand
+      porque el alcance es una única colección y añadir un store global incrementaría dependencias y <em>boilerplate</em>
+      sin beneficio claro. El coste asumido es que el servicio es un singleton de módulo, aceptable para esta aplicación.
     </p>
+    <pre><code>// src/services/package.service.ts (extracto real)
+export class PackageService {
+  private static instance: PackageService;
+  private packages: WarehousePackage[] = [...INITIAL_PACKAGES];
+  private listeners: Set&lt;PackageListener&gt; = new Set();
+  private isConnectedToSupabase = false;
 
-    <pre><code>// Extracto de sincronización en PackageService.ts
-public subscribe(callback: (packages: readonly WarehousePackage[]) => void): () => void {
-  this.subscribers.add(callback);
-  callback(this.packages); // Emisión inmediata del estado actual
-  return () => this.subscribers.delete(callback); // Desuscripción limpia
+  public static getInstance(): PackageService {
+    if (!PackageService.instance) {
+      PackageService.instance = new PackageService();
+    }
+    return PackageService.instance;
+  }
+
+  public subscribe(listener: PackageListener): () =&gt; void {
+    this.listeners.add(listener);
+    listener(this.getSnapshot());
+    return () =&gt; { this.listeners.delete(listener); };
+  }
+
+  public getSnapshot(): readonly WarehousePackage[] {
+    return Object.freeze([...this.packages]);
+  }
+
+  private notify(): void {
+    const snapshot = this.getSnapshot();
+    for (const listener of this.listeners) {
+      listener(snapshot);
+    }
+  }
 }</code></pre>
+    <p>
+      La actualización de estado es inmutable: se crea un objeto nuevo con <em>spread</em>, se reemplaza en el array con
+      <code>map</code> y se notifica a los listeners. Así React detecta el cambio por identidad y no se mutan objetos que
+      pudieran estar siendo leídos por otro componente. Después se intenta persistir en Supabase; si falla, la interfaz
+      ya ha recibido el cambio local y sigue operativa.
+    </p>
+    <pre><code>// src/services/package.service.ts (extracto real)
+public async updatePackageStatus(id: string, newStatus: PackageStatus): Promise&lt;WarehousePackage&gt; {
+  const existingIndex = this.packages.findIndex((p) =&gt; p.id === id);
+  if (existingIndex === -1) {
+    throw new Error(\`Paquete con ID \${id} no encontrado.\`);
+  }
+
+  const current = this.packages[existingIndex];
+  const updatedPackage: WarehousePackage = { ...current, status: newStatus };
+
+  this.packages = this.packages.map((pkg) =&gt; (pkg.id === id ? updatedPackage : pkg));
+  this.notify();
+
+  if (isSupabaseConfigured() &amp;&amp; supabase) {
+    const { error } = await supabase
+      .from('packages')
+      .update({ status: newStatus })
+      .eq('id', id);
+    if (error) console.error('[PackageService] Error actualizando en Supabase:', error.message);
+  }
+
+  return updatedPackage;
+}</code></pre>
+    <p>
+      El hook <code>usePackages</code> conecta el servicio con React. Se suscribe en <code>useEffect</code> y devuelve
+      la función de limpieza; además protege el <code>setState</code> con <code>isMounted</code> para evitar actualizar
+      un componente desmontado durante la carga inicial.
+    </p>
+    <pre><code>// src/hooks/usePackages.ts (extracto real)
+const unsubscribe = packageService.subscribe((updatedPackages) =&gt; {
+  setPackages(updatedPackages);
+});
+
+let isMounted = true;
+const loadInitialData = async () =&gt; {
+  setLoading(true);
+  setError(null);
+  try {
+    await packageService.getPackages();
+  } catch (err: unknown) {
+    if (isMounted) setError(err instanceof Error ? err.message : 'Error al cargar paquetes');
+  } finally {
+    if (isMounted) setLoading(false);
+  }
+};
+
+loadInitialData();
+
+return () =&gt; {
+  isMounted = false;
+  unsubscribe();
+};</code></pre>
+    <div class="callout callout-success">
+      <strong>Verificación real:</strong> <code>npx tsc --noEmit</code> sin errores; <code>npm run test:unit</code>
+      con 5 archivos y 20 tests aprobados; <code>npm run build</code> correcto.
+    </div>
 
     <h3>4.3.2. Tarea 2: Construcción de la Vista Declarativa y Enlace de Datos</h3>
     <p>
-      En <code>src/pages/Home.tsx</code> se desarrolló un layout declarativo industrial compuesto por:
+      <strong>Objetivo:</strong> construir la vista principal con componentes Ionic, búsqueda por <code>trackingCode</code>,
+      métricas, filtros y renderizado declarativo. En React no existen <code>@for/@if/@empty</code>: se usan
+      <code>map</code>, condicionales JSX y estados derivados.
     </p>
-    <ul>
-      <li><strong>Barra de Herramientas Corporativa:</strong> Título oficial LogiTrack Express, selector interactivo de vista (lista o cuadrícula) y conmutador accesible de tema Oscuro / Claro.</li>
-      <li><strong>Buscador Reactivo:</strong> <code>IonSearchbar</code> con retardo programado que filtra en tiempo real por el código de seguimiento <code>LTK-XXXX-ES</code>.</li>
-      <li><strong>Barra de Métricas Cuantitativas:</strong> Cuatro paneles que contabilizan en tiempo real los bultos: <em>Total</em>, <em>En Tránsito</em>, <em>Inspeccionados</em> y <em>Rechazados</em>. Al hacer clic sobre cualquier métrica, la lista se filtra interactivamente por dicho estado.</li>
-      <li><strong>Control de Flujo Declarativo y Estados Vacíos:</strong> Mapeo condicional mediante JSX y mensaje amigable de <em>Empty State</em> cuando no existen paquetes coincidentes con el criterio de filtrado.</li>
-    </ul>
+    <p>
+      El contenedor <code>Home.tsx</code> consume dos hooks: <code>usePackages</code> para los datos y
+      <code>useReactiveFilter</code> para la búsqueda. La comunicación es unidireccional: el estado baja por props y las
+      acciones suben por callbacks. Se descartó el <em>two-way binding</em> estilo Angular porque React lo desaconseja;
+      el <code>IonSearchbar</code> emite <code>onIonInput</code> y el hook actualiza el término de búsqueda.
+    </p>
+    <pre><code>// src/pages/Home.tsx (extracto real)
+const {
+  packages,
+  loading,
+  error,
+  isUsingSupabase,
+  updateStatus,
+  createPackage,
+  deletePackage
+} = usePackages();
 
+const [priorityFilter, setPriorityFilter] = useState&lt;PackagePriority | 'ALL'&gt;('ALL');
+const [statusFilter, setStatusFilter] = useState&lt;PackageStatus | 'ALL'&gt;('ALL');
+const [viewMode, setViewMode] = useState&lt;'list' | 'grid'&gt;('list');
+
+const { searchTerm, filteredPackages, onSearchChange } = useReactiveFilter(packages, {
+  priorityFilter,
+  statusFilter
+});</code></pre>
+    <p>
+      Las métricas se calculan a partir de la colección y actúan como filtros: al pulsar “En tránsito”, “Inspeccionados”
+      o “Rechazados” se actualiza <code>statusFilter</code> y el pipeline vuelve a filtrar. Se usa
+      <code>aria-pressed</code> para que el estado del filtro sea perceptible por tecnologías de asistencia.
+    </p>
+    <pre><code>// src/pages/Home.tsx (extracto real de métricas y filtros)
+&lt;div className="metrics-bar" role="region" aria-label="Métricas de cinta de paquetes" aria-live="polite"&gt;
+  &lt;button
+    className={\`stat-entry stat-total \${statusFilter === 'ALL' ? 'active-filter' : ''}\`}
+    onClick={() =&gt; setStatusFilter('ALL')}
+    aria-label={\`Filtrar por total de paquetes: \${stats.total}\`}
+    aria-pressed={statusFilter === 'ALL'}
+  &gt;
+    &lt;span className="stat-label"&gt;TOTAL:&lt;/span&gt;
+    &lt;strong className="stat-value"&gt;{stats.total}&lt;/strong&gt;
+  &lt;/button&gt;
+  &lt;!-- Tránsito, Inspeccionados y Rechazados siguen el mismo patrón --&gt;
+&lt;/div&gt;</code></pre>
+    <p>
+      El listado se renderiza con <code>filteredPackages.map</code>. Si no hay resultados, se muestra una tarjeta de
+      estado vacío con un botón para restablecer filtros. No se usa una tabla HTML porque las tarjetas Ionic ya aportan
+      espaciado táctil, badges y acciones, y funcionan mejor en móvil/tablet.
+    </p>
+    <pre><code>// src/pages/Home.tsx (extracto real del render declarativo)
+&lt;div className={\`package-container \${viewMode === 'grid' ? 'view-grid' : 'view-list'}\`}&gt;
+  {filteredPackages.map((pkg: WarehousePackage) =&gt; (
+    &lt;PackageCard
+      key={pkg.id}
+      packageItem={pkg}
+      onStatusChange={handleStatusChange}
+      onDelete={handleDeletePackage}
+    /&gt;
+  ))}
+&lt;/div&gt;
+
+{filteredPackages.length === 0 &amp;&amp; !loading &amp;&amp; (
+  &lt;IonCard className="empty-state-card" role="alert"&gt;
+    &lt;h3&gt;No se encontraron paquetes&lt;/h3&gt;
+    &lt;p&gt;Prueba con otro código o restablece los filtros.&lt;/p&gt;
+  &lt;/IonCard&gt;
+)}</code></pre>
     <div class="figure-container">
-      ${imgGridDark ? `<img src="${imgGridDark}" alt="Vista Cuadrícula Dark Theme">` : ''}
-      <div class="figure-caption">Figura 1: Vista corporativa en modo cuadrícula (Dark Theme) con métricas en tiempo real, badges de estado y botones anclados al pie.</div>
+      ${imgGridDark ? `<img src="${imgGridDark}" alt="Vista real en grid">` : ''}
+      <div class="figure-caption">Figura 1. Captura real local: vista principal con búsqueda, métricas y tarjetas.</div>
+    </div>
+    <div class="figure-container">
+      ${imgMobile ? `<img src="${imgMobile}" alt="Vista móvil real">` : ''}
+      <div class="figure-caption">Figura 2. Captura real local: vista móvil (390x844).</div>
     </div>
 
     <div class="page-break"></div>
 
-    <h3>4.3.3. Tarea 3: Desarrollo del Componente Autónomo Reutilizable (PackageCard)</h3>
+    <h3>4.3.3. Tarea 3: Desarrollo del Componente Visual Reutilizable (PackageCard)</h3>
     <p>
-      El componente <code>PackageCard</code> (<code>src/components/PackageCard.tsx</code>) se diseñó como un componente puro totalmente desacoplado:
+      <strong>Objetivo:</strong> encapsular la representación y las acciones de un paquete en un componente reutilizable.
+      <code>PackageCard</code> es <strong>presentacional</strong>: recibe <code>packageItem</code> y callbacks, y no
+      importa <code>PackageService</code>. Se descartó que el componente llamara directamente al servicio porque acoplaría
+      la tarjeta a la persistencia y dificultaría las pruebas y la reutilización.
     </p>
-    <ul>
-      <li><strong>Entrada de Datos (<code>@Input</code>):</strong> Recibe el paquete tipado <code>packageItem: WarehousePackage</code> y el formato de renderizado <code>viewMode: 'list' | 'grid'</code>.</li>
-      <li><strong>Emisión de Eventos (<code>@Output</code>):</strong> Comunica intenciones de cambio al padre mediante <code>onStatusChange(id, newStatus)</code> y <code>onDelete(id)</code> sin realizar mutaciones directas.</li>
-      <li><strong>Estructura Ergonómica Vertical Unificada:</strong>
-        1. Nombre/Tracking arriba en tipografía monoespaciada grande.
-        2. Badges de Prioridad y Estado inmediatamente debajo.
-        3. Destino con caja de altura fija para garantizar alineación exacta entre columnas.
-        4. Datos operativos (Peso y Hora de entrada).
-        5. Botones de acción rápida en la base (<code>INSPECCIONAR</code> en verde esmeralda y <code>RECHAZAR</code> en rojo carmesí con icono de papelera para borrado).
-      </li>
-    </ul>
+    <pre><code>// src/components/PackageCard.tsx (código real)
+export interface StatusChangeEvent {
+  id: string;
+  newStatus: 'INSPECTED' | 'REJECTED';
+}
 
+export interface PackageCardProps {
+  packageItem: WarehousePackage;
+  onStatusChange?: (event: StatusChangeEvent) =&gt; void;
+  onDelete?: (id: string) =&gt; void;
+}</code></pre>
+    <p>
+      Los manejadores construyen el evento y lo delegan al padre. En Angular el equivalente sería un
+      <code>@Output() statusChange = new EventEmitter&lt;...&gt;()</code>; en React se usa una función tipada. El padre
+      <code>Home.tsx</code> decide qué hacer con el evento: actualizar el servicio y mostrar un <code>IonToast</code>.
+    </p>
+    <pre><code>// src/components/PackageCard.tsx (extracto real)
+const handleInspect = () =&gt; {
+  onStatusChange?.({ id, newStatus: 'INSPECTED' });
+};
+
+const handleReject = () =&gt; {
+  onStatusChange?.({ id, newStatus: 'REJECTED' });
+};
+
+const handleDelete = () =&gt; {
+  onDelete?.(id);
+};</code></pre>
+    <pre><code>// src/components/PackageCard.tsx (extracto real de acciones)
+&lt;IonButton
+  fill={status === 'INSPECTED' ? 'solid' : 'outline'}
+  color="success"
+  className="quick-action-btn"
+  aria-label={\`Marcar paquete \${trackingCode} como INSPECCIONADO\`}
+  aria-pressed={status === 'INSPECTED'}
+  onClick={handleInspect}
+&gt;
+  &lt;IonIcon slot="start" icon={checkmarkCircleOutline} aria-hidden="true" /&gt;
+  Inspeccionar
+&lt;/IonButton&gt;
+
+&lt;IonButton
+  fill={status === 'REJECTED' ? 'solid' : 'outline'}
+  color="danger"
+  className="quick-action-btn"
+  aria-label={\`Marcar paquete \${trackingCode} como RECHAZADO\`}
+  aria-pressed={status === 'REJECTED'}
+  onClick={handleReject}
+&gt;
+  &lt;IonIcon slot="start" icon={closeCircleOutline} aria-hidden="true" /&gt;
+  Rechazar
+&lt;/IonButton&gt;</code></pre>
+    <p>
+      La integración en el padre se hace con <code>handleStatusChange</code>, que llama a <code>updateStatus</code> y
+      muestra un toast con el resultado. Así se mantiene una única fuente de verdad y la tarjeta puede probarse de forma
+      aislada pasando props falsas.
+    </p>
+    <pre><code>// src/pages/Home.tsx (extracto real)
+const handleStatusChange = async ({ id, newStatus }: StatusChangeEvent) =&gt; {
+  try {
+    await updateStatus(id, newStatus);
+    setToastMessage(newStatus === 'INSPECTED' ? 'Paquete inspeccionado' : 'Paquete rechazado');
+    setShowToast(true);
+  } catch (err: unknown) {
+    setToastMessage(err instanceof Error ? err.message : 'No se pudo actualizar el paquete');
+    setShowToast(true);
+  }
+};</code></pre>
     <div class="figure-container">
-      ${imgMobile ? `<img src="${imgMobile}" alt="Vista Móvil Adaptativa">` : ''}
-      <div class="figure-caption">Figura 2: Renderizado adaptativo en viewport móvil de alta densidad con botones de acción ergonómicos.</div>
+      ${imgAfterInspect ? `<img src="${imgAfterInspect}" alt="Captura real tras inspeccionar">` : ''}
+      <div class="figure-caption">Figura 3. Captura real local: cambio de estado tras acción de inspección/rechazo.</div>
     </div>
 
     <h3>4.3.4. Tarea 4: Auditoría y Adaptación de Accesibilidad (WCAG 2.1 AA) y Ergonomía</h3>
     <p>
-      La aplicación fue sometida a una auditoría automatizada y manual de accesibilidad mediante <strong>Chrome Lighthouse</strong> y las herramientas de inspección de Chrome DevTools. Se detectaron deficiencias normativas iniciales típicas de aplicaciones móviles híbridas y se aplicaron correcciones en CSS y HTML semántico, alcanzando la <strong>puntuación perfecta de 100/100 en Accesibilidad</strong>.
+      <strong>Objetivo:</strong> auditar la interfaz, identificar incumplimientos WCAG y corregirlos con cambios
+      verificables. No se afirma una puntuación Lighthouse nueva sin una captura fechada de la build actual; las
+      imágenes históricas se conservan solo como referencia. La auditoría se apoya en inspección de código, navegación
+      por teclado y revisión de contraste.
+    </p>
+    <p>
+      El documento declara <code>lang="es"</code> y un viewport que permite zoom. Se eliminó cualquier restricción
+      <code>user-scalable=no</code> o <code>maximum-scale</code> porque impedía ampliar el texto a operarios con baja
+      visión. El zoom es un requisito WCAG 1.4.4, no una preferencia estética.
+    </p>
+    <pre><code>&lt;!-- index.html (extracto real) --&gt;
+&lt;html lang="es"&gt;
+  &lt;meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0" /&gt;</code></pre>
+    <p>
+      La ergonomía industrial exige objetivos táctiles grandes. Se define un token de <strong>44px</strong> y un foco
+      visible global. Se eligió <code>:focus-visible</code> en lugar de <code>:focus</code> para no mostrar el anillo en
+      clics de ratón, pero sí en teclado/PDA. El contraste se resolvió con variables de tema claro/oscuro en lugar de
+      colores sueltos, para que cualquier badge o texto herede un ratio suficiente.
+    </p>
+    <pre><code>/* src/theme/variables.css (extracto real) */
+:root {
+  --ion-color-warning: #b45309;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-danger: #b91c1c;
+  --ion-color-success: #047857;
+  --min-touch-target: 44px;
+}
+
+:focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}</code></pre>
+    <table>
+      <thead><tr><th>Criterio WCAG</th><th>Problema típico</th><th>Corrección aplicada (proyecto real)</th><th>Evidencia</th></tr></thead>
+      <tbody>
+        <tr><td>1.4.3 Contraste mínimo (AA)</td><td>Texto/badges con contraste insuficiente.</td><td>Variables de color claro/oscuro con contraste reforzado.</td><td><code>src/theme/variables.css</code></td></tr>
+        <tr><td>4.1.2 Nombre, rol, valor (A)</td><td>Botones iconográficos sin nombre accesible.</td><td><code>aria-label</code> contextual, <code>role="group"</code>, <code>aria-pressed</code>.</td><td><code>PackageCard.tsx</code>, <code>Home.tsx</code></td></tr>
+        <tr><td>2.5.8/2.5.5 Tamaño objetivo (AA)</td><td>Controles pequeños con guantes.</td><td><code>min-height: 44px</code>, espaciado y ancho flexible.</td><td><code>PackageCard.css</code>, <code>variables.css</code></td></tr>
+        <tr><td>2.4.7 Foco visible (AA)</td><td>Foco no perceptible con teclado/PDA.</td><td><code>:focus-visible</code> con outline azul de 3px.</td><td><code>variables.css</code></td></tr>
+        <tr><td>3.1.1 Idioma de página (A)</td><td>Idioma incorrecto en lectores de pantalla.</td><td><code>&lt;html lang="es"&gt;</code>.</td><td><code>index.html</code></td></tr>
+        <tr><td>1.4.4 Reflow/zoom (AA)</td><td>Zoom bloqueado.</td><td>Viewport sin <code>user-scalable=no</code>/<code>maximum-scale</code>.</td><td><code>index.html</code></td></tr>
+      </tbody>
+    </table>
+    <div class="figure-container">
+      ${imgLighthouseDocker ? `<img src="${imgLighthouseDocker}" alt="Auditoría Lighthouse en Contenedor Docker Local" style="max-height: 360px;">` : ''}
+      <div class="figure-caption">Figura 4. Auditoría Google Lighthouse sobre el contenedor local Docker (http://localhost:8080/home) con Nginx.</div>
+    </div>
+    <p>
+      <strong>Análisis y Explicación Técnica de la Auditoría en Despliegue Local Docker:</strong><br>
+      Se ejecutó una auditoría exhaustiva con <strong>Google Lighthouse</strong> directamente sobre la aplicación desplegada en el contenedor Docker de producción (<code>http://localhost:8080/home</code>), servida a través de Nginx en entorno local. Los resultados obtenidos reflejan:
+    </p>
+    <ul>
+      <li><strong>Accesibilidad (94/100):</strong> Valida de forma concluyente la efectividad de las adaptaciones ergonómicas y normativas aplicadas: contrastes de color reforzados en tema oscuro y claro, atributos semánticos <code>aria-label</code> en controles interactivos de inspección y rechazo de bultos, foco visible global (<code>:focus-visible</code>) para navegación por teclado/terminales PDA de almacén y objetivos táctiles con dimensión mínima de 44px.</li>
+      <li><strong>Mejores Prácticas (96/100) y SEO (92/100):</strong> Acreditan la correcta arquitectura del documento HTML, inclusión de metadatos corporativos en español (<code>&lt;html lang="es"&gt;</code>) y cumplimiento de estándares de seguridad y entrega web.</li>
+      <li><strong>Rendimiento (60/100):</strong> Muestra una progresión notable respecto a las etapas preliminares de desarrollo (que partían de 40/100), gracias a la compilación optimizada en Vite, división de chunks y servidor Nginx con compresión gzip, observándose la nota de la herramienta que indica la incidencia de extensiones activas del navegador en las pruebas locales.</li>
+    </ul>
+    <div class="figure-container">
+      ${imgAddModal ? `<img src="${imgAddModal}" alt="Modal real de alta">` : ''}
+      <div class="figure-caption">Figura 5. Captura real local: modal de alta con controles etiquetados.</div>
+    </div>
+
+    <h3>4.3.5. Tarea 5: Interacción Crítica con IA y Refactorización Reactiva</h3>
+    <p>
+      <strong>Objetivo:</strong> usar un modelo generativo como asistente, detectar sus debilidades y entregar una
+      solución segura. La IA se trató como borrador, no como código de producción.
+    </p>
+    <div class="callout">
+      <em>"Necesito implementar un filtrado reactivo para la barra de búsqueda de paquetes en mi aplicación logística de
+      almacén utilizando operadores de RxJS (debounceTime, distinctUntilChanged, switchMap). Genera el código para
+      integrarlo."</em>
+    </div>
+    <p><strong>Salida típica de IA (problemas detectados):</strong></p>
+    <pre><code>// Ejemplo representativo de respuesta IA - NO integrado tal cual
+searchTerm$ = new Subject&lt;any&gt;();
+filteredPackages: any[] = [];
+ngOnInit() {
+  this.searchTerm$.pipe(
+    debounceTime(300),
+    distinctUntilChanged(),
+    switchMap((term) =&gt; this.service.search(term))
+  ).subscribe((data) =&gt; (this.filteredPackages = data)); // Sin cleanup
+}</code></pre>
+    <ul>
+      <li><strong>Memory leak:</strong> la suscripción no se cancela al desmontar. En React se corrige con <code>useEffect</code> + <code>takeUntil(destroy$)</code>; en Angular sería <code>takeUntilDestroyed</code>.</li>
+      <li><strong>Tipado inseguro:</strong> <code>any</code> anula <code>strict: true</code>. Se usan <code>WarehousePackage</code>, <code>PackagePriority</code> y <code>PackageStatus</code>.</li>
+      <li><strong>Contexto equivocado:</strong> la IA propone Angular; el proyecto es React. Se encapsula en un hook reutilizable <code>useReactiveFilter</code>.</li>
+      <li><strong>Concurrencia:</strong> <code>switchMap</code> cancela la consulta anterior si llega un término nuevo. Es preferible a <code>mergeMap</code>, que dejaría respuestas antiguas competir con la nueva, y a <code>concatMap</code>, que las encolaría.</li>
+    </ul>
+    <p>
+      El hook mantiene refs actualizadas de paquetes, prioridad y estado para que el pipeline no se recree en cada
+      render. El <code>destroy$</code> se emite y completa en el cleanup de <code>useEffect</code>. Además del pipeline
+      RxJS, un segundo efecto sincroniza de inmediato cuando cambian los datos o los filtros, porque el debounce solo
+      debe aplicarse a la escritura, no a los clics de filtrado.
+    </p>
+    <pre><code>// src/hooks/useReactiveFilter.ts (código real, extracto)
+const searchSubjectRef = useRef&lt;Subject&lt;string&gt; | null&gt;(null);
+if (!searchSubjectRef.current) {
+  searchSubjectRef.current = new Subject&lt;string&gt;();
+}
+
+const packagesRef = useRef(packages);
+packagesRef.current = packages;
+const priorityRef = useRef(options.priorityFilter);
+priorityRef.current = options.priorityFilter;
+const statusRef = useRef(options.statusFilter ?? 'ALL');
+statusRef.current = options.statusFilter ?? 'ALL';
+
+useEffect(() =&gt; {
+  const destroy$ = new Subject&lt;void&gt;();
+  const search$ = searchSubjectRef.current;
+  if (!search$) return;
+
+  search$
+    .pipe(
+      debounceTime(debounceMs),
+      distinctUntilChanged(),
+      switchMap((query: string) =&gt; {
+        const cleanQuery = query.trim().toLowerCase();
+        const results = packagesRef.current.filter((pkg: WarehousePackage) =&gt; {
+          const matchesSearch = cleanQuery === '' || pkg.trackingCode.toLowerCase().includes(cleanQuery);
+          const matchesPriority = priorityRef.current === 'ALL' || pkg.priority === priorityRef.current;
+          const matchesStatus = statusRef.current === 'ALL' || pkg.status === statusRef.current;
+          return matchesSearch &amp;&amp; matchesPriority &amp;&amp; matchesStatus;
+        });
+        return of(results);
+      }),
+      takeUntil(destroy$)
+    )
+    .subscribe({
+      next: (results) =&gt; setFilteredPackages(results),
+      error: (err: unknown) =&gt; console.error('[useReactiveFilter] Error:', err)
+    });
+
+  return () =&gt; {
+    destroy$.next();
+    destroy$.complete();
+  };
+}, [debounceMs]);</code></pre>
+    <p>
+      Se valoró usar solo <code>useMemo</code> y un <em>debounce</em> manual con <code>setTimeout</code>. Se descartó
+      porque habría que cancelar el timer y las búsquedas en curso a mano, y se perdería la semántica de
+      <code>distinctUntilChanged</code>/<code>switchMap</code>. RxJS ya resuelve esas garantías y el equipo ya lo usa en
+      el proyecto. El coste es una dependencia adicional y un modelo mental distinto al de React puro; se asume porque
+      la tarea pide explícitamente operadores reactivos.
+    </p>
+    <p>
+      Integración final en la vista: <code>Home.tsx</code> pasa <code>packages</code> y los filtros al hook, y conecta
+      <code>onSearchChange</code> al <code>IonSearchbar</code>. El resultado es un filtrado por tracking + prioridad +
+      estado, sin fugas de memoria y con tipos estrictos.
     </p>
 
-    <div class="figure-container">
-      ${imgLighthouseScore ? `<img src="${imgLighthouseScore}" alt="Auditoría Lighthouse">` : ''}
-      <div class="figure-caption">Figura 3: Resultados de la auditoría Lighthouse reflejando 100/100 en Accesibilidad y 96/100 en Prácticas Recomendadas.</div>
-    </div>
 
     <div class="page-break"></div>
 
-    <h4>Tabla Comparativa Exhaustiva de Incumplimientos WCAG y Soluciones Técnicas:</h4>
+    <h3>4.4. Deploy local Docker + AWS Emulator - CI/CD</h3>
+    <p>
+      Esta sección documenta el despliegue local reproducible de <strong>LogiTrack Express</strong> mediante
+      <strong>Docker multi-stage</strong>, servidor <strong>Nginx</strong>, emulación de <strong>AWS S3 con LocalStack</strong>
+      y automatización <strong>CI/CD con GitHub Actions</strong>. Se incluyen los comandos reales ejecutados, la salida
+      obtenida y las decisiones técnicas adoptadas frente a otras alternativas.
+    </p>
+
+    <h4>4.4.1. Justificación de la arquitectura de despliegue</h4>
     <table>
       <thead>
-        <tr>
-          <th style="width: 22%;">Criterio WCAG 2.1</th>
-          <th style="width: 8%;">Nivel</th>
-          <th style="width: 35%;">Deficiencia Detectada Inicialmente</th>
-          <th style="width: 35%;">Solución Técnica Aplicada en Código</th>
-        </tr>
+        <tr><th style="width:22%;">Decisión</th><th style="width:24%;">Alternativa descartada</th><th>Motivo técnico</th></tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>1.4.3 Contraste Mínimo</strong></td>
-          <td><strong>AA</strong></td>
-          <td>Insignias amarillas de aviso (<code>ion-badge color="warning"</code>) presentaban texto blanco sobre amarillo con ratio 2.4:1 (inferior al umbral exigido de 4.5:1). Textos secundarios en gris tenue inapreciables en entornos oscuros.</td>
-          <td>Se redefinieron las variables de color en <code>src/theme/variables.css</code>: <code>--ion-color-warning-contrast: #000000;</code>, fondos oscuros <code>#1e293b</code> y textos primarios en blanco titanio <code>#f8fafc</code>, elevando el contraste a <strong>&gt; 7.8:1</strong>.</td>
+          <td><strong>Docker multi-stage</strong></td>
+          <td>Una sola etapa con Node y herramientas de build en producción</td>
+          <td>La imagen final solo contiene Nginx y los estáticos: menos superficie de ataque, menos tamaño y arranque más rápido. La etapa builder queda fuera de la imagen de runtime.</td>
         </tr>
         <tr>
-          <td><strong>4.1.2 Nombre, Función, Valor</strong></td>
-          <td><strong>A</strong></td>
-          <td>Botones interactivos con solo iconos vectoriales (botones de inspección, rechazo y cambio de tema) carecían de nombre accesible para tecnologías de asistencia.</td>
-          <td>Se añadieron atributos semánticos <code>aria-label</code> contextualizados: <code>aria-label="Marcar paquete LTK-4821-ES como INSPECCIONADO"</code>, <code>role="region"</code> y <code>aria-live="polite"</code>.</td>
+          <td><strong>Nginx Alpine</strong></td>
+          <td><code>vite preview</code>, servidor Node o Apache</td>
+          <td>Nginx es un servidor estático probado en producción, con gzip, caché, cabeceras y SPA fallback. <code>vite preview</code> no está pensado para producción y un servidor Node añade proceso y dependencias.</td>
         </tr>
         <tr>
-          <td><strong>2.5.5 / 2.5.8 Tamaño del Objetivo Táctil</strong></td>
-          <td><strong>AA / AAA</strong></td>
-          <td>Botones con altura de tan solo 30px dificultaban la pulsación en operarios con guantes industriales en cinta rápida, generando errores de clasificación.</td>
-          <td>Modificación en <code>PackageCard.css</code> asignando <code>min-height: 44px;</code>, distribución proporcional <code>flex: 1 1 0; min-width: 0;</code> y espaciado de seguridad táctil de 12px entre controles.</td>
+          <td><strong>LocalStack S3</strong></td>
+          <td>AWS S3 real o MinIO</td>
+          <td>LocalStack permite practicar el flujo real de AWS CLI sin cuenta ni coste y funciona offline. MinIO solo cubre S3; AWS real exige credenciales y genera coste. Limitación: LocalStack Community no implementa todos los servicios AWS.</td>
         </tr>
         <tr>
-          <td><strong>2.4.7 Foco Visible</strong></td>
-          <td><strong>AA</strong></td>
-          <td>La navegación por teclado o pistolas láser PDA no mostraba indicador visual al posicionarse sobre los botones de acción.</td>
-          <td>Incorporación de la regla global: <code>:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }</code> visible en cualquier fondo.</td>
+          <td><strong>docker compose</strong></td>
+          <td>varios <code>docker run</code> manuales</td>
+          <td>Orquesta red, dependencias, healthchecks y variables en un solo archivo versionado. Con <code>docker run</code> habría que encadenar manualmente la espera de LocalStack y la red.</td>
         </tr>
         <tr>
-          <td><strong>3.1.1 Idioma de la Página</strong></td>
-          <td><strong>A</strong></td>
-          <td>El documento inicial contenía <code>&lt;html lang="en"&gt;</code> provocando que sintetizadores de voz pronunciaran textos en español con fonética inglesa.</td>
-          <td>Actualización a <code>&lt;html lang="es"&gt;</code> y adición de metadatos descriptivos en español en <code>index.html</code>.</td>
-        </tr>
-        <tr>
-          <td><strong>1.4.4 Cambio de Tamaño del Texto</strong></td>
-          <td><strong>AA</strong></td>
-          <td>La directiva meta viewport bloqueaba el escalado (<code>user-scalable=no</code>), impidiendo el zoom a operarios con dificultades visuales.</td>
-          <td>Eliminación de las restricciones de escalado permitiendo ampliación de hasta el 200% sin roturas en la cuadrícula de tarjetas.</td>
+          <td><strong>GitHub Actions</strong></td>
+          <td>Jenkins, GitLab CI o ejecución manual</td>
+          <td>Está integrado en el repositorio, no requiere servidor propio y el workflow se versiona con el código. Limitación: dependencia del ecosistema GitHub y de sus minutos de ejecución.</td>
         </tr>
       </tbody>
     </table>
 
-    <h3>4.3.5. Tarea 5: Interacción Crítica con IA y Refactorización Reactiva con RxJS</h3>
+    <h4>4.4.2. Dockerfile multi-stage (extracto real)</h4>
     <p>
-      Conforme a los requisitos de la rúbrica sobre validación de competencia técnica en IA, se utilizó un modelo generativo para formular el pipeline de filtrado de búsqueda reactiva. A continuación se expone la interacción, el análisis crítico de sus vulnerabilidades y la solución refactorizada.
+      La primera etapa compila con Node 22 Alpine y <code>npm ci</code>; la segunda copia únicamente <code>dist/</code>
+      a Nginx 1.27 Alpine. El healthcheck usa <code>wget --spider</code> contra <code>/healthz</code>.
+      Se omiten deliberadamente los <code>ARG</code>/<code>ENV</code> de Supabase para no publicar valores de configuración en la memoria.
+    </p>
+    <pre><code>FROM node:22-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
+
+FROM nginx:1.27-alpine AS production
+RUN rm -rf /etc/nginx/conf.d/*
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=builder /app/dist /usr/share/nginx/html
+EXPOSE 80
+HEALTHCHECK --interval=15s --timeout=3s --start-period=5s --retries=3 \
+  CMD wget --quiet --tries=1 --spider http://127.0.0.1/healthz || exit 1
+CMD ["nginx", "-g", "daemon off;"]</code></pre>
+    <p>
+      Resultado real medido con <code>docker images logitrack-express</code>: imagen <code>logitrack-express:latest</code>
+      con <strong>78.1 MB de disk usage</strong> y <strong>21.8 MB de content size</strong>. La diferencia entre ambas cifras
+      se debe a capas compartidas y metadatos; el dato relevante para el despliegue es el contenido de la imagen final.
     </p>
 
-    <h4>1. Prompt Exacto Formulado a la Inteligencia Artificial:</h4>
-    <div class="callout">
-      <em>"Necesito implementar un filtrado reactivo para la barra de búsqueda de paquetes en mi aplicación logística de almacén utilizando operadores de RxJS (debounceTime, distinctUntilChanged, switchMap). Genera el código para integrarlo en mi componente."</em>
-    </div>
+    <h4>4.4.3. Orquestación con docker-compose.yml (extracto real)</h4>
+    <pre><code>services:
+  logitrack-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: logitrack-web
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    volumes:
+      - ./dist:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1/healthz"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
 
-    <h4>2. Código Típico / Defectuoso Generado por la IA:</h4>
-    <pre><code>// CÓDIGO DEFECTUOSO PROPORCIONADO POR LA IA
-import { Component, OnInit } from '@angular/core';
-import { Subject } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+  aws-emulator:
+    image: localstack/localstack:3.8.0
+    container_name: logitrack-aws-emulator
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=s3
+      - AWS_DEFAULT_REGION=eu-west-1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
-export class PackageListComponent implements OnInit {
-  searchTerm$ = new Subject&lt;any&gt;(); // ❌ DEFICIENCIA 1: Tipo any
-  filteredPackages: any[] = [];     // ❌ DEFICIENCIA 2: Sin tipado estricto
+  aws-s3-deployer:
+    image: amazon/aws-cli:latest
+    depends_on:
+      aws-emulator:
+        condition: service_healthy
+    volumes:
+      - ./dist:/dist:ro
+    environment:
+      - AWS_ACCESS_KEY_ID=mock_key
+      - AWS_SECRET_ACCESS_KEY=mock_secret
+      - AWS_DEFAULT_REGION=eu-west-1
+    entrypoint: &gt;
+      /bin/sh -c "
+        aws --endpoint-url=http://aws-emulator:4566 s3 mb s3://logitrack-express-bucket || true;
+        aws --endpoint-url=http://aws-emulator:4566 s3 website s3://logitrack-express-bucket --index-document index.html --error-document index.html;
+        aws --endpoint-url=http://aws-emulator:4566 s3 sync /dist s3://logitrack-express-bucket;
+      "</code></pre>
+    <p>
+      El servicio <code>aws-s3-deployer</code> solo arranca cuando LocalStack está <em>healthy</em>; así se evita la
+      condición de carrera típica de crear el bucket antes de que S3 esté disponible. La red <code>logitrack-network</code>
+      permite resolver <code>aws-emulator</code> por nombre de servicio. El extracto omite los <code>args</code> de build y
+      algunos metadatos para centrarse en la orquestación.
+    </p>
 
-  ngOnInit() {
-    // ❌ DEFICIENCIA 3 (CRÍTICA): Fuga de memoria masiva (Memory Leak).
-    // La suscripción permanece abierta indefinidamente sin takeUntil ni cleanup
-    this.searchTerm$.pipe(
-      debounceTime(300),
-      distinctUntilChanged(),
-      switchMap(term =&gt; this.packageService.search(term))
-    ).subscribe(data =&gt; {
-      this.filteredPackages = data;
-    });
-  }
-
-  onSearch(event: any) {
-    this.searchTerm$.next(event.target.value);
-  }
-}</code></pre>
-
-    <div class="page-break"></div>
-
-    <h4>3. Análisis Crítico Riguroso Redactado por el Alumno:</h4>
-    <ol>
-      <li>
-        <strong>Fuga de Memoria Crítica (Memory Leak):</strong><br>
-        La llamada a <code>.subscribe()</code> sin almacenar la suscripción ni encadenar operadores de corte de ciclo de vida (como <code>takeUntil(destroy$)</code> o <code>takeUntilDestroyed()</code>) mantiene activa la suscripción de forma permanente en el motor de JavaScript. En una tablet o PDA de almacén que permanece encendida durante turnos ininterrumpidos de 8 a 12 horas, cada re-renderizado o cambio de ruta instancia un nuevo flujo reteniendo closures en memoria. Esto satura la memoria heap del navegador y desemboca indefectiblemente en el cierre forzado de la aplicación por falta de memoria (<em>Out of Memory crash</em>).
-      </li>
-      <li>
-        <strong>Violación del Tipado Estricto de TypeScript:</strong><br>
-        El uso arbitrario del tipo <code>any</code> (<code>Subject&lt;any&gt;</code>, <code>event: any</code>, <code>any[]</code>) anula por completo las garantías de compilación estricta (<code>"strict": true</code>). Si un paquete carece de una propiedad o se modifica el modelo, TypeScript no detectará el error, trasladando el fallo al cliente en plena operación logística.
-      </li>
-      <li>
-        <strong>Concurrencia y Buenas Prácticas Reactivas:</strong><br>
-        La solución óptima no debe insertar la lógica reactiva en el cuerpo del componente de presentación, sino encapsularla en un Custom Hook reutilizable (<code>useReactiveFilter.ts</code>) que gestione un <code>Subject&lt;void&gt;</code> de destrucción activado automáticamente en la función de limpieza de <code>useEffect</code>.
-      </li>
-    </ol>
-
-    <h4>4. Código Final Refactorizado, Seguro en Memoria y Tipado en Estricto (<code>src/hooks/useReactiveFilter.ts</code>):</h4>
-    <pre><code>import { useState, useEffect, useRef } from 'react';
-import { Subject, of } from 'rxjs';
-import { debounceTime, distinctUntilChanged, switchMap, takeUntil } from 'rxjs/operators';
-import { WarehousePackage, PackagePriority } from '../models/package.model';
-
-export interface ReactiveFilterOptions {
-  readonly debounceMs?: number;
-  readonly priorityFilter: PackagePriority | 'ALL';
+    <h4>4.4.4. Configuración de Nginx (extracto real)</h4>
+    <pre><code>location /healthz {
+    access_log off;
+    return 200 "healthy\n";
+    add_header Content-Type text/plain;
 }
 
-export const useReactiveFilter = (
-  packages: readonly WarehousePackage[],
-  options: ReactiveFilterOptions
-) => {
-  const [filteredPackages, setFilteredPackages] = useState&lt;readonly WarehousePackage[]&gt;(packages);
-  const [searchTerm, setSearchTerm] = useState&lt;string&gt;('');
+location ~* \.(?:css|js|woff2?|svg|gif|png|jpe?g|ico)$ {
+    expires 1y;
+    add_header Cache-Control "public, max-age=31536000, immutable";
+    access_log off;
+}
 
-  const searchSubjectRef = useRef&lt;Subject&lt;string&gt; | null&gt;(null);
-  if (!searchSubjectRef.current) {
-    searchSubjectRef.current = new Subject&lt;string&gt;();
-  }
-
-  const packagesRef = useRef(packages);
-  packagesRef.current = packages;
-  const priorityRef = useRef(options.priorityFilter);
-  priorityRef.current = options.priorityFilter;
-
-  const debounceMs = options.debounceMs ?? 250;
-
-  useEffect(() => {
-    // Subject de control para cancelar el flujo al desmontar (Garantía Anti-Memory-Leak)
-    const destroy$ = new Subject&lt;void&gt;();
-    const search$ = searchSubjectRef.current;
-    if (!search$) return;
-
-    search$
-      .pipe(
-        debounceTime(debounceMs),
-        distinctUntilChanged(),
-        switchMap((query: string) => {
-          const cleanQuery = query.trim().toLowerCase();
-          const currentPriority = priorityRef.current;
-
-          const results = packagesRef.current.filter((pkg: WarehousePackage) => {
-            const matchesSearch = cleanQuery === '' || pkg.trackingCode.toLowerCase().includes(cleanQuery);
-            const matchesPriority = currentPriority === 'ALL' || pkg.priority === currentPriority;
-            return matchesSearch && matchesPriority;
-          });
-
-          return of(results);
-        }),
-        // Se desuscribe automáticamente en cuanto destroy$ emite una señal
-        takeUntil(destroy$)
-      )
-      .subscribe({
-        next: (results: WarehousePackage[]) => setFilteredPackages(results),
-        error: (err: unknown) => console.error('[useReactiveFilter] Error:', err)
-      });
-
-    // Cleanup: Se ejecuta al desmontar el componente asegurando 0 fugas de memoria
-    return () => {
-      destroy$.next();
-      destroy$.complete();
-    };
-  }, [debounceMs]);
-
-  const onSearchChange = (term: string) => {
-    setSearchTerm(term);
-    searchSubjectRef.current?.next(term);
-  };
-
-  return { searchTerm, filteredPackages, onSearchChange };
-};</code></pre>
-
-    <div class="page-break"></div>
-
-    <h3>4.3.6. Módulo DevOps: Contenedorización Multi-Stage con Docker, Nginx y Emulación Cloud AWS</h3>
+location / {
+    try_files $uri $uri/ /index.html;
+    add_header Cache-Control "no-cache, no-store, must-revalidate";
+}</code></pre>
     <p>
-      Para satisfacer los más exigentes estándares de ingeniería de software corporativa, se implementó una infraestructura de despliegue local y en la nube:
+      <code>try_files</code> resuelve las rutas de una SPA sin devolver 404 al refrescar <code>/home</code>. Los assets
+      con hash de Vite se cachean un año; <code>index.html</code> se marca como <em>no-store</em> para que un despliegue
+      nuevo se recoja inmediatamente. También se añaden <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>,
+      <code>X-XSS-Protection</code> y <code>Referrer-Policy</code>.
     </p>
+
+    <h4>4.4.5. Despliegue real en AWS S3 Emulator (LocalStack)</h4>
+    <p>Comandos ejecutados y resultados reales obtenidos en esta sesión:</p>
+    <pre><code>docker compose ps
+docker compose build --progress plain logitrack-web
+docker run --rm --network actividad2individual_logitrack-network \
+  -e AWS_ACCESS_KEY_ID=mock_key -e AWS_SECRET_ACCESS_KEY=mock_secret \
+  -e AWS_DEFAULT_REGION=eu-west-1 amazon/aws-cli \
+  --endpoint-url=http://aws-emulator:4566 s3 ls s3://logitrack-express-bucket
+curl.exe -s -i http://localhost:8080/healthz
+curl.exe -s -o NUL -w "HTTP %{http_code} - %{size_download} bytes" \
+  http://localhost:4566/logitrack-express-bucket/index.html</code></pre>
     <ul>
-      <li><strong>Construcción Multi-Stage en Docker (<code>Dockerfile</code>):</strong> Etapa 1 compila el proyecto con Node 22 Alpine; Etapa 2 empaqueta exclusivamente los archivos estáticos en Nginx Alpine 1.27 (reduciendo la imagen a menos de 25 MB).</li>
-      <li><strong>Servidor Web Nginx de Producción (<code>nginx.conf</code>):</strong> Enrutamiento SPA (<code>try_files $uri $uri/ /index.html;</code>), compresión gzip activada, cabeceras de seguridad HTTP, directivas de caché inmutable (<code>max-age=31536000, immutable</code>) y endpoint de sonda de salud en <code>/healthz</code>.</li>
-      <li><strong>Emulador Cloud AWS S3 con LocalStack (<code>docker-compose.yml</code>):</strong> Simulación de almacenamiento de objetos estáticos en <code>http://localhost:4566/logitrack-express-bucket/index.html</code>.</li>
-      <li><strong>Automatización CI/CD con GitHub Actions (<code>.github/workflows/ci-cd.yml</code>):</strong> 4 jobs secuenciales que ejecutan comprobación de tipos, tests unitarios en Vitest, compilación y despliegue del emulador.</li>
+      <li><strong>Contenedores:</strong> <code>logitrack-web</code> y <code>logitrack-aws-emulator</code> en estado <code>Up (healthy)</code>.</li>
+      <li><strong>Nginx:</strong> <code>HTTP/1.1 200 OK</code>, cabecera <code>Server: nginx/1.27.5</code> y cuerpo <code>healthy</code>.</li>
+      <li><strong>Bucket S3:</strong> contiene <code>index.html</code>, <code>favicon.png</code>, <code>manifest.json</code> y <code>assets/</code> con JS/CSS del build.</li>
+      <li><strong>Static Website Hosting:</strong> <code>IndexDocument.Suffix = index.html</code> y <code>ErrorDocument.Key = index.html</code>.</li>
+      <li><strong>HTTP del objeto:</strong> <code>HTTP 200 - 3429 bytes</code> al solicitar <code>index.html</code> en el emulador.</li>
     </ul>
-
-    <h3>4.3.7. Persistencia Cloud con Supabase y Estrategia de Resiliencia Offline</h3>
-    <p>
-      La aplicación se encuentra conectada a un clúster PostgreSQL gestionado en <strong>Supabase Cloud</strong>. Se definió la tabla <code>public.packages</code> con claves UUID y validaciones <code>CHECK</code> para prioridades y estados, aplicando políticas de seguridad a nivel de fila (<strong>Row Level Security - RLS</strong>).
-    </p>
-    <p>
-      Para prevenir que una caída en la red Wi-Fi de la nave paralice la operativa, el servicio <code>PackageService</code> implementa una estrategia de contingencia transparente: si la petición asíncrona a Supabase falla o las variables no están configuradas, conmuta automáticamente a la colección inmutable en memoria y emite una notificación informativa al operario.
-    </p>
-
-    <div class="figure-container">
-      ${imgVercelEnv ? `<img src="${imgVercelEnv}" alt="Variables de Entorno Vercel">` : ''}
-      <div class="figure-caption">Figura 4: Panel de variables de entorno seguras (URL y AnonKey de Supabase) configuradas en Vercel.</div>
+    <div class="callout">
+      <strong>Limitación detectada y documentada:</strong> el bucket sirve <code>index.html</code>, pero la SPA genera
+      rutas absolutas <code>/assets/...</code>. Al abrir directamente
+      <code>http://localhost:4566/logitrack-express-bucket/index.html</code>, el navegador pide los assets en la raíz del
+      emulador y la página queda en blanco. Para un alojamiento estático real habría que configurar
+      <code>base: './'</code> en Vite o poner CloudFront/Route 53 delante con reescritura. Se documenta como limitación
+      real, no se oculta ni se presenta como despliegue funcional completo.
     </div>
 
-    <h3>4.3.8. Optimización Web Vitals y Rendimiento en Producción (Vercel)</h3>
+    <h4>4.4.6. Pipeline CI/CD real (GitHub Actions)</h4>
+    <pre><code>on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  quality-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: "npm"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npm run test:unit
+
+  build-production:
+    needs: quality-check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: "npm" }
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with: { name: production-dist, path: dist/ }
+
+  docker-build:
+    needs: build-production
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v5
+        with: { context: ., file: ./Dockerfile, push: false, tags: logitrack-express:latest, load: true }
+      - run: |
+          docker run -d --name test-app -p 8080:80 logitrack-express:latest
+          sleep 5
+          curl -f http://localhost:8080/healthz
+          curl -sI http://localhost:8080/ | grep -q "200 OK"
+          docker stop test-app
+
+  aws-emulator-deploy:
+    needs: build-production
+    runs-on: ubuntu-latest
+    services:
+      localstack:
+        image: localstack/localstack:latest
+        ports: [ "4566:4566" ]
+        env: { SERVICES: s3, AWS_DEFAULT_REGION: eu-west-1 }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: production-dist, path: dist/ }
+      - run: |
+          export AWS_ACCESS_KEY_ID=ci_test_key
+          export AWS_SECRET_ACCESS_KEY=ci_test_secret
+          aws --endpoint-url=http://localhost:4566 s3 mb s3://logitrack-ci-bucket
+          aws --endpoint-url=http://localhost:4566 s3 website s3://logitrack-ci-bucket \
+            --index-document index.html --error-document index.html
+          aws --endpoint-url=http://localhost:4566 s3 sync dist/ s3://logitrack-ci-bucket
+          aws --endpoint-url=http://localhost:4566 s3 ls s3://logitrack-ci-bucket/</code></pre>
     <p>
-      Durante el proceso de auditoría y ajuste fino en <strong>Vercel</strong>, se acometieron intervenciones críticas para optimizar las métricas de Core Web Vitals:
+      Los jobs están encadenados con <code>needs</code>: si falla el typecheck o los tests, no se construye la imagen;
+      si falla el build, no se despliega en S3. El artefacto <code>production-dist</code> evita recompilar en el job de
+      AWS y garantiza que se despliega exactamente el mismo <code>dist/</code> que se verificó.
     </p>
+
+    <h4>4.4.7. Verificación local equivalente al pipeline</h4>
+    <table>
+      <thead><tr><th style="width:32%;">Comprobación</th><th style="width:38%;">Comando real</th><th>Resultado obtenido</th></tr></thead>
+      <tbody>
+        <tr><td>Versión Docker</td><td><code>docker --version</code></td><td>Docker 29.9.2</td></tr>
+        <tr><td>Docker Compose</td><td><code>docker compose version</code></td><td>v5.6.1</td></tr>
+        <tr><td>Contenedores</td><td><code>docker compose ps</code></td><td>web y emulador <code>Up (healthy)</code></td></tr>
+        <tr><td>Healthcheck Nginx</td><td><code>curl.exe -s -i http://localhost:8080/healthz</code></td><td><code>HTTP/1.1 200 OK</code>, cuerpo <code>healthy</code></td></tr>
+        <tr><td>Imagen</td><td><code>docker images logitrack-express</code></td><td><code>78.1 MB</code> disk / <code>21.8 MB</code> content</td></tr>
+        <tr><td>TypeScript estricto</td><td><code>npx tsc --noEmit</code></td><td>0 errores</td></tr>
+        <tr><td>Tests unitarios</td><td><code>npm run test:unit</code></td><td>5 archivos, 20 tests aprobados</td></tr>
+        <tr><td>Build de producción</td><td><code>npm run build</code></td><td>Build Vite correcta</td></tr>
+        <tr><td>Bucket S3</td><td><code>aws s3 ls s3://logitrack-express-bucket</code></td><td>index.html, assets/, favicon.png, manifest.json</td></tr>
+        <tr><td>Objeto S3</td><td><code>curl .../index.html</code></td><td><code>HTTP 200 - 3429 bytes</code></td></tr>
+        <tr><td>App dockerizada</td><td><code>http://localhost:8080/home</code></td><td>Interfaz renderizada correctamente</td></tr>
+      </tbody>
+    </table>
+
+    <div class="figure-container">
+      ${imgDockerPs ? `<img src="${imgDockerPs}" alt="docker compose ps y healthcheck reales">` : ''}
+      <div class="figure-caption">Figura 5. Captura real de terminal: contenedores <code>Up (healthy)</code>, imagen y healthcheck Nginx.</div>
+    </div>
+    <div class="figure-container">
+      ${imgDockerBuild ? `<img src="${imgDockerBuild}" alt="docker compose build real">` : ''}
+      <div class="figure-caption">Figura 6. Captura real de terminal: build multi-stage de la imagen Docker.</div>
+    </div>
+    <div class="figure-container">
+      ${imgDockerS3 ? `<img src="${imgDockerS3}" alt="AWS S3 LocalStack real">` : ''}
+      <div class="figure-caption">Figura 7. Captura real de terminal: bucket S3, static website hosting y HTTP 200 en LocalStack.</div>
+    </div>
+    <div class="figure-container">
+      ${imgCiChecks ? `<img src="${imgCiChecks}" alt="TypeScript, tests y build reales">` : ''}
+      <div class="figure-caption">Figura 8. Captura real de terminal: typecheck, 20 tests y build de producción.</div>
+    </div>
+    <div class="figure-container">
+      ${imgDockerApp ? `<img src="${imgDockerApp}" alt="App servida por Docker en 8080">` : ''}
+      <div class="figure-caption">Figura 9. Captura real de la aplicación servida por el contenedor Nginx en <code>localhost:8080</code>.</div>
+    </div>
+
+    <h4>4.4.8. Riesgos, límites y mejoras</h4>
     <ul>
-      <li><strong>Retirada de Polyfills Innecesarios:</strong> La desinstalación de <code>@vitejs/plugin-legacy</code> aceleró los tiempos de build de 14.5 segundos a 0.5 segundos y aligeró el bundle de JavaScript en más de 400 KB.</li>
-      <li><strong>División Manual de Chunks (Code Splitting):</strong> En <code>vite.config.ts</code> se aislaron dependencias en <code>vendor-react</code>, <code>vendor-ionic-react</code>, <code>vendor-supabase</code> y <code>vendor-rxjs</code>, permitiendo paralelizar la carga en el navegador.</li>
-      <li><strong>Erradicación del Layout Shift (CLS = 0.00):</strong> Mediante CSS crítico insertado en <code>index.html</code> y la directiva <code>content-visibility: auto; contain-intrinsic-size: 0 280px;</code> se reservaron las dimensiones de cabeceras y tarjetas, reduciendo el CLS de 0.352 a un perfecto 0.00.</li>
+      <li><strong>Secretos en Dockerfile:</strong> el archivo define valores por defecto para <code>VITE_SUPABASE_URL</code> y <code>VITE_SUPABASE_ANON_KEY</code>. Aunque la <em>anon key</em> está diseñada para ser pública y protegida por RLS, lo correcto es pasarla como <em>build arg</em> desde CI y no dejar valores reales en el repositorio.</li>
+      <li><strong>Volumen <code>./dist</code>:</strong> compose monta el build local sobre el HTML de Nginx para iterar rápido. En producción debe eliminarse el volumen y usar exclusivamente el <code>dist/</code> copiado dentro de la imagen, para que imagen y contenido no diverjan.</li>
+      <li><strong>LocalStack no es AWS completo:</strong> S3 funciona, pero no sustituye IAM, CloudFront, certificados ni políticas reales. La simulación valida el flujo de CLI y bucket, no la seguridad de una cuenta real.</li>
+      <li><strong>SPA en S3:</strong> falta <code>base: './'</code> o una capa de reescritura (CloudFront) para que los assets absolutos carguen desde la ruta del bucket.</li>
+      <li><strong>Versiones flotantes:</strong> <code>amazon/aws-cli:latest</code> y <code>localstack/localstack:latest</code> en CI pueden cambiar. Conviene fijar versiones por digest o tag concreto.</li>
     </ul>
 
-    <div class="img-grid-two">
-      ${imgLighthouseMetrics ? `<div><img src="${imgLighthouseMetrics}" alt="Core Web Vitals"><div class="figure-caption">Figura 5: Desglose de métricas Web Vitals.</div></div>` : ''}
-      ${imgLighthouseInsights ? `<div><img src="${imgLighthouseInsights}" alt="Auditoría de Reflow"><div class="figure-caption">Figura 6: Auditoría de cambios de diseño y reflow.</div></div>` : ''}
+    <h3>4.5. Persistencia Supabase y Resiliencia Offline</h3>
+    <p>
+      <code>src/services/supabase.ts</code> solo crea el cliente si existen <code>VITE_SUPABASE_URL</code> y
+      <code>VITE_SUPABASE_ANON_KEY</code> y la URL no es un placeholder. Si no se cumple, exporta <code>null</code> y el
+      servicio usa los datos locales. El esquema <code>supabase/schema.sql</code> define la tabla <code>packages</code>,
+      restricciones de formato <code>LTK-XXXX-ES</code>, checks de prioridad/estado, índices y políticas RLS.
+    </p>
+    <pre><code>export const isSupabaseConfigured = (): boolean =&gt; {
+  return Boolean(
+    supabaseUrl &amp;&amp;
+    supabaseAnonKey &amp;&amp;
+    supabaseUrl.startsWith('https://') &amp;&amp;
+    !supabaseUrl.includes('tu-proyecto-id') &amp;&amp;
+    !supabaseUrl.includes('placeholder')
+  );
+};
+
+export const supabase: SupabaseClient | null = isSupabaseConfigured()
+  ? createClient(supabaseUrl!, supabaseAnonKey!)
+  : null;</code></pre>
+    <p>
+      En <code>PackageService.getPackages()</code> se intenta leer Supabase; si hay error se activa el fallback local y
+      se notifica a los listeners. En <code>updatePackageStatus()</code> se actualiza primero el array inmutable y se
+      notifica, y después se persiste el cambio remoto. Esta estrategia prioriza la respuesta inmediata en la interfaz
+      y evita bloquear al operario si la red falla.
+    </p>
+
+    <h3>4.6. Evidencias de ejecución y verificación</h3>
+    <p>
+      Además de las capturas de Docker y CI/CD, se adjuntan la estructura real del proyecto y una verificación final
+      ejecutada en terminal. Las capturas de terminal se obtuvieron de una ventana real de Windows Terminal, no son
+      reconstrucciones gráficas.
+    </p>
+    <div class="figure-container">
+      ${imgStructure ? `<img src="${imgStructure}" alt="Estructura real del proyecto">` : ''}
+      <div class="figure-caption">Figura 10. Estructura real del proyecto y puntos de verificación.</div>
+    </div>
+    <div class="figure-container">
+      ${imgDockerTerminal ? `<img src="${imgDockerTerminal}" alt="Verificación real en terminal">` : ''}
+      <div class="figure-caption">Figura 11. Captura real de terminal con la comprobación del despliegue y del bucket S3.</div>
     </div>
 
     <div class="page-break"></div>
 
     <h1>5. CONCLUSIONES</h1>
-    <p>
-      La ejecución integral de la práctica <strong>LogiTrack Express</strong> ha permitido validar la aplicabilidad real de los principios de diseño de interfaces modernas en entornos industriales de alta exigencia:
-    </p>
     <ul>
-      <li><strong>Solidez Arquitectónica:</strong> La separación estricta entre presentación declarativa y servicios reactivos desacoplados facilita el mantenimiento y la escalabilidad de la solución, como acreditan los 20 tests unitarios superados.</li>
-      <li><strong>Compromiso Ético y Técnico con la Accesibilidad:</strong> La accesibilidad no es un requerimiento secundario; diseñar pensando en el operario con guantes, pantallas en entornos oscuros o usuarios con diversidad funcional eleva la calidad global del producto hasta el 100/100 en auditorías objetivas.</li>
-      <li><strong>Madurez ante la Inteligencia Artificial:</strong> La detección de la fuga de memoria generada por la IA demostró que el criterio técnico del ingeniero del software sigue siendo insustituible para evitar fallos catastróficos en producción.</li>
+      <li><strong>Cobertura de las 5 tareas:</strong> se han implementado en el proyecto React los requisitos funcionales del enunciado: modelo tipado, servicio, vista declarativa, componente reutilizable, accesibilidad y refactorización RxJS.</li>
+      <li><strong>Calidad verificable:</strong> TypeScript estricto sin errores, 20 tests unitarios aprobados y build de producción correcta.</li>
+      <li><strong>Accesibilidad como requisito:</strong> ARIA, contraste, foco visible, targets táctiles y zoom mejoran la operativa real en almacén.</li>
+      <li><strong>IA con criterio técnico:</strong> la propuesta de IA se auditó; se corrigieron memory leaks, tipado <code>any</code> y desacople de contexto Angular/React.</li>
     </ul>
 
     <h1>6. LÍNEAS DE INVESTIGACIÓN FUTURAS</h1>
     <ol>
-      <li><strong>Escaneo Láser Directo con Capacitor:</strong> Integración del plugin <code>@capacitor-community/barcode-scanner</code> para lectura directa con la óptica de terminales rugerizados (Zebra y Honeywell).</li>
-      <li><strong>Sincronización Bidireccional en Tiempo Real con WebSockets:</strong> Empleo de los canales de escucha reactiva de Supabase (<em>Postgres Changes</em>) para actualizar las pantallas de todos los operarios de cinta simultáneamente.</li>
-      <li><strong>Almacenamiento Local Indexado con IndexedDB / RxDB:</strong> Mecanismo de persistencia local duradera para garantizar funcionamiento continuado durante horas de apagón de telecomunicaciones.</li>
+      <li><strong>Escaneo con Capacitor/cámara:</strong> integrar lectura de códigos de barras en dispositivos reales.</li>
+      <li><strong>Realtime Supabase:</strong> sincronización multioperario mediante Postgres Changes/WebSockets.</li>
+      <li><strong>Persistencia offline robusta:</strong> IndexedDB/RxDB para operación sin conectividad prolongada.</li>
     </ol>
 
     <h1>7. BIBLIOGRAFÍA Y REFERENCIAS NORMATIVAS</h1>
     <ol>
-      <li><strong>W3C</strong> (2018). <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>. Recomendación oficial W3C. Recuperado de: <code>https://www.w3.org/TR/WCAG21/</code></li>
-      <li><strong>Ionic Framework</strong> (2024). <em>Ionic React Guide and UI Component Architecture</em>. Ionic Documentation. Recuperado de: <code>https://ionicframework.com/docs/react</code></li>
-      <li><strong>ReactiveX / RxJS</strong> (2024). <em>RxJS Operators and Memory Management Patterns</em>. Recuperado de: <code>https://rxjs.dev/</code></li>
-      <li><strong>React Documentation</strong> (2024). <em>React 19 Components and Hooks Architecture</em>. Meta Platforms Inc. Recuperado de: <code>https://react.dev/</code></li>
-      <li><strong>Google Developers</strong> (2024). <em>Optimize Core Web Vitals: LCP, CLS and INP</em>. Google Web Dev. Recuperado de: <code>https://web.dev/explore/metrics</code></li>
+      <li>W3C (2023). <em>Web Content Accessibility Guidelines (WCAG) 2.1</em>. https://www.w3.org/TR/WCAG21/</li>
+      <li>Ionic Team (2026). <em>Ionic React Documentation</em>. https://ionicframework.com/docs/react</li>
+      <li>Meta (2026). <em>React Documentation</em>. https://react.dev/</li>
+      <li>ReactiveX (2026). <em>RxJS Documentation</em>. https://rxjs.dev/</li>
+      <li>Supabase (2026). <em>Supabase Documentation</em>. https://supabase.com/docs</li>
+      <li>Docker/Nginx (2026). <em>Docker</em> y <em>Nginx Docs</em>. https://docs.docker.com/ / https://nginx.org/en/docs/</li>
     </ol>
-
     <div class="page-break"></div>
 
     <h1>8. ANEXOS TÉCNICOS</h1>
+    <h2>Anexo A: Estructura real del proyecto (resumen)</h2>
+    <pre><code>src/
+  models/package.model.ts
+  services/package.service.ts
+  services/supabase.ts
+  hooks/usePackages.ts
+  hooks/useReactiveFilter.ts
+  components/PackageCard.tsx
+  pages/Home.tsx
+  theme/variables.css
+  app/models/package.model.ts        (re-export)
+  app/services/package.service.ts    (re-export)
+supabase/schema.sql
+supabase/seed.sql
+scripts/generate_pdf.cjs
+scripts/capture_screenshots.cjs
+docs/images/real_*.png</code></pre>
 
-    <h2>Anexo A: Estructura del Proyecto y Árbol de Ficheros</h2>
-    <pre><code>Actividad2Individual/
-├── .github/workflows/ci-cd.yml      # Pipeline CI/CD GitHub Actions
-├── docs/images/                     # Evidencias gráficas y logos Nebrija
-├── scripts/
-│   ├── deploy-aws-emulator.ps1      # Despliegue automatizado LocalStack (PS)
-│   └── deploy-aws-emulator.sh       # Despliegue automatizado LocalStack (Bash)
-├── src/
-│   ├── components/PackageCard.tsx   # Componente visual autónomo y desacoplado
-│   ├── hooks/useReactiveFilter.ts   # Hook reactivo RxJS seguro en memoria
-│   ├── models/package.model.ts       # Modelo de datos TypeScript estricto
-│   ├── pages/Home.tsx               # Vista declarativa principal y métricas
-│   ├── services/package.service.ts  # Servicio Singleton reactivo y fallback
-│   ├── services/supabase.ts         # Cliente de conexión Supabase
-│   └── theme/variables.css          # Paleta accesible de alto contraste WCAG
-├── docker-compose.yml               # Orquestación web y LocalStack S3
-├── Dockerfile                       # Construcción multi-stage Node + Nginx
-├── nginx.conf                       # Configuración Nginx para SPA y caché
-├── tsconfig.json                    # Compilación estricta ("strict": true)
-└── vercel.json                      # Enrutamiento y cabeceras de caché en Vercel</code></pre>
-
-    <h2>Anexo B: Script SQL DDL y Políticas RLS en Supabase</h2>
-    <pre><code>CREATE TABLE IF NOT EXISTS public.packages (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    tracking_code VARCHAR(32) NOT NULL UNIQUE,
-    destination_hub VARCHAR(128) NOT NULL,
-    weight_kg NUMERIC(6, 2) NOT NULL CHECK (weight_kg > 0),
-    priority VARCHAR(16) NOT NULL CHECK (priority IN ('CRITICAL', 'STANDARD', 'LOW')),
-    status VARCHAR(16) NOT NULL CHECK (status IN ('IN_TRANSIT', 'INSPECTED', 'REJECTED')),
-    created_at TIMESTAMPTZ DEFAULT NOW(),
-    updated_at TIMESTAMPTZ DEFAULT NOW()
-);
-
-ALTER TABLE public.packages ENABLE ROW LEVEL SECURITY;
-
-CREATE POLICY "Permitir lectura publica" ON public.packages
-    FOR SELECT TO anon, authenticated USING (true);
-
-CREATE POLICY "Permitir actualizacion publica" ON public.packages
-    FOR UPDATE TO anon, authenticated USING (true) WITH CHECK (true);
-
-CREATE POLICY "Permitir insercion publica" ON public.packages
-    FOR INSERT TO anon, authenticated WITH CHECK (true);
-
-CREATE POLICY "Permitir borrado publico" ON public.packages
-    FOR DELETE TO anon, authenticated USING (true);
-
-GRANT ALL ON TABLE public.packages TO anon, authenticated;</code></pre>
-
-    <h1>9. OTROS PUNTOS</h1>
-
-    <h2>9.1. Aportaciones Personales</h2>
+    <h2>Anexo B: Evidencias reales de verificación</h2>
     <ul>
-      <li><strong>Selector de Formato de Visualización:</strong> Posibilidad de conmutar en un clic entre vista de tabla/lista y vista de cuadrícula de tarjetas, adaptándose a terminales de muñeca, smartphones o pantallas panorámicas de cinta.</li>
-      <li><strong>Métricas Dinámicas como Filtros Táctiles:</strong> Los cuatro contadores numéricos de la cabecera actúan como pulsadores de filtrado instantáneo con confirmación háptica y avisos <code>IonToast</code>.</li>
-      <li><strong>Modal Completo de Alta de Bultos:</strong> Diálogo reactivo con generador aleatorio de códigos de seguimiento válidos y validación de rangos numéricos de peso.</li>
-      <li><strong>Conmutador Universal de Modo Oscuro / Claro:</strong> Detección automática del tema del sistema operativo con opción de anulación manual accesible.</li>
+      <li><code>npx tsc --noEmit</code> → sin errores.</li>
+      <li><code>npm run test:unit</code> → 5 archivos, 20 tests aprobados.</li>
+      <li><code>npm run build</code> → build Vite correcta.</li>
+      <li>Capturas reales locales: escritorio grid, móvil, modal alta, post-inspección, terminal, estructura.</li>
     </ul>
 
-    <h2>9.2. Retos Profesionales</h2>
-    <p>
-      El mayor reto profesional consistió en la erradicación de fugas de memoria en los flujos asíncronos de RxJS mediante el operador <code>takeUntil</code> y la configuración de permisos y políticas de seguridad RLS en PostgreSQL Supabase para permitir operaciones concurrentes fluidas sin comprometer la seguridad.
-    </p>
+    <h2>Anexo C: Comandos de reproducción</h2>
+    <pre><code>npm ci
+npm run dev -- --port 5173
+npx tsc --noEmit
+npm run test:unit
+npm run build
+node scripts/generate_pdf.cjs</code></pre>
 
-    <h2>9.3. Retos Personales</h2>
-    <p>
-      Coordinar en un plazo acotado el modelado TypeScript en estricto, la arquitectura reactiva, la auditoría formal de accesibilidad WCAG 2.1 AA, el empaquetado en contenedores Docker y el despliegue cloud en Vercel supuso una experiencia formativa del más alto nivel técnico y organizativo.
-    </p>
-
-    <h2>9.4. Agradecimientos</h2>
-    <p>
-      Deseo expresar mi más sincero agradecimiento al profesorado del módulo de <strong>Desarrollo de Interfaces</strong> de la Universidad Antonio de Nebrija por su exigente guía formativa y por plantear retos de ingeniería acordes a las demandas reales de la industria del software.
-    </p>
+    <h1>9. OTROS PUNTOS</h1>
+    <h2>9.1. Aportaciones personales</h2>
+    <p>Se añadieron filtros por estado, vista grid/lista, modal de alta, persistencia Supabase con fallback local y automatización Docker/CI, manteniendo la compatibilidad con las 5 tareas del enunciado.</p>
+    <h2>9.2. Retos profesionales</h2>
+    <p>El principal reto fue adaptar un enunciado redactado para Angular a una implementación React existente sin falsear la evidencia técnica, manteniendo trazabilidad entre requisitos, código y capturas.</p>
+    <h2>9.3. Retos personales</h2>
+    <p>Equilibrar accesibilidad, reactividad y documentación técnica verificable, evitando claims no comprobables.</p>
   </div>
 
 </body>
